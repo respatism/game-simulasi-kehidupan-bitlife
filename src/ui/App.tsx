@@ -1,0 +1,94 @@
+import { Briefcase, House, Landmark, Menu as MenuIcon, Sparkles, Users, X, Hourglass, Volume2, VolumeX } from 'lucide-preact';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import type { Cat, Gender, Life } from '../core/types';
+import { viewEvent } from '../core/engine';
+import { continueAs, estate, heirs, lifeScore, lifeTitle, newLife } from '../core/life';
+import { clearSlot, readSlot, SLOTS } from '../core/save';
+import { COUNTRIES, TALENTS, TRAITS } from '../data/world';
+import { CHALLENGES } from '../data/challenges';
+import { jobTitle } from '../systems/career';
+import { netWorth } from '../systems/finance';
+import { full, money, num, pick } from '../core/util';
+import { Face, Stage } from './art';
+import { Acts, Bar, Btn, Card, Deltas, Empty, Modal } from './kit';
+import { choose, closeResolved, confirm, doAge, freeSlot, go, goBack, life, openSlot, paint, setPref, startLife, toMenu, ui, useUI, type PanelId } from './store';
+import { Karier } from './panels/karier';
+import { Harta } from './panels/harta';
+import { PersonModal, Relasi, Silsilah } from './panels/relasi';
+import { Aksi } from './panels/aksi';
+import { Alat, Misi, Simpan } from './panels/alat';
+import { MazeModal } from './Maze';
+
+const PANELS: Record<PanelId, { name: string; view: () => preact.JSX.Element; icon: typeof Users }> = { karier: { name: 'Karier', view: Karier, icon: Briefcase }, harta: { name: 'Harta', view: Harta, icon: Landmark }, relasi: { name: 'Relasi', view: Relasi, icon: Users }, aksi: { name: 'Aksi', view: Aksi, icon: Sparkles }, alat: { name: 'Alat', view: Alat, icon: MenuIcon } };
+export function App() {
+  useUI();
+  return <>{ui.screen === 'menu' ? <MenuScreen /> : ui.screen === 'create' ? <Create /> : <Game />}{ui.ask && <Modal label={ui.ask.title} close={() => { ui.ask = null; paint(); }}><h2>{ui.ask.title}</h2><p>{ui.ask.text}</p><Acts><Btn kind="danger" on={() => { const f = ui.ask!.fn; ui.ask = null; paint(); f(); }}>{ui.ask.ok}</Btn><Btn on={() => { ui.ask = null; paint(); }}>Batal</Btn></Acts></Modal>}
+    {ui.toast && <div class={`toast ${ui.toast.tone ?? ''}`} role="status" key={ui.toast.k} onClick={() => { ui.toast = null; paint(); }}><p>{ui.toast.t}</p>{ui.file && <Deltas d={ui.toast.deltas} s={ui.file.life} />}</div>}</>;
+}
+
+/* ---------- menu slot ---------- */
+function MenuScreen() {
+  const [tab, setTab] = useState<'slot' | 'misi' | 'impor'>('slot'); const slots = Array.from({ length: SLOTS }, (_, i) => readSlot(i));
+  return <main class="menu"><div class="poster"><Stage s={{ alive: true, crime: { prison: null, fugitive: false }, fame: { fame: 0 }, edu: { stage: 'none' }, job: null, businesses: [], age: 20 } as unknown as Life} /><div class="cast"><Face seed={9} gender="wanita" age={8} size={74} /><Face seed={14} gender="pria" age={33} size={98} /><Face seed={21} gender="wanita" age={70} size={86} /></div></div>
+    <div class="body"><h1>Lakon</h1><p class="lead">Satu tombol, satu tahun. Jalani hidup dari lahir sampai wafat, lalu lanjutkan sebagai anakmu.</p>
+      <div class="tabs">{([['slot', 'Dinasti'], ['misi', 'Misi'], ['impor', 'Impor / Ekspor']] as const).map(([k, l]) => <button type="button" key={k} aria-selected={tab === k} onClick={() => setTab(k)}>{l}</button>)}</div>
+      {tab === 'slot' ? <div class="slots">{slots.map((f, i) => f ? <div class="slot" key={i}><button type="button" onClick={() => openSlot(i)}><Face seed={f.life.seed} gender={f.life.gender} age={f.life.age} mood={f.life.stats.happiness} dead={!f.life.alive} size={56} /><span class="grow"><b>{full(f.life)}</b><small>{f.life.alive ? `${f.life.age} tahun, ${jobTitle(f.life)}` : `Wafat di usia ${f.life.age}`}</small><small>Generasi {f.life.gen}, {money(f.life, netWorth(f.life))}</small></span></button><button type="button" class="x" aria-label={`Hapus slot ${i + 1}`} onClick={() => confirm('Hapus dinasti ini?', `${full(f.life)} dan seluruh leluhurnya akan hilang.`, 'Hapus', () => { clearSlot(i); paint(); })}><X size={18} /></button></div> : <button type="button" class="slot new" key={i} onClick={() => { ui.slot = i; ui.mission = null; ui.screen = 'create'; paint(); }}>Slot {i + 1}<b>Mulai kehidupan baru</b></button>)}</div> : tab === 'misi' ? <Misi /> : <Simpan />}</div></main>;
+}
+
+/* ---------- buat karakter ---------- */
+const R = { rng: (Date.now() ^ (Math.random() * 1e9)) | 0 };
+function Create() {
+  const [g, setG] = useState<Gender>(() => pick(R, ['pria', 'wanita'] as const)); const [co, setCo] = useState('id'); const C0 = COUNTRIES[co]; const nm = (gen: Gender, c: string) => pick(R, gen === 'pria' ? COUNTRIES[c].male : COUNTRIES[c].female);
+  const [first, setF] = useState(() => nm(g, 'id')); const [last, setL] = useState(() => pick(R, COUNTRIES.id.last)); const [city, setCity] = useState('Jakarta'); const [likes, setLikes] = useState<Life['likes'] | ''>(''); const roll = () => ({ happiness: 60 + Math.floor(Math.random() * 35), health: 70 + Math.floor(Math.random() * 30), smarts: 20 + Math.floor(Math.random() * 78), looks: 20 + Math.floor(Math.random() * 78), karma: 50 });
+  const [st, setSt] = useState(roll); const [seed, setSeed] = useState(() => Math.floor(Math.random() * 1e9)); const [trait, setTrait] = useState(''); const [tal, setTal] = useState(''); const [mis, setMis] = useState(ui.mission ?? ''); const [god, setGod] = useState(false); const [time, setTime] = useState(true); const [rolls, setRolls] = useState(3); const [age, setAge] = useState(20);
+  const m = CHALLENGES.find(c => c.id === mis); const full0 = freeSlot() < 0 && ui.slot < 0; const pref = likes || (g === 'pria' ? 'wanita' : 'pria');
+  const start = () => { const slot = ui.slot >= 0 ? ui.slot : freeSlot(); if (slot < 0) return; const s = newLife({ first: first.trim() || nm(g, co), last: last.trim() || pick(R, C0.last), gender: g, country: co, city, likes: pref, stats: { ...st }, seed, trait: trait || undefined, talent: tal || undefined, god, time }); if (tal && !god) s.assisted = false; if (m) { s.challenge = m.id; m.setup?.(s); } if (god) s.assisted = true; startLife(s, slot); };
+  return <main class="create"><div class="poster"><Stage s={{ alive: true, crime: { prison: null, fugitive: false }, fame: { fame: 0 }, edu: { stage: 'none' }, job: null, businesses: [], age } as unknown as Life} /><div class="cast"><Face seed={seed + 1} gender={g} age={age} size={118} mood={st.happiness} /></div></div>
+    <div class="body"><h1>Kehidupan baru</h1><label class="slide">Lihat di usia {age}<input id="usia-pratinjau" type="range" min="1" max="90" value={age} onInput={e => setAge(+e.currentTarget.value)} /></label>
+      <div class="two"><label>Nama depan<input id="nama-depan" maxLength={18} value={first} onInput={e => setF(e.currentTarget.value)} /></label><label>Nama keluarga<input id="nama-keluarga" maxLength={18} value={last} onInput={e => setL(e.currentTarget.value)} /></label></div>
+      <div class="two"><label>Gender<select id="gender" value={g} onChange={e => { const v = e.currentTarget.value as Gender; setG(v); setF(nm(v, co)); }}><option value="pria">Laki-laki</option><option value="wanita">Perempuan</option></select></label><label>Tertarik pada<select id="tertarik" value={pref} onChange={e => setLikes(e.currentTarget.value as 'pria')}><option value="pria">Laki-laki</option><option value="wanita">Perempuan</option><option value="semua">Keduanya</option></select></label>
+        <label>Negara<select id="negara" value={co} onChange={e => { const v = e.currentTarget.value; setCo(v); setCity(COUNTRIES[v].cities[0]); setF(nm(g, v)); setL(pick(R, COUNTRIES[v].last)); }}>{Object.entries(COUNTRIES).map(([k, c]) => <option key={k} value={k}>{c.name}</option>)}</select></label><label>Kota<select id="kota" value={city} onChange={e => setCity(e.currentTarget.value)}>{C0.cities.map(c => <option key={c}>{c}</option>)}</select></label>
+        <label>Sifat utama<select id="sifat" value={trait} onChange={e => setTrait(e.currentTarget.value)}><option value="">Acak</option>{Object.entries(TRAITS).map(([k, t]) => <option key={k} value={k}>{t.name}</option>)}</select></label><label>Bakat<select id="bakat-awal" value={tal} onChange={e => setTal(e.currentTarget.value)}><option value="">Acak</option>{Object.entries(TALENTS).map(([k, t]) => <option key={k} value={k}>{t.name}</option>)}</select></label></div>
+      {(trait || tal) && <p>{trait && TRAITS[trait].desc + '. '}{tal && TALENTS[tal].desc + '.'}</p>}
+      <Card title="Atribut lahir" side={<Btn off={!god && rolls <= 0} on={() => { setSt(roll()); setSeed(Math.floor(Math.random() * 1e9)); setRolls(rolls - 1); }}>{god ? 'Kocok' : `Kocok, sisa ${Math.max(0, rolls)}`}</Btn>}>{([['Bahagia', 'happiness'], ['Sehat', 'health'], ['Cerdas', 'smarts'], ['Penampilan', 'looks'], ['Karma', 'karma']] as const).map(([l, k]) => god ? <label class="slide" key={k}>{l}<b>{st[k]}</b><input id={'lahir-' + k} type="range" min="1" max="100" value={st[k]} onInput={e => setSt({ ...st, [k]: +e.currentTarget.value })} /></label> : <Bar key={k} label={l} v={st[k]} />)}</Card>
+      <label>Misi<select id="misi" value={mis} onChange={e => setMis(e.currentTarget.value)}><option value="">Hidup bebas</option>{CHALLENGES.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>{m && <p>{m.desc}</p>}
+      <label class="check"><input id="pakai-god" type="checkbox" checked={god} onChange={e => setGod(e.currentTarget.checked)} />God Mode sejak lahir (ditandai “dibantu”)</label><label class="check"><input id="pakai-waktu" type="checkbox" checked={time} onChange={e => setTime(e.currentTarget.checked)} />Mesin Waktu aktif</label>
+      {full0 && <p class="neg" role="alert">Semua slot penuh. Kembali ke menu dan hapus satu slot dulu.</p>}<Acts><Btn kind="main" off={full0} on={start}>Lahir</Btn><Btn on={() => { ui.slot = -1; ui.mission = null; ui.screen = 'menu'; paint(); }}>Kembali</Btn></Acts></div></main>;
+}
+
+/* ---------- permainan ---------- */
+const FILTERS: ['semua' | Cat, string][] = [['semua', 'Semua'], ['karier', 'Karier'], ['uang', 'Keuangan'], ['relasi', 'Relasi'], ['hukum', 'Hukum']];
+function Timeline() {
+  const s = life(); const [f, setF] = useState<'semua' | Cat>('semua'); const r = useRef<HTMLDivElement>(null); const log = f === 'semua' ? s.log : s.log.filter(e => e.cat === f);
+  useLayoutEffect(() => { const e = r.current; if (e) e.scrollTop = e.scrollHeight; }, [s.log.length, f, s.id]);
+  const groups: { age: number; year: number; es: typeof log }[] = []; for (const e of log) { const g = groups.at(-1); if (g && g.age === e.age) g.es.push(e); else groups.push({ age: e.age, year: e.year, es: [e] }); }
+  return <section class="life"><div class="tabs">{FILTERS.map(([k, l]) => <button type="button" key={k} aria-selected={f === k} onClick={() => setF(k)}>{l}</button>)}</div><div class="log" ref={r} tabIndex={0} aria-label="Riwayat hidup">{groups.length === 0 && <Empty>Belum ada catatan di kategori ini.</Empty>}{groups.map(g => <article key={g.age}><h3><b>{g.age}</b><small>{g.year}</small></h3><ul>{g.es.map((e, i) => <li key={i} class={`${e.tone} c-${e.cat}`}>{e.text}</li>)}</ul></article>)}</div></section>;
+}
+function Game() {
+  const s = life(); const v = !ui.resolved && s.alive ? viewEvent(s) : null; const p = ui.person ? s.people.find(q => q.id === ui.person && q.alive) : null; const wide = useWide(); const cur = ui.panel ?? (wide ? 'karier' : null); const P = cur && PANELS[cur]; const scr = useRef<HTMLDivElement>(null);
+  useEffect(() => { scr.current?.scrollTo(0, 0); }, [cur, cur && ui.tabs[cur]]);
+  useEffect(() => { const k = (e: KeyboardEvent) => { if ((e.target as HTMLElement).closest?.('input,select,textarea') || e.ctrlKey || e.metaKey) return; if (v && /^[1-6]$/.test(e.key)) { const c = v.choices[+e.key - 1]; if (c && !c.locked) choose(c.i); } else if (e.key === 'n' && !v && !ui.ask && !ui.person) { if (ui.resolved) closeResolved(); else doAge(); } }; addEventListener('keydown', k); return () => removeEventListener('keydown', k); });
+  const nav = (id: PanelId) => { const I = PANELS[id].icon; return <button type="button" key={id} aria-pressed={cur === id} onClick={() => go(ui.panel === id && !wide ? null : id)}><I size={22} /><span>{PANELS[id].name}</span></button>; };
+  return <main class={`game ${ui.panel ? 'open' : ''}`}><div class="left"><header class="stage"><Stage s={s} /><div class="topbar"><button type="button" aria-label="Menu dan alat" onClick={() => go('alat')}><MenuIcon size={22} /></button><span class="flags">{s.crime.fugitive && <b>Buronan</b>}{s.illness.length > 0 && <b>Sakit</b>}{s.market.regime === 'resesi' && <b>Resesi</b>}{s.settings.god && <b>God Mode</b>}</span>{s.settings.time && s.age > 0 && <button type="button" aria-label="Mesin Waktu" onClick={() => go('alat', 'waktu')}><Hourglass size={20} /></button>}<button type="button" aria-label={ui.profile.muted ? 'Nyalakan suara' : 'Bisukan'} onClick={() => setPref({ muted: !ui.profile.muted })}>{ui.profile.muted ? <VolumeX size={20} /> : <Volume2 size={20} />}</button></div><div class="hero-face"><Face seed={s.seed} gender={s.gender} age={s.age} mood={s.stats.happiness} dead={!s.alive} size={104} /></div></header>
+      <div class="id"><div class="grow"><h1>{full(s)}</h1><p>{s.age} tahun, {jobTitle(s)}</p></div><button type="button" class="cash" onClick={() => go('harta', 'ringkas')}><b>{money(s, s.cash)}</b><small>bersih {money(s, netWorth(s))}</small></button></div>
+      <div class="stats">{([['Bahagia', s.stats.happiness], ['Sehat', s.stats.health], ['Cerdas', s.stats.smarts], ['Penampilan', s.stats.looks], ['Karma', s.stats.karma]] as const).map(([l, x]) => <Bar key={l} label={l} v={x} tone={x < 25 ? 'low' : ''} />)}<Bar label="Stres" v={s.stress} tone={s.stress > 65 ? 'low' : 'calm'} /></div>
+      {!ui.saveOk && <button type="button" class="warnbar" onClick={() => go('alat', 'simpan')}>Penyimpanan otomatis gagal. Ketuk untuk mengekspor.</button>}<Timeline />
+      <nav class="nav" aria-label="Menu utama">{nav('karier')}{nav('harta')}<button type="button" class="age" disabled={!s.alive || s.pending.length > 0} onClick={() => { if (!wide) ui.panel = null; doAge(); }}><b>+1</b><span>tahun</span></button>{nav('relasi')}{nav('aksi')}</nav></div>
+    {P && <aside class="panel" aria-label={P.name}><header><h2>{P.name}</h2>{!wide || ui.panel === 'alat' ? <button type="button" aria-label="Kembali ke riwayat hidup" onClick={() => go(null)}>{wide ? <X size={22} /> : <><House size={18} />Hidup</>}</button> : null}</header><div class="scroller" ref={scr}><P.view /></div></aside>}
+    {p && !v && !ui.resolved && <PersonModal p={p} key={p.id} />}
+    {ui.maze && <MazeModal />}
+    {v && <Modal label={v.title} key={v.e.id + s.age + s.pending.length}><div class="ev">{v.person && <Face seed={v.person.seed} gender={v.person.gender} age={v.person.age} mood={v.person.close} size={72} />}<h2>{v.title}</h2><p>{v.text}</p></div><div class="choices">{v.choices.map(({ c, i, label, locked }) => <button type="button" class="btn" key={i} disabled={locked} onClick={() => choose(i)}><span>{label}</span>{c.cost ? <small>{money(s, c.cost)}{locked ? ', dana kurang' : ''}</small> : null}</button>)}</div></Modal>}
+    {ui.resolved && <Modal label={ui.resolved.title} tone={ui.resolved.tone} close={closeResolved}><h2>{ui.resolved.title}</h2><p>{ui.resolved.text}</p><Deltas d={ui.resolved.deltas} s={s} /><Btn kind="main" wide on={closeResolved}>Lanjut</Btn></Modal>}
+    {!s.alive && !ui.resolved && !ui.panel && <Summary />}</main>;
+}
+function useWide() { const q = '(min-width: 760px), (orientation: landscape) and (min-width: 600px)'; const [w, setW] = useState(() => matchMedia(q).matches); useEffect(() => { const m = matchMedia(q); const f = () => setW(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []); return w; }
+
+function Summary() {
+  const s = life(), h = heirs(s), e = estate(s), c = s.count; const last = ui.file!.snaps.filter(x => !x.manual).at(-1); const [tree, setTree] = useState(false); const mis = CHALLENGES.find(x => x.id === s.challenge);
+  const facts: [string, string][] = [['Kekayaan akhir', money(s, netWorth(s))], ['Penyebab', s.cause], ['Karier', s.jobYears ? `${s.jobYears} tahun bekerja, ${c.promosi ?? 0} promosi` : 'Tidak pernah bekerja kantoran'], ['Pendidikan', s.edu.degrees.length ? `${s.edu.degrees.length} gelar` : s.edu.hasSma ? 'Lulus SMA' : 'Tanpa ijazah SMA'], ['Keluarga', `${c.nikah ?? 0} pernikahan, ${c.anak ?? 0} anak, ${c.cucu ?? 0} cucu`]];
+  if (s.fame.fans > 100) facts.push(['Ketenaran', `${num(s.fame.fans)} penggemar, ${s.fame.works.length} karya`]); if (c.kriminal || s.crime.record.length) facts.push(['Hukum', `${s.crime.record.length} vonis, ${s.crime.escapes} kali kabur`]); if (mis) facts.push(['Misi', `${mis.name}: ${s.challengeDone ? 'selesai' : s.challengeFail ? 'gagal' : 'belum selesai'}`]);
+  return <Modal label="Ringkasan hidup"><div class="sum"><Face seed={s.seed} gender={s.gender} age={s.age} dead size={96} /><h2>{lifeTitle(s)}</h2><p>{full(s)}, {s.born}–{s.year}, {s.age} tahun</p><p class="score"><b>{lifeScore(s).toLocaleString('id-ID')}</b> poin kehidupan{s.assisted ? ', dibantu' : ''}</p></div>
+    <ul class="plain">{facts.map(([a, b]) => <li key={a}><span>{a}</span><b>{b}</b></li>)}</ul><div class="moments"><h3>Momen besar</h3><ul>{s.log.filter(x => x.tone === 'big').slice(0, -1).slice(-7).map((x, i) => <li key={i}><b>{x.age}</b> {x.text}</li>)}</ul></div>
+    {h.length > 0 ? <><h3>Lanjutkan sebagai</h3><div class="heirs">{h.slice(0, 8).map(x => <button type="button" class="btn" key={x.node.id} onClick={() => { const n = continueAs(s, x); startLife(n, ui.slot); }}><Face seed={x.node.seed} gender={x.node.gender} age={x.age} /><span>{x.node.name}<small>{x.label}, {x.age} tahun, warisan {money(s, e.share(x.person?.id))}</small></span></button>)}</div></> : <Empty>Tak ada penerus. Dinasti {s.dynasty.surname} berakhir di sini.</Empty>}
+    {tree && <Silsilah />}<Acts><Btn on={() => setTree(!tree)}>{tree ? 'Tutup silsilah' : 'Lihat silsilah'}</Btn>{last && s.settings.time && <Btn on={() => goBack(last)}>Mundur ke usia {last.age}</Btn>}<Btn on={() => { ui.slot = freeSlot(); ui.file = null; ui.screen = 'create'; paint(); }}>Kehidupan baru</Btn><Btn on={toMenu}>Menu slot</Btn></Acts></Modal>;
+}

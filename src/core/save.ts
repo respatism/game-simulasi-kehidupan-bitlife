@@ -1,0 +1,75 @@
+import type { Life, LogEntry } from './types';
+import { blankLife } from './life';
+import { COUNTRIES } from '../data/world';
+import { TICKERS } from '../data/assets';
+import { initMarket } from '../systems/finance';
+
+/** Snapshot otomatis berbagi log dengan garis waktu aktif (hanya menyimpan panjangnya) agar hemat ruang. */
+export interface Snap { age: number; year: number; label: string; manual: boolean; life: Life; logLen: number }
+export interface SaveFile { app: 'lakon'; v: 1; savedAt: number; life: Life; snaps: Snap[] }
+export interface Profile { muted: boolean; theme: 'auto' | 'light' | 'dark'; done: Record<string, { name: string; age: number; assisted: boolean }>; last: number }
+export const SLOTS = 6;
+const mem = new Map<string, string>();
+export let persistent = true;
+const get = (k: string) => { try { return localStorage.getItem(k) ?? mem.get(k) ?? null; } catch { persistent = false; return mem.get(k) ?? null; } };
+const put = (k: string, v: string): boolean => { mem.set(k, v); try { localStorage.setItem(k, v); persistent = true; return true; } catch { persistent = false; return false; } };
+const key = (i: number) => `lakon:slot:${i}`;
+
+export function writeSlot(i: number, f: SaveFile): boolean {
+  f.savedAt = Date.now(); if (put(key(i), JSON.stringify(f))) return true;
+  // kuota penuh: korbankan snapshot otomatis lebih dulu
+  return put(key(i), JSON.stringify({ ...f, snaps: f.snaps.filter(s => s.manual).slice(-2) }));
+}
+export function readSlot(i: number): SaveFile | null { const r = get(key(i)); if (!r) return null; try { return parseSave(JSON.parse(r)); } catch { return null; } }
+export function clearSlot(i: number) { mem.delete(key(i)); try { localStorage.removeItem(key(i)); } catch { /* penyimpanan tidak tersedia */ } }
+const DEF: Profile = { muted: false, theme: 'auto', done: {}, last: -1 };
+export function readProfile(): Profile { try { return { ...DEF, ...JSON.parse(get('lakon:profil') ?? '{}') }; } catch { return { ...DEF }; } }
+export function writeProfile(p: Profile) { put('lakon:profil', JSON.stringify(p)); }
+
+/* ---------- impor aman ---------- */
+type Obj = Record<string, unknown>;
+const isObj = (x: unknown): x is Obj => !!x && typeof x === 'object' && !Array.isArray(x);
+/** Isi kolom yang hilang & tolak tipe yang salah, mengikuti bentuk templat. */
+function conform(tpl: unknown, v: unknown): unknown {
+  if (tpl === null) return v ?? null;
+  if (Array.isArray(tpl)) return Array.isArray(v) ? v : tpl;
+  if (isObj(tpl)) { if (!isObj(v)) return tpl; const out: Obj = { ...v }; for (const k of Object.keys(tpl)) out[k] = conform(tpl[k], v[k]); return out; }
+  if (typeof tpl === 'number') return typeof v === 'number' && Number.isFinite(v) ? v : tpl;
+  return typeof v === typeof tpl ? v : tpl;
+}
+export function conformLife(x: unknown): Life {
+  if (!isObj(x) || x.v !== 1 || typeof x.first !== 'string' || typeof x.age !== 'number' || !isObj(x.stats)) throw new Error('Berkas ini bukan simpanan LAKON yang valid.');
+  const l = conform(blankLife({ first: 'A', last: 'B', gender: 'pria', country: 'id', city: 'Jakarta', likes: 'semua', seed: 1 }), x) as Life;
+  if (!COUNTRIES[l.country]) l.country = 'id';
+  if (!l.dynasty.tree[l.treeId]) throw new Error('Data keluarga di berkas ini rusak.');
+  if (TICKERS.some(t => !Array.isArray(l.market.prices[t.id]))) initMarket(l);
+  l.log = l.log.filter((e): e is LogEntry => isObj(e) && typeof e.text === 'string');
+  return l;
+}
+export function parseSave(x: unknown): SaveFile {
+  if (!isObj(x) || x.app !== 'lakon') throw new Error('Berkas ini bukan simpanan LAKON.');
+  const life = conformLife(x.life); const snaps: Snap[] = [];
+  for (const s of Array.isArray(x.snaps) ? x.snaps : []) try { if (isObj(s)) snaps.push({ age: Number(s.age), year: Number(s.year), label: String(s.label), manual: !!s.manual, logLen: Number(s.logLen) || 0, life: conformLife(s.life) }); } catch { /* lewati snapshot rusak */ }
+  return { app: 'lakon', v: 1, savedAt: Number(x.savedAt) || Date.now(), life, snaps };
+}
+export type Bundle = { app: 'lakon'; bundle: true; slots: (SaveFile | null)[] };
+export function parseImport(text: string): (SaveFile | null)[] {
+  let j: unknown; try { j = JSON.parse(text); } catch { throw new Error('Isi berkas bukan JSON yang valid.'); }
+  if (isObj(j) && j.bundle && Array.isArray(j.slots)) return j.slots.slice(0, SLOTS).map(x => (x ? parseSave(x) : null));
+  return [parseSave(j)];
+}
+
+/* ---------- mesin waktu ---------- */
+const AUTO = 12;
+export function snapshot(f: SaveFile, manual = false, label = '') {
+  const life = structuredClone(f.life); const logLen = life.log.length; if (!manual) life.log = [];
+  f.snaps.push({ age: life.age, year: life.year, label: label || `Usia ${life.age}`, manual, life, logLen });
+  const autos = f.snaps.filter(s => !s.manual); const keep = new Set(autos.slice(-AUTO)); autos.filter(s => s.age % 10 === 0).slice(-8).forEach(s => keep.add(s));
+  const man = f.snaps.filter(s => s.manual).slice(-5); f.snaps = f.snaps.filter(s => keep.has(s) || man.includes(s));
+}
+export function rewind(f: SaveFile, s: Snap) {
+  const life = structuredClone(s.life);
+  if (s.manual) f.snaps = f.snaps.filter(x => x.manual); else { life.log = f.life.log.slice(0, s.logLen); f.snaps = f.snaps.filter(x => x.manual || x.year < s.year); }
+  // nasib dikocok ulang supaya percobaan kedua bisa berbeda
+  life.rng = (life.rng ^ Math.floor(Math.random() * 2 ** 31)) | 0; life.assisted = true; f.life = life;
+}
