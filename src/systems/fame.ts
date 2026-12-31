@@ -1,4 +1,5 @@
 import type { Endorsement, Life } from '../core/types';
+import { namaLokal } from './budaya';
 import { act, apply, bump, log } from '../core/effects';
 import { chance, clamp, gauss, int, money, pick, range, use } from '../core/util';
 
@@ -28,7 +29,7 @@ export function doWork(s: Life, w: Work) {
 const BRANDS = ['Teh Pucuk Dewa', 'Sabun Kinclong', 'Batik Lestari', 'Ponsel Zigi', 'Mi Goreng Komet', 'Maskapai Cendrawasih'], RISKY = ['Judi Untung88', 'Pelangsing Kilat', 'Investasi Pasti Cuan'];
 export function offers(s: Life) {
   const f = s.fame; f.offers = []; if (f.fame < 15) return; const n = int(s, 0, f.manager ? 3 : 2);
-  for (let i = 0; i < n; i++) { const risky = chance(s, 0.28); f.offers.push({ brand: pick(s, risky ? RISKY : BRANDS), pay: Math.round(Math.pow(f.fame, 2.1) * (0.4 + f.image / 100) * (risky ? 2.4 : 1) * range(s, 0.8, 2)), years: int(s, 1, 3), risky }); }
+  for (let i = 0; i < n; i++) { const risky = chance(s, 0.28); f.offers.push({ brand: risky ? pick(s, RISKY) : namaLokal(s, pick(s, ['Teh', 'Sabun', 'Busana', 'Ponsel', 'Mi instan', 'Maskapai']), BRANDS), pay: Math.round(Math.pow(f.fame, 2.1) * (0.4 + f.image / 100) * (risky ? 2.4 : 1) * range(s, 0.8, 2)), years: int(s, 1, 3), risky }); }
 }
 export function takeDeal(s: Life, o: Endorsement) { return act(s, 'karier', undefined, () => { s.fame.offers = s.fame.offers.filter(x => x !== o); s.fame.deals.push(o); bump(s, 'iklan'); apply(s, { image: o.risky ? -12 : 1, karma: o.risky ? -6 : 0 }); return { t: `Kontrak ${o.years} tahun dengan ${o.brand}: ${money(s, o.pay)} per tahun.`, tone: 'good' as const }; }); }
 export function publicity(s: Life, k: 'wawancara' | 'amal' | 'sensasi' | 'pr') {

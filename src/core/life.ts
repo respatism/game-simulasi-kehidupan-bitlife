@@ -4,6 +4,7 @@ import { addPerson, addTree, fname, kids, lname, spouse } from '../systems/peopl
 import { initMarket, netWorth, refreshAuction, refreshListings } from '../systems/finance';
 import { refreshGoods } from '../systems/crime';
 import { log } from './effects';
+import { lore } from '../data/lore';
 import { chance, clamp, gauss, int, pick, range, rnd, sample } from './util';
 
 export interface NewOpts {
@@ -15,7 +16,7 @@ export function blankLife(o: NewOpts): Life {
   const year = o.year ?? new Date().getFullYear(); const id = 'L' + (seed >>> 0).toString(36);
   return {
     v: 1, id, rng: seed, uid: 0, first: o.first, last: o.last, gender: o.gender, seed: Math.abs(seed) + 1, likes: o.likes,
-    country: o.country, city: o.city, born: year, year, age: 0, alive: true, cause: '',
+    country: o.country, origin: o.country, city: o.city, born: year, year, age: 0, alive: true, cause: '',
     stats: o.stats ?? { happiness: 70, health: 90, smarts: 50, looks: 50, karma: 50 }, stress: 5, traits: [], talent: 'none',
     cash: 0, loan: 0, studentLoan: 0, lifestyle: 1,
     edu: { stage: 'none', yearsLeft: 0, grades: 60, popular: 50, hasSma: false, dropped: false, degrees: [] },
@@ -46,6 +47,7 @@ export function newLife(o: NewOpts): Life {
   common(s);
   const kelas = ['', 'sederhana', 'berkecukupan', 'kaya raya'][s.flags.kelas];
   log(s, 'umum', `${s.first} ${s.last} lahir di ${s.city}, ${COUNTRIES[s.country].name}, di keluarga ${kelas}.`, 'big');
+  log(s, 'umum', lore(s).lahir, 'good');
   log(s, 'relasi', `Ayahmu ${dad.name} (${dad.age}), seorang ${dad.job}. Ibumu ${mom.name} (${mom.age}), seorang ${mom.job}.${s.people.length > 2 ? ` Kamu punya ${s.people.length - 2} kakak.` : ''}`);
   return s;
 }

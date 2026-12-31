@@ -1,4 +1,5 @@
 import type { Gender, Life, Person, RelKind, TreeNode } from '../core/types';
+import { lore } from '../data/lore';
 import { COUNTRIES, NPC_JOBS, PERSON_TRAITS } from '../data/world';
 import { act, apply, bump, has, log } from '../core/effects';
 import { chance, clamp, gauss, int, money, pick, range, rnd, uid, use } from '../core/util';
@@ -92,7 +93,7 @@ export function propose(s: Life, p: Person, ring: number) {
   use(s, 'lamar');
   return act(s, 'relasi', p, () => {
     apply(s, { cash: -ring });
-    if (chance(s, clamp(p.close / 100 + p.years * 0.05 + (ring > 3000 ? 0.12 : 0) - 0.15, 0.05, 0.97))) { p.kind = 'tunangan'; apply(s, { rel: 12, happiness: 14 }, p); return { t: `${first(p)} menerima lamaranmu. Kalian bertunangan!`, tone: 'big' as const }; }
+    if (chance(s, clamp(p.close / 100 + p.years * 0.05 + (ring > 3000 ? 0.12 : 0) - 0.15, 0.05, 0.97))) { p.kind = 'tunangan'; if (s.country === 'tr' && s.age <= 60) s.pending.push({ id: 'tr_kopi_asin', person: p.id, vars: {} }); apply(s, { rel: 12, happiness: 14 }, p); return { t: `${first(p)} menerima lamaranmu. Kalian bertunangan!`, tone: 'big' as const }; }
     apply(s, { rel: -15, happiness: -14 }, p); return { t: `${first(p)} belum siap menikah dan menolak lamaranmu.`, tone: 'bad' as const };
   });
 }
@@ -102,7 +103,7 @@ export function wed(s: Life, p: Person, cost: number, prenup: boolean) {
     const now = spouse(s); if (now && now !== p) return { t: `Kamu masih terikat pernikahan dengan ${first(now)}.`, quiet: true };
     if (prenup && chance(s, p.trait === 'materialistis' ? 0.6 : 0.2 - p.close / 1000)) { apply(s, { rel: -25, happiness: -8 }, p); return { t: `${first(p)} tersinggung dengan perjanjian pranikah dan menunda pernikahan.`, tone: 'bad' as const }; }
     marry(s, p, prenup); apply(s, { cash: -cost, happiness: 20, rel: 15, stress: -5 }, p); bump(s, 'nikah');
-    return { t: `Kamu menikah dengan ${p.name}${prenup ? ' dengan perjanjian pranikah' : ''}.`, tone: 'big' as const };
+    return { t: `Kamu menikah dengan ${p.name}${prenup ? ' dengan perjanjian pranikah' : ''}. ${lore(s).nikah}`, tone: 'big' as const };
   });
 }
 export function marry(s: Life, p: Person, prenup: boolean) {
@@ -176,12 +177,15 @@ export function peopleYear(s: Life) {
     const p = s.people.find(q => q.pregnant); if (p) p.pregnant = false; delete s.flags.hamil;
     const n = chance(s, 0.03) ? 2 : 1;
     for (let i = 0; i < n; i++) { const c = addChild(s, p); log(s, 'relasi', `${c.gender === 'pria' ? 'Putramu' : 'Putrimu'}, ${c.name}, lahir${n > 1 ? ' (kembar!)' : ''}.`, 'big'); }
+    adat(s, lore(s).lahir);
     apply(s, { happiness: 12, stress: 6 });
   }
   // lingkaran pertemanan yang memudar tidak menumpuk selamanya
   s.people = s.people.filter(p => !(['teman', 'mantan', 'kerabat'].includes(p.kind) && (p.close < 3 || (!p.alive && p.years > 3))));
   s.suitors = [];
 }
+/** Catat adat setempat, tanpa mengulang kalimat yang sama berdekatan. */
+const adat = (s: Life, t: string) => { if (!s.log.slice(-40).some(e => e.text === t)) log(s, 'relasi', t); };
 export function personDies(s: Life, p: Person) {
   p.alive = false; p.pregnant = false; p.years = 0; if (p.tree) s.dynasty.tree[p.tree].died = s.year;
   const near = ['ayah', 'ibu', 'saudara', 'anak', 'pasangan', 'tunangan', 'pacar'].includes(p.kind);
@@ -192,6 +196,7 @@ export function personDies(s: Life, p: Person) {
     if (part > 100) { s.cash += part; extra = ` Kamu menerima warisan ${money(s, part)}.`; }
   } else if (p.kind === 'pasangan' && p.money > 500) { s.cash += p.money * 0.8; extra = ` Warisannya untukmu ${money(s, p.money * 0.8)}.`; }
   log(s, 'relasi', `${REL[p.kind]}mu, ${p.name}, meninggal di usia ${p.age} tahun.${extra}`.replace('Pasanganmu', p.gender === 'pria' ? 'Suamimu' : 'Istrimu'), 'bad');
+  if (near && !s.crime.prison) adat(s, lore(s).duka);
 }
 export const label = (s: Life, p: Person) => p.kind === 'pasangan' ? (p.gender === 'pria' ? 'Suami' : 'Istri')
   : p.kind === 'saudara' ? `${p.age >= s.age ? 'Kakak' : 'Adik'} ${p.gender === 'pria' ? 'laki-laki' : 'perempuan'}` : REL[p.kind];

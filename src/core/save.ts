@@ -41,6 +41,7 @@ export function conformLife(x: unknown): Life {
   if (!isObj(x) || x.v !== 1 || typeof x.first !== 'string' || typeof x.age !== 'number' || !isObj(x.stats)) throw new Error('Berkas ini bukan simpanan LAKON yang valid.');
   const l = conform(blankLife({ first: 'A', last: 'B', gender: 'pria', country: 'id', city: 'Jakarta', likes: 'semua', seed: 1 }), x) as Life;
   if (!COUNTRIES[l.country]) l.country = 'id';
+  l.origin = typeof x.origin === 'string' && COUNTRIES[x.origin] ? x.origin : l.country; // simpanan lama belum punya negara asal
   if (!l.dynasty.tree[l.treeId]) throw new Error('Data keluarga di berkas ini rusak.');
   if (TICKERS.some(t => !Array.isArray(l.market.prices[t.id]))) initMarket(l);
   l.log = l.log.filter((e): e is LogEntry => isObj(e) && typeof e.text === 'string');

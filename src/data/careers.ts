@@ -43,7 +43,7 @@ export function trackBlockers(s: Life, t: Track): string[] {
   const b: string[] = [];
   if (s.age < (t.minAge ?? 18)) b.push(`Usia ${t.minAge ?? 18}+`);
   if (t.maxAge && s.age > t.maxAge) b.push(`Maksimal usia ${t.maxAge}`);
-  if (t.edu && eduRank(s) < rank[t.edu]) b.push({ sma: 'Ijazah SMA', d3: 'Ijazah D3', s1: 'Gelar S1', s2: 'Gelar S2' }[t.edu]);
+  if (t.edu && eduRank(s) < rank[t.edu]) b.push({ sma: s.country === 'id' ? 'Ijazah SMA' : 'Ijazah sekolah menengah', d3: 'Ijazah D3', s1: 'Gelar S1', s2: 'Gelar S2' }[t.edu]);
   if (t.majors && !s.edu.degrees.some(d => t.majors!.includes(d.major))) b.push('Jurusan ' + t.majors.map(m => MAJORS[m].name).join(' / '));
   if (t.smarts && s.stats.smarts < t.smarts) b.push(`Cerdas ${t.smarts}+`);
   if (t.looks && s.stats.looks < t.looks) b.push(`Penampilan ${t.looks}+`);
@@ -58,7 +58,7 @@ export const FREELANCE: Record<string, { name: string; base: number; stat: 'smar
   tulis: { name: 'Penulisan', base: 700, stat: 'smarts', clients: ['majalah wisata', 'startup finansial', 'tokoh yang ingin memoar'] },
   koding: { name: 'Pemrograman', base: 1600, stat: 'smarts', clients: ['toko daring', 'klinik gigi', 'perusahaan logistik'] },
   foto: { name: 'Fotografi', base: 1000, stat: 'looks', clients: ['pasangan pengantin', 'restoran seafood', 'klub sepeda'] },
-  les: { name: 'Les privat', base: 600, stat: 'smarts', clients: ['murid SMP yang panik', 'keluarga ekspatriat', 'calon mahasiswa'] },
+  les: { name: 'Les privat', base: 600, stat: 'smarts', clients: ['murid yang panik', 'keluarga ekspatriat', 'calon mahasiswa'] },
   ojek: { name: 'Pengemudi daring', base: 650, stat: 'health', clients: ['penumpang subuh', 'pelanggan katering', 'turis tersesat'] },
 };
 export const TIERS = [['Pemula', 0], ['Menengah', 20], ['Ahli', 55], ['Pakar', 110], ['Legenda', 200]] as const;

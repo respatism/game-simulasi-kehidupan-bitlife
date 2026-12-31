@@ -21,6 +21,7 @@ export const CHALLENGES: Challenge[] = [
   { id: 'setia', name: 'Sampai Rambut Memutih', tag: 'Keluarga', desc: 'Menikah 40 tahun dengan satu orang dan besarkan 3 anak yang dekat denganmu.', goals: [g('40 tahun pernikahan', s => [n('maxNikah')(s), 40]), g('3 anak dengan hubungan 60+', s => [kids(s).filter(k => k.close >= 60).length, 3])], fail: s => (n('cerai')(s) ? 'Kamu bercerai.' : null) },
   { id: 'serigala', name: 'Serigala Bursa', tag: 'Kekayaan', desc: 'Raup keuntungan besar hanya dari pasar, tanpa pernah bangkrut.', goals: [g(s => `Laba jual ${money(s, 500000)}`, s => [n('cuan')(s), 500000], true)], fail: s => (n('bangkrut')(s) ? 'Kamu bangkrut.' : null) },
   { id: 'sarjana', name: 'Haus Ilmu', tag: 'Hidup', desc: 'Raih 4 gelar dan kecerdasan 95.', goals: [g('4 gelar', s => [s.edu.degrees.length, 4]), g('Cerdas 95', s => [s.stats.smarts, 95])] },
+  { id: 'dunia', name: 'Warga Dunia', tag: 'Hidup', desc: 'Tinggal di berbagai negeri dan jalani tradisi khas lima negara.', goals: [g('Tradisi 5 negara', s => [n('budaya')(s), 5]), g('Pindah negara 4 kali', s => [n('pindah')(s), 4])] },
   { id: 'abad', name: 'Satu Abad', tag: 'Hidup', desc: 'Rayakan ulang tahun ke-100 dengan hati gembira.', goals: [g('Usia 100', s => [s.age, 100]), g('Bahagia 60', s => [s.stats.happiness, 60])] },
 ];
 export const progress = (s: Life, c: Challenge) => c.goals.map(x => { const [a, b] = x.v(s); return { label: x.l(s), cur: Math.min(a, b), max: b, money: x.money, done: a >= b }; });

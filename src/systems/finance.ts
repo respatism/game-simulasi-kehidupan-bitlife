@@ -1,4 +1,5 @@
 import type { Item, Life, Property } from '../core/types';
+import { namaLokal } from './budaya';
 import { COUNTRIES } from '../data/world';
 import { ITEMS, PROPS, TICKERS } from '../data/assets';
 import { act, apply, bump, has, log } from '../core/effects';
@@ -73,7 +74,7 @@ export function refreshListings(s: Life) {
   s.listings = Array.from({ length: 6 }, () => {
     const type = pick(s, Object.keys(PROPS).filter(k => k !== 'pulau' || chance(s, 0.25))); const d = PROPS[type];
     const v = Math.round(d.min * Math.pow(d.max / d.min, rnd(s)) * Math.pow(1.012, s.age));
-    return { id: uid(s, 'h'), type, name: pick(s, d.names), value: v, condition: int(s, 30, 95), mortgage: 0, use: 'kosong' as const, bought: s.year, rent: Math.round(v * d.rent) };
+    return { id: uid(s, 'h'), type, name: namaLokal(s, d.name, d.names), value: v, condition: int(s, 30, 95), mortgage: 0, use: 'kosong' as const, bought: s.year, rent: Math.round(v * d.rent) };
   });
 }
 export const income = (s: Life) => (s.job?.salary ?? 0) + s.pension + s.businesses.reduce((a, b) => a + Math.max(0, b.lastProfit), 0) + s.props.reduce((a, p) => a + (p.use === 'sewa' ? p.rent : 0), 0);

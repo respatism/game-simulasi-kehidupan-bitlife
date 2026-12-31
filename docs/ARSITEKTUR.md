@@ -39,3 +39,12 @@ Lalu jalankan `npm test`. Tes gagal bila ada teks rusak, saldo negatif, atau sta
 
 ## Menambah karier, misi, aset
 Cukup tambah entri di berkas `src/data` terkait. UI membaca daftarnya langsung.
+
+## Negara dan budaya
+- `src/data/world.ts`: nama, kota, mata uang, hukum, pajak, dan kesehatan tiap negara.
+- `src/data/lore/{asean,asia,eropa,benua}.ts`: profil budaya (`Lore`) dan event khas tiap negara. `lokal('jp')` membuat event yang hanya muncul di Jepang.
+- `src/systems/budaya.ts`: pengaruh kearifan lokal per tahun, hari raya, tradisi, serta nama kantor dan usaha setempat.
+- `src/ui/negara.tsx`: bendera, landmark, dan pilihan negara.
+- Token budaya untuk event umum: `{makan}`, `{jajan}`, `{minum}`, `{warung}`, `{musik}`, `{ketua}`, `{sd}`, `{smp}`, `{sma}`. Awalan `asal_` (misalnya `{asal_makan}`) memakai negara asal perantau.
+
+Menambah negara: isi `COUNTRIES`, satu profil `Lore`, minimal 4 event, bendera, dan landmark. `tests/budaya.test.ts` memeriksa profil dan jumlah eventnya.

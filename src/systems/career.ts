@@ -3,13 +3,17 @@ import { BUSINESSES, FREELANCE, MAJORS, TIERS, track, trackBlockers } from '../d
 import { act, apply, bump, has, log } from '../core/effects';
 import { chance, clamp, gauss, int, money, pick, range, uid, use } from '../core/util';
 import { fname, lname } from './people';
+import { kantorLokal, namaLokal } from './budaya';
+import { loreToken } from '../data/lore';
 
 /* ---------- sekolah ---------- */
-export const STAGE = { none: 'Tidak bersekolah', sd: 'SD', smp: 'SMP', sma: 'SMA', kuliah: 'Universitas (S1)', s2: 'Pascasarjana (S2)', vokasi: 'Vokasi (D3)', paketc: 'Paket C' };
+const STAGE = { none: 'Tidak bersekolah', sd: 'SD', smp: 'SMP', sma: 'SMA', kuliah: 'Universitas (S1)', s2: 'Pascasarjana (S2)', vokasi: 'Vokasi (D3)', paketc: 'Paket C' };
+/** Nama jenjang sekolah menurut negara tempat tinggal. */
+export const stageName = (s: Life, k: keyof typeof STAGE = s.edu.stage) => k === 'paketc' && s.country !== 'id' ? 'ujian kesetaraan' : loreToken(s, k) ?? STAGE[k];
 export const inSchool = (s: Life) => s.edu.stage !== 'none';
 export const higher = (s: Life) => ['kuliah', 's2', 'vokasi'].includes(s.edu.stage);
 export const CLUBS = ['Paduan suara', 'Futsal', 'Teater', 'Klub sains', 'Pramuka', 'Majalah sekolah', 'Klub debat'];
-export const tuition = (s: Life, lvl: 'kuliah' | 's2' | 'vokasi', m: string) => Math.round(3800 * MAJORS[m].cost * { kuliah: 1, s2: 1.6, vokasi: 0.6 }[lvl] * ({ us: 3, gb: 2.2, sg: 1.8, jp: 1.4, kr: 1.4, nl: 1.2 }[s.country] ?? 1));
+export const tuition = (s: Life, lvl: 'kuliah' | 's2' | 'vokasi', m: string) => Math.round(3800 * MAJORS[m].cost * { kuliah: 1, s2: 1.6, vokasi: 0.6 }[lvl] * ({ us: 3, gb: 2.2, sg: 1.8, jp: 1.4, kr: 1.4, nl: 1.2, au: 1.8, cn: 1.1, fr: 0.3, de: 0.1, it: 0.4, ar: 0.1, sa: 0.3, eg: 0.4, tr: 0.5 }[s.country] ?? 1));
 export function enroll(s: Life, lvl: 'kuliah' | 's2' | 'vokasi', major: string, pay: 'self' | 'loan' | 'parents' | 'scholar') {
   use(s, 'daftar');
   return act(s, 'karier', undefined, () => {
@@ -18,17 +22,17 @@ export function enroll(s: Life, lvl: 'kuliah' | 's2' | 'vokasi', major: string, 
     if (pay === 'scholar' && score < need + 18) { apply(s, { happiness: -3 }); return { t: 'Permohonan beasiswamu ditolak. Coba cara bayar lain tahun depan.', tone: 'bad' as const }; }
     if (pay === 'parents') { const p = s.people.filter(q => q.alive && (q.kind === 'ayah' || q.kind === 'ibu')); const c = tuition(s, lvl, major) * 3; const rich = p.find(q => q.money > c && q.close > 45); if (!rich) return { t: 'Orang tuamu tidak sanggup membiayai kuliah ini.', tone: 'bad' as const }; rich.money -= c; }
     Object.assign(s.edu, { stage: lvl, yearsLeft: { kuliah: 4, s2: 2, vokasi: 3 }[lvl], grades: 65, popular: 45, major, pay, club: undefined });
-    apply(s, { happiness: 8 }); return { t: `Kamu diterima di ${STAGE[lvl]}, jurusan ${MAJORS[major].name}${pay === 'scholar' ? ' dengan beasiswa penuh' : ''}.`, tone: 'big' as const };
+    apply(s, { happiness: 8 }); return { t: `Kamu diterima di ${stageName(s, lvl)}, jurusan ${MAJORS[major].name}${pay === 'scholar' ? ' dengan beasiswa penuh' : ''}.`, tone: 'big' as const };
   });
 }
 export function study(s: Life) { use(s, 'belajar'); return act(s, null, undefined, () => { apply(s, { grades: int(s, 5, 11), smarts: int(s, 1, 3) * (s.talent === 'sains' || has(s, 'kutubuku') ? 2 : 1), stress: 5, happiness: -1 }); return 'Kamu belajar sungguh-sungguh sampai larut.'; }); }
 export function skip(s: Life) { use(s, 'bolos'); return act(s, null, undefined, () => { apply(s, { grades: -int(s, 5, 11), happiness: 6, stress: -7, popular: 4 }); return chance(s, 0.3) ? (apply(s, { family: -5 }), { t: 'Kamu bolos, dan sekolah menelepon ke rumah.', tone: 'bad' as const }) : 'Kamu bolos seharian dan tidak ketahuan.'; }); }
 export function joinClub(s: Life, c: string) { use(s, 'klub'); return act(s, 'karier', undefined, () => { s.edu.club = c; apply(s, { popular: 8, happiness: 5 }); if (c === 'Teater' || c === 'Paduan suara') apply(s, { skill: 6 }); if (c === 'Futsal') apply(s, { health: 4 }); return { t: `Kamu bergabung dengan ekskul ${c}.`, tone: 'good' as const }; }); }
-export function dropout(s: Life) { return act(s, 'karier', undefined, () => { const n = STAGE[s.edu.stage]; s.edu.stage = 'none'; s.edu.yearsLeft = 0; s.edu.dropped = true; apply(s, { family: -12, stress: -8 }); return { t: `Kamu berhenti dari ${n}.`, tone: 'bad' as const }; }); }
-export function paketC(s: Life) { use(s, 'daftar'); return act(s, 'karier', undefined, () => { s.edu.stage = 'paketc'; s.edu.yearsLeft = 1; apply(s, { cash: -200 }); return 'Kamu mendaftar kejar Paket C.'; }); }
+export function dropout(s: Life) { return act(s, 'karier', undefined, () => { const n = stageName(s); s.edu.stage = 'none'; s.edu.yearsLeft = 0; s.edu.dropped = true; apply(s, { family: -12, stress: -8 }); return { t: `Kamu berhenti dari ${n}.`, tone: 'bad' as const }; }); }
+export function paketC(s: Life) { use(s, 'daftar'); return act(s, 'karier', undefined, () => { s.edu.stage = 'paketc'; s.edu.yearsLeft = 1; apply(s, { cash: -200 }); return `Kamu mendaftar ${stageName(s, 'paketc')}.`; }); }
 export function eduYear(s: Life): [string, number][] {
   const e = s.edu; const L: [string, number][] = []; const jail = s.crime.prison;
-  if (s.age === 6 && !jail) { e.stage = 'sd'; e.yearsLeft = 6; e.grades = clamp(s.stats.smarts + 10); log(s, 'karier', 'Hari pertama masuk SD. Seragammu masih kebesaran.'); return L; }
+  if (s.age === 6 && !jail) { e.stage = 'sd'; e.yearsLeft = 6; e.grades = clamp(s.stats.smarts + 10); log(s, 'karier', `Hari pertama masuk ${stageName(s, 'sd')}. Tasmu lebih besar daripada punggungmu.`); return L; }
   if (e.stage === 'none') return L;
   if (jail) { e.stage = 'none'; e.dropped = true; return L; }
   e.grades = clamp(e.grades + (s.stats.smarts - e.grades) * 0.25 + gauss(s) * 4 - s.stress * 0.03); e.popular = clamp(e.popular + (s.stats.looks - 50) * 0.05 + gauss(s) * 3);
@@ -40,9 +44,9 @@ export function eduYear(s: Life): [string, number][] {
   if (--e.yearsLeft > 0) return L;
   if (e.grades < 28 && higher(s)) { e.yearsLeft = 1; log(s, 'karier', 'Nilaimu terlalu rendah, kelulusanmu ditunda setahun.', 'bad'); apply(s, { happiness: -8 }); return L; }
   const st = e.stage; e.stage = 'none';
-  if (st === 'sd') { e.stage = 'smp'; e.yearsLeft = 3; e.club = undefined; log(s, 'karier', 'Lulus SD, sekarang murid SMP.'); }
-  else if (st === 'smp') { e.stage = 'sma'; e.yearsLeft = 3; e.club = undefined; log(s, 'karier', 'Lulus SMP, sekarang murid SMA.'); }
-  else if (st === 'sma' || st === 'paketc') { e.hasSma = true; e.dropped = false; e.club = undefined; log(s, 'karier', `Kamu lulus ${STAGE[st]} dengan nilai rata-rata ${Math.round(e.grades)}.`, 'good'); if (st === 'sma') s.pending.push({ id: 'lulus_sma', vars: {} }); }
+  if (st === 'sd') { e.stage = 'smp'; e.yearsLeft = 3; e.club = undefined; log(s, 'karier', `Lulus ${stageName(s, 'sd')}, sekarang murid ${stageName(s, 'smp')}.`); }
+  else if (st === 'smp') { e.stage = 'sma'; e.yearsLeft = 3; e.club = undefined; log(s, 'karier', `Lulus ${stageName(s, 'smp')}, sekarang murid ${stageName(s, 'sma')}.`); }
+  else if (st === 'sma' || st === 'paketc') { e.hasSma = true; e.dropped = false; e.club = undefined; log(s, 'karier', `Kamu lulus ${stageName(s, st)} dengan nilai rata-rata ${Math.round(e.grades)}.`, 'good'); if (st === 'sma') s.pending.push({ id: 'lulus_sma', vars: {} }); }
   else { const lv = st === 'kuliah' ? 's1' : st === 's2' ? 's2' : 'd3'; e.degrees.push({ level: lv, major: e.major! }); apply(s, { happiness: 12, smarts: 4 }); bump(s, 'gelar'); log(s, 'karier', `Wisuda! Kamu meraih gelar ${lv.toUpperCase()} ${MAJORS[e.major!].name}.`, 'big'); }
   return L;
 }
@@ -50,8 +54,8 @@ export function eduYear(s: Life): [string, number][] {
 /* ---------- pekerjaan & KPI ---------- */
 export const avg = (j: Job) => (j.kpi[0] + j.kpi[1] + j.kpi[2]) / 3;
 export const target = (j: Job) => Math.min(82, 48 + j.level * 7);
-export const jobTitle = (s: Life) => s.job ? track(s.job.track).levels[s.job.level][0] : s.crime.prison ? 'Narapidana' : inSchool(s) ? (s.edu.stage === 'paketc' ? 'Peserta Paket C' : higher(s) ? 'Mahasiswa' : `Murid ${STAGE[s.edu.stage]}`) : s.retired ? 'Pensiunan' : s.businesses.length ? 'Pengusaha' : s.fame.path ? { aktor: 'Aktor', musisi: 'Musisi', kreator: 'Kreator konten' }[s.fame.path] : s.freelance ? 'Pekerja lepas' : s.age < 2 ? 'Bayi' : s.age < 6 ? 'Balita' : 'Tidak bekerja';
-export function applyJob(s: Life, id: string) { use(s, 'lamar:' + id); s.pending.push({ id: 'wawancara', vars: { track: id, nama: track(id).name, kantor: pick(s, track(id).companies) } }); }
+export const jobTitle = (s: Life) => s.job ? track(s.job.track).levels[s.job.level][0] : s.crime.prison ? 'Narapidana' : inSchool(s) ? (s.edu.stage === 'paketc' ? `Peserta ${stageName(s)}` : higher(s) ? 'Mahasiswa' : `Murid ${stageName(s)}`) : s.retired ? 'Pensiunan' : s.businesses.length ? 'Pengusaha' : s.fame.path ? { aktor: 'Aktor', musisi: 'Musisi', kreator: 'Kreator konten' }[s.fame.path] : s.freelance ? 'Pekerja lepas' : s.age < 2 ? 'Bayi' : s.age < 6 ? 'Balita' : 'Tidak bekerja';
+export function applyJob(s: Life, id: string) { use(s, 'lamar:' + id); s.pending.push({ id: 'wawancara', vars: { track: id, nama: track(id).name, kantor: kantorLokal(s, id, track(id).companies) } }); }
 export function interviewOdds(s: Life, id: string) {
   const t = track(id); return clamp(0.42 + (s.stats.smarts - (t.smarts ?? 35)) / 150 + s.jobYears * 0.008 + (t.talent && t.talent === s.talent ? 0.18 : 0) + (s.talent === 'bicara' ? 0.1 : 0) - s.crime.record.length * 0.12 - (s.market.regime === 'resesi' ? 0.15 : 0) - Math.max(0, s.age - 55) * 0.02, 0.05, 0.95);
 }
@@ -120,7 +124,7 @@ export function gig(s: Life, i: number) {
 }
 
 /* ---------- bisnis ---------- */
-export function startBiz(s: Life, k: string) { const d = BUSINESSES[k]; use(s, 'biz'); return act(s, 'karier', undefined, () => { s.cash -= d.cost; const b: Business = { id: uid(s, 'b'), type: k, name: pick(s, d.names), value: d.cost * 0.8, quality: int(s, 35, 55), market: int(s, 15, 30), staff: 2, age: 0, lastProfit: 0, manager: false, debt: 0 }; s.businesses.push(b); bump(s, 'usaha'); return { t: `Kamu membuka ${d.name.toLowerCase()} bernama ${b.name}.`, tone: 'big' as const }; }); }
+export function startBiz(s: Life, k: string) { const d = BUSINESSES[k]; use(s, 'biz'); return act(s, 'karier', undefined, () => { s.cash -= d.cost; const b: Business = { id: uid(s, 'b'), type: k, name: namaLokal(s, d.name, d.names), value: d.cost * 0.8, quality: int(s, 35, 55), market: int(s, 15, 30), staff: 2, age: 0, lastProfit: 0, manager: false, debt: 0 }; s.businesses.push(b); bump(s, 'usaha'); return { t: `Kamu membuka ${d.name.toLowerCase()} bernama ${b.name}.`, tone: 'big' as const }; }); }
 export const bizCost = (b: Business) => Math.round(b.value * 0.08 + 300);
 export function bizAct(s: Life, b: Business, k: 'mutu' | 'iklan' | 'rekrut' | 'manajer' | 'jual') {
   use(s, `biz:${b.id}:${k}`); const c = bizCost(b);

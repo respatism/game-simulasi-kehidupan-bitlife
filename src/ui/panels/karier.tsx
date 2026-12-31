@@ -16,12 +16,12 @@ function Sekolah() {
   const s = life(), e = s.edu; const [m, setM] = useState('bisnis'); const [lv, setLv] = useState<'kuliah' | 's2' | 'vokasi'>('kuliah'); const [pay, setPay] = useState<'self' | 'loan' | 'parents' | 'scholar'>('loan');
   const rank = eduRank(s); const lvl = lv === 's2' && rank < 3 ? 'kuliah' : lv; const cost = C.tuition(s, lvl, m);
   return <>
-    {C.inSchool(s) ? <Card title={C.STAGE[e.stage]} sub={`${C.higher(s) ? MAJORS[e.major!].name + ' · ' : ''}lulus ${e.yearsLeft} tahun lagi${e.club ? ' · ' + e.club : ''}`}>
+    {C.inSchool(s) ? <Card title={C.stageName(s)} sub={`${C.higher(s) ? MAJORS[e.major!].name + ' · ' : ''}lulus ${e.yearsLeft} tahun lagi${e.club ? ' · ' + e.club : ''}`}>
       <Bar label="Nilai" v={e.grades} /><Bar label="Popularitas" v={e.popular} />
       <Acts><Btn kind="main" off={once('belajar', 2)} why="Cukup belajarnya" on={() => run(C.study)}>Belajar keras</Btn><Btn off={once('bolos')} why={DONE} on={() => run(C.skip)}>Bolos</Btn>{(s.age >= 16 || C.higher(s)) && <Btn kind="danger" on={() => confirm('Berhenti sekolah?', 'Kamu bisa mendaftar lagi nanti, tapi keluargamu akan kecewa.', 'Berhenti', () => run(C.dropout))}>Berhenti sekolah</Btn>}</Acts>
       {!e.club && e.stage !== 'paketc' && s.age >= 9 && <><h4>Pilih ekskul</h4><Acts>{C.CLUBS.map(c => <Btn key={c} off={once('klub')} on={() => run(x => C.joinClub(x, c))}>{c}</Btn>)}</Acts></>}</Card>
-      : s.age < 6 ? <Empty>Kamu mulai SD di usia 6 tahun. Untuk sekarang, nikmati tidur siang.</Empty>
-      : !e.hasSma ? <Card title="Belum punya ijazah SMA" sub="Kejar Paket C selama setahun untuk membuka lebih banyak lowongan."><Btn kind="main" off={once('daftar') || s.cash < 200 || s.age < 16} on={() => run(C.paketC)}>Daftar Paket C, {money(s, 200)}</Btn></Card>
+      : s.age < 6 ? <Empty>Kamu mulai sekolah di usia 6 tahun. Untuk sekarang, nikmati tidur siang.</Empty>
+      : !e.hasSma ? <Card title={`Belum lulus ${C.stageName(s, 'sma')}`} sub={`Ikut ${C.stageName(s, 'paketc')} selama setahun untuk membuka lebih banyak lowongan.`}><Btn kind="main" off={once('daftar') || s.cash < 200 || s.age < 16} on={() => run(C.paketC)}>Daftar {C.stageName(s, 'paketc')}, {money(s, 200)}</Btn></Card>
       : <Card title="Daftar kuliah" sub="Seleksi memakai kecerdasan dan nilai terakhirmu.">
         <label>Jenjang<select id="jenjang" value={lvl} onChange={x => setLv(x.currentTarget.value as 'kuliah')}><option value="vokasi">Vokasi (D3), 3 tahun</option><option value="kuliah">Universitas (S1), 4 tahun</option>{rank >= 3 && <option value="s2">Pascasarjana (S2), 2 tahun</option>}</select></label>
         <label>Jurusan<select id="jurusan" value={m} onChange={x => setM(x.currentTarget.value)}>{Object.entries(MAJORS).map(([k, v]) => <option key={k} value={k}>{v.name}</option>)}</select></label>

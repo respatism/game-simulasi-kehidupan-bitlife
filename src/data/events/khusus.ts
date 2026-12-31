@@ -52,7 +52,7 @@ export const HUKUM = [
 ];
 /** Event yang hanya dipicu sistem. */
 export const SISTEM = [
-  e('lulus_sma', 'karier', 'Hidup setelah SMA', 'Toga sudah dikembalikan. Semua orang bertanya, "Selanjutnya apa?"', 0, 200, [
+  e('lulus_sma', 'karier', 'Hidup setelah {sma}', 'Toga sudah dikembalikan. Semua orang bertanya, "Selanjutnya apa?"', 0, 200, [
     c('Aku mau kuliah', o('Buka menu Karier, tab Sekolah, untuk memilih jurusan tahun ini.', { happiness: 5, flag: 'mau_kuliah' })), c('Langsung kerja', o('Buka menu Karier, tab Kerja, untuk melihat lowongan.', { happiness: 3 })), c('Jeda setahun', o('Setahun keliling negeri dengan ransel pinjaman.', { happiness: 13, stress: -14, cash: -200, smarts: 2 }))], { manual: true }),
   e('wawancara', 'karier', 'Wawancara: {nama}', 'Pewawancara di {kantor} menutup map lamaranmu. "Kenapa kami harus memilih Anda?"', 0, 200, [
     c('Ceritakan pencapaian nyata', o('"Kapan Anda bisa mulai?"', { run: s => hireNow(s) }, s => odds(s)), o('"Kami akan menghubungi Anda." Mereka tidak pernah menghubungi.', { happiness: -5 }, s => 1 - odds(s), 'bad')),
