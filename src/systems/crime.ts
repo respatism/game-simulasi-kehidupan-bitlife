@@ -1,5 +1,4 @@
 import type { Life } from '../core/types';
-import { lore } from '../data/lore';
 import { COUNTRIES } from '../data/world';
 import { CRIMES, GOODS, HEISTS, RANKS, ROUTES } from '../data/crimes';
 import { act, apply, bump, has, log } from '../core/effects';
@@ -94,9 +93,6 @@ export function syndicate(s: Life, k: 'gabung' | 'tugas' | 'keluar' | 'lapor') {
     if (chance(s, crimeOdds(s, 0.22))) { const v = 900 * Math.pow(2.6, c.rank) * range(s, 0.7, 1.3); s.cash += v; bump(s, 'hasilGelap', v); apply(s, { respect: int(s, 3, 7), heat: 7, karma: -6 }); return { t: `Tugas ${t} beres. Bagianmu ${money(s, v)}.`, tone: 'good' as const }; }
     if (chance(s, 0.6)) { apply(s, { respect: -5, heat: 10, health: -6 }); return { t: `Tugas ${t} berantakan. Bos tidak senang.`, tone: 'bad' as const }; } arrest(s, 'Kejahatan terorganisasi', 6); return { t: `Tugas ${t} ternyata jebakan polisi.`, tone: 'bad' as const, quiet: true };
   });
-}
-export function flee(s: Life, country: string) {
-  return act(s, 'hukum', undefined, () => { const was = s.crime.fugitive; s.cash -= 4000; s.country = country; s.city = pick(s, COUNTRIES[country].cities); s.job = null; delete s.cooldown.rayakan; if (s.edu.stage !== 'none') s.edu.stage = 'none'; if (was) s.crime.heat = clamp(s.crime.heat - 45); apply(s, { family: -8, stress: 8 }); bump(s, 'pindah'); return { t: `Kamu pindah ke ${s.city}, ${COUNTRIES[country].name}${was ? ' dengan paspor palsu' : ''}. "${lore(s).sapaan}" Kata pertama yang menyambutmu.`, tone: 'big' as const }; });
 }
 export function surrender(s: Life) { return act(s, 'hukum', undefined, () => { s.crime.fugitive = false; arrest(s, 'Kabur dari tahanan', 5); return { t: 'Kamu menyerahkan diri ke kantor polisi.', quiet: true }; }); }
 

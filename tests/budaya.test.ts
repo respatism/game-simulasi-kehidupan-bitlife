@@ -5,7 +5,7 @@ import { EVENTS } from '../src/data/events';
 import { EV_LORE, LORE, WILAYAH } from '../src/data/lore';
 import { COUNTRIES } from '../src/data/world';
 import { jalani, kantorLokal } from '../src/systems/budaya';
-import { flee } from '../src/systems/crime';
+import { pindahKe } from '../src/systems/imigrasi';
 import { live, mk } from './bot';
 const KS = Object.keys(COUNTRIES);
 const lokalDari = (k: string) => EV_LORE.filter(e => e.id.startsWith(k + '_'));
@@ -22,7 +22,7 @@ it('teks umum memakai budaya setempat', () => {
   const k = kantorLokal(jp, 'kantor', ['X']); expect(LORE.jp.firma.some(f => k.includes(f))).toBe(true); expect(kantorLokal(id, 'kantor', ['X'])).toBe('X');
 });
 it('perantau: rindu rumah, tradisi asal, dan simpanan lama', () => {
-  const s = mk(3, 'id'); s.age = 30; s.cash = 1e5; flee(s, 'jp'); expect(s.origin).toBe('id'); expect(EVENTS.filter(e => eligible(s, e)).map(e => e.id)).toContain('rantau_rasa');
+  const s = mk(3, 'id'); s.age = 30; s.cash = 1e5; pindahKe(s, 'jp'); expect(s.origin).toBe('id'); expect(EVENTS.filter(e => eligible(s, e)).map(e => e.id)).toContain('rantau_rasa');
   jalani(s, 'jp'); jalani(s, 'id'); jalani(s, 'id'); expect(s.count.budaya).toBe(2);
   const lama = JSON.parse(JSON.stringify(mk(4, 'us'))); delete lama.origin; expect(conformLife(lama).origin).toBe('us');
 });
@@ -46,7 +46,7 @@ it('etnis menentukan nama keluarga, kisah, dan pernikahan, tanpa mengubah atribu
   const p = newPerson(b, 'tunangan', { etnis: 'id:bali', age: 22 }); b.people.push(p); const r = wed(b, p, 0, false) as { t: string }; expect(r.t).toContain('yosim pancar'); expect(r.t).toContain('adat Bali'); expect(p.name.split(' ')[0]).toMatch(/^(I|Ni|Putu|Kadek|Gede|Komang|Luh)/);
 });
 it('akar keluarga diwariskan dan simpanan lama tetap terbuka', () => {
-  const s = newLifeEt('id:minang'); s.age = 40; s.year += 40; flee(s, 'jp'); const k = addChild(s, undefined, { age: 20 }); expect(k.etnis).toBe('id:minang'); const n = continueAs(s, heirs(s).find(h => h.person?.id === k.id)!); expect(n.etnis).toBe('id:minang'); expect(n.country).toBe('jp');
+  const s = newLifeEt('id:minang'); s.age = 40; s.year += 40; pindahKe(s, 'jp'); const k = addChild(s, undefined, { age: 20 }); expect(k.etnis).toBe('id:minang'); const n = continueAs(s, heirs(s).find(h => h.person?.id === k.id)!); expect(n.etnis).toBe('id:minang'); expect(n.country).toBe('jp');
   const lama = JSON.parse(JSON.stringify(s)); delete lama.etnis; for (const p of lama.people) delete p.etnis; const t = conformLife(lama); expect(t.etnis).toBe(''); live(t, true);
   const r = { rng: 5 }; for (let i = 0; i < 50; i++) expect(seedWajah(r, 'id:papua')).toBeGreaterThan(0);
 });

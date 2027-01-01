@@ -47,13 +47,22 @@ Cukup tambah entri di berkas `src/data` terkait. UI membaca daftarnya langsung.
 - `src/ui/negara.tsx`: bendera, landmark, dan pilihan negara.
 - Token budaya untuk event umum: `{makan}`, `{jajan}`, `{minum}`, `{warung}`, `{musik}`, `{ketua}`, `{sd}`, `{smp}`, `{sma}`. Awalan `asal_` (misalnya `{asal_makan}`) memakai negara asal perantau.
 
-Menambah negara: isi `COUNTRIES`, satu profil `Lore`, minimal 4 event, minimal 3 etnis, bendera, landmark, dan tempatnya di `WILAYAH`. `tests/budaya.test.ts` memeriksa profil dan jumlah eventnya.
+Menambah negara: isi `COUNTRIES`, satu profil `Lore`, minimal 4 event, minimal 3 etnis, bendera, landmark, tempatnya di `WILAYAH`, dan aturan perbatasan di `BATAS`. `tests/budaya.test.ts` memeriksa profil dan jumlah eventnya.
 
 ### Etnis
 - `src/data/etnis/{nusantara,asia,barat}.ts`: satu entri `et(...)` per etnis: nama orang, masakan, pegangan hidup, tradisi, adat nikah, dan satu kisah khas.
 - `Life.etnis` dan `Person.etnis` berisi `negara:kunci` (misalnya `id:sunda`). Etnis diwariskan ke anak dan tetap terbawa saat pindah negara. Simpanan lama kosong, lalu pemain memilihnya di Aksi → Budaya.
 - Etnis tidak mengubah atribut, peluang, atau sifat. Efek tradisinya sama untuk semua. Jaga aturan ini saat menambah data.
 - `EV_AKAR` adalah kisah bersama dengan token `{etnis}`, `{akar_makan}`, `{akar_tradisi}`, `{pegangan}`, `{arti}`, serta `{etnis_n}` dan `{akar_makan_n}` untuk orang yang terlibat.
+
+## Pindah ke luar negeri
+- `src/data/perbatasan.ts` (`BATAS`): kebebasan keluar, kekuatan paspor, seberapa selektif menerima pendatang, kerawanan konflik, dan usia wajib militer. `BLOK` berisi kawasan bebas menetap.
+- `src/systems/imigrasi.ts`: `halangan()` memberi alasan sebuah jalur terkunci, `faktor()` daftar hal yang menaikkan atau menurunkan peluang, `peluang()` hasil akhirnya. `berangkat()` mencoba pindah (sekali setahun), `pindahKe()` memindahkan tanpa syarat.
+- `Life.paspor` adalah kewarganegaraan dan bisa berubah lewat `jadiWarga()`. `Life.situasi` mencatat konflik, krisis, atau wabah; `imigrasiYear()` memulai dan mengakhirinya. Event terkait ada di `src/data/events/situasi.ts`.
+- Datanya penyederhanaan untuk permainan, bukan acuan imigrasi.
+
+## Tinggi layar
+`src/ui/tinggi.ts` mengisi `--tinggi` dengan area yang benar-benar terlihat. Pakai `var(--tinggi,100dvh)`, bukan `100vh` atau `position:fixed;inset:0`, supaya tombol bawah tidak tertutup bilah browser. Tombol Lahir dan Kembali menempel di atas layar.
 
 ## Antarmuka
 - `Tabs` di `src/ui/kit.tsx` otomatis membuat isi induknya bisa digeser. Gerakan yang dimulai di penggeser, grafik, atau elemen yang bisa digulir mendatar diabaikan (`DIAM`).

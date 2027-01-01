@@ -7,19 +7,19 @@ import { ILLNESS, SELF, selfAct, treat } from '../../systems/health';
 import { money, pct, usable } from '../../core/util';
 import * as B from '../../systems/budaya';
 import { LORE, lore } from '../../data/lore';
-import { Bendera, OpsiNegara } from '../negara';
+import { Bendera } from '../negara';
+import { Imigrasi } from './imigrasi';
 import { Acts, Bar, Btn, Card, Empty, Tabs } from '../kit';
-import { confirm, go, life, paint, run, ui } from '../store';
+import { go, life, paint, run, ui } from '../store';
 const DONE = 'Sudah tahun ini'; const once = (id: string, m = 1) => !usable(life(), id, m);
 export function Aksi() {
   const s = life(), jail = !!s.crime.prison; const t = jail && ui.tabs.aksi === 'gelap' ? 'penjara' : !jail && ui.tabs.aksi === 'penjara' ? 'gelap' : ui.tabs.aksi;
-  return <><Tabs cur={t} set={k => go('aksi', k)} list={[['diri', 'Diri'], ['budaya', 'Budaya'], [jail ? 'penjara' : 'gelap', jail ? 'Penjara' : 'Dunia Bawah'], ['catatan', 'Catatan hukum']]} />{t === 'diri' ? <Diri /> : t === 'budaya' ? <Budaya /> : t === 'gelap' ? <Gelap /> : t === 'penjara' ? <Penjara /> : <Catatan />}</>;
+  return <><Tabs cur={t} set={k => go('aksi', k)} list={[['diri', 'Diri'], ['budaya', 'Budaya'], ['pindah', 'Luar Negeri'], [jail ? 'penjara' : 'gelap', jail ? 'Penjara' : 'Dunia Bawah'], ['catatan', 'Catatan hukum']]} />{t === 'diri' ? <Diri /> : t === 'budaya' ? <Budaya /> : t === 'pindah' ? <Imigrasi /> : t === 'gelap' ? <Gelap /> : t === 'penjara' ? <Penjara /> : <Catatan />}</>;
 }
 function Diri() {
   const s = life(), jail = !!s.crime.prison;
   return <>{s.illness.map(i => { const d = ILLNESS[i.id]; return <Card key={i.id} tone="warn" title={d.name} sub={d.chronic ? 'Penyakit kronis, memburuk tanpa pengobatan' : 'Bisa sembuh sendiri, pelan-pelan'}><Btn kind="main" off={s.cash < d.cost || once('obat:' + i.id)} why={s.cash < d.cost ? `Butuh ${money(s, d.cost)}` : DONE} on={() => run(x => treat(x, i.id))}>Obati, {money(s, d.cost)}</Btn></Card>; })}
-    <div class="grid">{SELF.filter(a => s.age >= a.min && (!jail || a.jail)).map(a => <Card key={a.id} title={a.name} sub={a.desc}><Btn off={once('diri:' + a.id) || s.cash < a.cost} why={once('diri:' + a.id) ? DONE : 'Dana kurang'} on={() => run(x => selfAct(x, a))}>{a.cost ? money(s, a.cost) : 'Lakukan'}</Btn></Card>)}</div>{s.age < 1 && <Empty>Kamu masih bayi. Tugasmu tidur dan menangis.</Empty>}
-    {s.age >= 18 && !jail && <Pindah />}</>;
+    <div class="grid">{SELF.filter(a => s.age >= a.min && (!jail || a.jail)).map(a => <Card key={a.id} title={a.name} sub={a.desc}><Btn off={once('diri:' + a.id) || s.cash < a.cost} why={once('diri:' + a.id) ? DONE : 'Dana kurang'} on={() => run(x => selfAct(x, a))}>{a.cost ? money(s, a.cost) : 'Lakukan'}</Btn></Card>)}</div>{s.age < 1 && <Empty>Kamu masih bayi. Tugasmu tidur dan menangis.</Empty>}</>;
 }
 function Akar() {
   const s = life(), a = etnisDari(s.etnis); const [k, setK] = useState(''); const jail = !!s.crime.prison;
@@ -38,7 +38,6 @@ function Budaya() {
       <Card title={`Makan ${l.makan}`} sub="Bahagia naik, stres turun"><Btn off={once('kuliner') || s.cash < 15} why={once('kuliner') ? DONE : 'Dana kurang'} on={() => run(B.kuliner)}>{money(s, 15)}</Btn></Card></>}
     <Card title="Paspor budaya" sub={`${kenal.length} dari ${Object.keys(LORE).length} negara. Pindah negara untuk mengenal lebih banyak.`}>{kenal.length ? <div class="paspor">{kenal.map(k => <span key={k}><Bendera co={k} />{COUNTRIES[k].name}</span>)}</div> : <Empty>Jalani satu tradisi untuk mendapat cap pertamamu.</Empty>}</Card></>;
 }
-function Pindah() { const s = life(); const [c, setC] = useState(Object.keys(COUNTRIES).find(k => k !== s.country)!); const to = c === s.country ? Object.keys(COUNTRIES).find(k => k !== s.country)! : c; return <Card title="Pindah negara" sub={`Sekarang di ${s.city}, ${COUNTRIES[s.country].name}. Pindah berarti melepas pekerjaan dan sekolah.`}><label>Tujuan<select id="tujuan" value={to} onChange={e => setC(e.currentTarget.value)}><OpsiNegara kecuali={s.country} /></select></label><Btn off={s.cash < 4000} why={`Butuh ${money(s, 4000)}`} on={() => confirm(`Pindah ke ${COUNTRIES[to].name}?`, 'Pekerjaan dan sekolahmu ditinggalkan.', 'Pindah', () => run(x => X.flee(x, to)))}>Pindah, {money(s, 4000)}</Btn></Card>; }
 function Gelap() {
   const s = life(), c = s.crime; const [n, setN] = useState(1); if (s.age < 12) return <Empty>Dunia Bawah belum tertarik pada anak seusiamu.</Empty>; const st = X.stock(s);
   return <><Card tone={c.heat > 35 || c.fugitive ? 'warn' : ''} title={c.fugitive ? 'Kamu buronan' : c.heat > 35 ? 'Polisi mengincarmu' : 'Situasi aman'} sub="Semakin panas, semakin besar peluang digerebek. Tiap tahun mendingin."><Bar label="Tingkat buron" v={c.heat} tone={c.heat > 35 ? 'low' : ''} /><Bar label="Respek jalanan" v={c.respect} />{c.fugitive && <Btn kind="danger" on={() => run(X.surrender)}>Menyerahkan diri</Btn>}</Card>

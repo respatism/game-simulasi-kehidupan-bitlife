@@ -81,7 +81,7 @@ export interface Dynasty { id: string; surname: string; tree: Record<string, Tre
 export interface Life {
   v: 1; id: string; rng: number; uid: number;
   first: string; last: string; gender: Gender; seed: number; likes: 'pria' | 'wanita' | 'semua';
-  country: string; /** negara asal; beda dengan `country` berarti perantau */ origin: string; /** akar keluarga, `negara:kunci`; kosong di simpanan lama */ etnis: string; city: string; born: number; year: number; age: number;
+  country: string; /** negara asal; beda dengan `country` berarti perantau */ origin: string; /** kewarganegaraan; berubah lewat naturalisasi */ paspor: string; /** usia saat tiba di negara sekarang */ tiba: number; /** keadaan genting di negara ini */ situasi: { jenis: 'konflik' | 'krisis' | 'wabah'; sisa: number } | null; /** akar keluarga, `negara:kunci`; kosong di simpanan lama */ etnis: string; city: string; born: number; year: number; age: number;
   alive: boolean; cause: string;
   stats: Record<StatKey, number>;
   stress: number; traits: string[]; talent: string;

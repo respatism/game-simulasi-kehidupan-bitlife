@@ -9,6 +9,7 @@ import { crimeYear } from '../systems/crime';
 import { healthYear } from '../systems/health';
 import { financeYear, worthYear } from '../systems/finance';
 import { loreToken, lore } from '../data/lore';
+import { imigrasiYear } from '../systems/imigrasi';
 import { sunyiEtnis, tokenEtnis } from '../data/etnis';
 import { budayaYear } from '../systems/budaya';
 import { checkChallenge } from '../data/challenges';
@@ -109,6 +110,7 @@ export function ageUp(s: Life): boolean {
   const L = [...eduYear(s), ...careerYear(s), ...bizYear(s), ...fameYear(s), ...crimeYear(s)];
   financeYear(s, L);
   budayaYear(s);
+  imigrasiYear(s);
   const cause = healthYear(s);
   worthYear(s); s.used = {};
   if (cause) { die(s, cause); checkChallenge(s); return true; }

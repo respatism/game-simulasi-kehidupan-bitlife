@@ -16,6 +16,8 @@ export const COUNTRIES: Record<string, Country> = {
     male: w('Haruto Ren Sota Yuto Kaito Daiki Takumi Kenji Hiroshi Ryo'), female: w('Yui Hina Sakura Aoi Rin Mei Akari Haruka Naomi Emi'), last: w('Sato Suzuki Takahashi Tanaka Watanabe Ito Yamamoto Nakamura Kobayashi Kato') },
   kr: { name: 'Korea Selatan', cur: '₩', rate: 830, cities: ['Seoul', 'Busan', 'Incheon', 'Daegu', 'Jeju'], law: 1.2, tax: 0.18, health: 1.15, life: 5,
     male: w('Minjun Seojun Dohyun Jiho Hyunwoo Junseo Taeyang Jaehyun'), female: w('Seoyeon Jiwoo Haeun Minseo Yuna Subin Jiyoung Chaewon'), last: w('Kim Lee Park Choi Jung Kang Cho Yoon Jang Lim') },
+  kp: { name: 'Korea Utara', cur: '₩', rate: 500, cities: ['Pyongyang', 'Hamhung', 'Chongjin', 'Wonsan', 'Sinuiju', 'Hyesan'], law: 1.7, tax: 0.05, health: 0.72, life: -5,
+    male: w('Chol Yong Kwang Hyok Sung Myong Chang Nam'), female: w('Hyang Sol Ok Kyong Un Ryon Chun Kum'), last: w('Kim Ri Pak Choe Jong Kang Jo Han Ro O') },
   in: { name: 'India', cur: '₹', rate: 21, cities: ['Mumbai', 'Delhi', 'Bengaluru', 'Chennai', 'Kolkata'], law: 0.9, tax: 0.13, health: 0.9, life: -1,
     male: w('Arjun Rahul Vikram Rohan Aditya Kabir Dev Sanjay Ishaan'), female: w('Ananya Priya Diya Kavya Isha Meera Riya Neha Tara'), last: w('Sharma Patel Singh Gupta Reddy Iyer Khan Das Mehta Nair') },
   us: { name: 'Amerika Serikat', cur: '$', rate: 1, cities: ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Miami', 'Seattle'], law: 1.1, tax: 0.22, health: 1, life: 1,

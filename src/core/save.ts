@@ -43,6 +43,8 @@ export function conformLife(x: unknown): Life {
   const l = conform(blankLife({ first: 'A', last: 'B', gender: 'pria', country: 'id', city: 'Jakarta', likes: 'semua', seed: 1 }), x) as Life;
   if (!COUNTRIES[l.country]) l.country = 'id';
   l.origin = typeof x.origin === 'string' && COUNTRIES[x.origin] ? x.origin : l.country; // simpanan lama belum punya negara asal
+  l.paspor = typeof x.paspor === 'string' && COUNTRIES[x.paspor] ? x.paspor : l.origin;
+  if (!l.situasi || !['konflik', 'krisis', 'wabah'].includes(l.situasi.jenis) || !Number.isFinite(l.situasi.sisa)) l.situasi = null;
   l.etnis = typeof x.etnis === 'string' && etnisDari(x.etnis) ? x.etnis : ''; // kosong: pemain bisa memilihnya di Budaya
   if (!l.dynasty.tree[l.treeId]) throw new Error('Data keluarga di berkas ini rusak.');
   if (TICKERS.some(t => !Array.isArray(l.market.prices[t.id]))) initMarket(l);

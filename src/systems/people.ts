@@ -2,6 +2,7 @@ import type { Gender, Life, Person, RelKind, TreeNode } from '../core/types';
 import { lore } from '../data/lore';
 import { acakEtnis, etnisDari, seedWajah } from '../data/etnis';
 import { COUNTRIES, NPC_JOBS, PERSON_TRAITS } from '../data/world';
+import { BATAS } from '../data/perbatasan';
 import { act, apply, bump, has, log } from '../core/effects';
 import { chance, clamp, gauss, int, money, pick, range, rnd, uid, use } from '../core/util';
 
@@ -77,10 +78,12 @@ export function askMoney(s: Life, p: Person) {
 export function findSuitors(s: Life) {
   use(s, 'jodoh');
   s.suitors = [0, 1, 2].map(() => newPerson(s, 'teman', {
-    gender: s.likes === 'semua' ? (chance(s, 0.5) ? 'pria' : 'wanita') : s.likes, age: Math.max(18, Math.round(s.age + gauss(s) * 4)), close: int(s, 25, 50),
+    gender: s.likes === 'semua' ? (chance(s, 0.5) ? 'pria' : 'wanita') : s.likes, age: Math.max(18, Math.round(s.age + gauss(s) * 4)), close: int(s, 25, 50), ...(chance(s, 0.12) ? { etnis: etnisAsing(s) } : {}),
   }));
   apply(s, { cash: -30 });
 }
+/** Sesekali calon pasangan datang dari negara lain; tidak di negara yang tertutup. */
+export const etnisAsing = (s: Life) => { const k = Object.keys(COUNTRIES).filter(c => c !== s.country && BATAS[c].keluar < 3); return acakEtnis(s, pick(s, BATAS[s.country].keluar === 3 ? [s.country] : k)); };
 export function charm(s: Life, p: Person) {
   return clamp(0.45 + (s.stats.looks - p.looks) / 160 + s.fame.fame / 250 + (s.stats.karma - 50) / 400 + (has(s, 'karismatik') ? 0.12 : 0) + (p.trait === 'materialistis' ? Math.min(0.25, s.cash / 400000) : 0) - (s.crime.prison ? 1 : 0), 0.05, 0.95);
 }

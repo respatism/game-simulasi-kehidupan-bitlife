@@ -28,6 +28,7 @@ const FLAG: Record<string, () => JSX.Element> = {
   za: () => <>{h('#e03c31', '#001489')}<path d="M0 0L13 9L0 18M12 9H28" stroke="#fff" stroke-width="7" fill="none" /><path d="M0 0L12 9L0 18Z" fill="#ffb81c" /><path d="M0 0L13 9L0 18M12 9H28" stroke="#007749" stroke-width="4" fill="none" /><path d="M0 3.500L7.300 9L0 14.500Z" fill="#111" /></>,
   nz: () => <><rect width="28" height="18" fill="#00247d" /><g transform="scale(.5)">{union}</g>{([[21, 3.5], [21, 14.5], [17.8, 8], [24.2, 7]] as const).map(([x, y]) => <g key={x}>{star(x, y, 1.8, '#fff')}{star(x, y, 1.2, '#cc142b')}</g>)}</>,
   ir: () => <>{h('#239f40', '#fff', '#da0000')}<path d="M14 6.800v4.400M12.300 7.600q-1.300 2 1 3.300M15.700 7.600q1.300 2-1 3.300" stroke="#da0000" stroke-width=".8" fill="none" /></>,
+  kp: () => <><rect width="28" height="18" fill="#024fa2" /><rect y="3" width="28" height="12" fill="#fff" /><rect y="4" width="28" height="10" fill="#ed1c27" /><circle cx="10" cy="9" r="3.900" fill="#fff" />{star(10, 9.2, 3.7, '#ed1c27')}</>,
 };
 export const BenderaIsi = ({ co }: { co: string }) => (FLAG[co] ?? FLAG.id)();
 export const Bendera = ({ co }: { co: string }) => <svg class="bendera" viewBox="0 0 28 18" preserveAspectRatio="none" role="img" aria-label={`Bendera ${COUNTRIES[co]?.name}`}><BenderaIsi co={co} /></svg>;
@@ -70,5 +71,6 @@ const MARK: Record<string, () => JSX.Element> = {
   za: () => <>{P('M-10 60L8 24H72L90 60Z', '#7d8f86')}{P('M8 24H72L76 32Q60 27 44 31Q24 27 4 32Z', '#f2f4f3')}{P('M50 60V50h8V60ZM62 60V46h9V60ZM10 60V50h9V60Z', '#e7d3a8')}</>,
   nz: () => <>{P('M-8 60L16 30L26 38L44 10L62 36L70 30L90 60Z', '#8193a3')}{P('M44 10L54 25L47 23L42 29L37 21ZM16 30L21 34L15 38L10 37Z', '#fff')}<circle cx="18" cy="55" r="4" fill="#f7f4ea" /><circle cx="60" cy="56" r="3.400" fill="#f7f4ea" /></>,
   ir: () => <>{P('M8 60L16 30Q20 18 34 14H46Q60 18 64 30L72 60H56V46Q40 24 24 46V60Z', '#efe9dc')}{P('M24 46Q40 24 56 46V60H50V48Q40 34 30 48V60H24Z', '#5f9aa8')}{P('M30 14H50V8H30Z', '#cfc5b0')}</>,
+  kp: () => <>{P('M40 -4L62 60H18Z', '#9fb4c0')}{P('M40 -4L46 60H34Z', '#c3d2da')}{P('M40 -4L62 60H54Z', '#7e95a3')}{P('M0 60V46H14V60ZM66 60V42H80V60Z', '#c9b9a0')}</>,
 };
 export const Landmark = ({ co }: { co: string }) => (MARK[co] ?? MARK.id)();

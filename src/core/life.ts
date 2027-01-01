@@ -17,7 +17,7 @@ export function blankLife(o: NewOpts): Life {
   const year = o.year ?? new Date().getFullYear(); const id = 'L' + (seed >>> 0).toString(36);
   return {
     v: 1, id, rng: seed, uid: 0, first: o.first, last: o.last, gender: o.gender, seed: Math.abs(seed) + 1, likes: o.likes,
-    country: o.country, origin: o.country, etnis: o.etnis ?? '', city: o.city, born: year, year, age: 0, alive: true, cause: '',
+    country: o.country, origin: o.country, paspor: o.country, tiba: 0, situasi: null, etnis: o.etnis ?? '', city: o.city, born: year, year, age: 0, alive: true, cause: '',
     stats: o.stats ?? { happiness: 70, health: 90, smarts: 50, looks: 50, karma: 50 }, stress: 5, traits: [], talent: 'none',
     cash: 0, loan: 0, studentLoan: 0, lifestyle: 1,
     edu: { stage: 'none', yearsLeft: 0, grades: 60, popular: 50, hasSma: false, dropped: false, degrees: [] },
@@ -102,7 +102,7 @@ export function continueAs(old: Life, h: Heir): Life {
   const e = estate(old); const n = h.node; const p = h.person;
   const s = blankLife({ first: n.name.slice(0, n.name.length - old.last.length).trim() || n.name, last: old.last, gender: n.gender, country: old.country, etnis: old.etnis, city: old.city, likes: n.gender === 'pria' ? 'wanita' : 'pria', seed: old.rng ^ n.seed, god: old.settings.god, time: old.settings.time, year: n.born });
   s.uid = old.uid; s.dynasty = structuredClone(old.dynasty); s.market = structuredClone(old.market); s.year = old.year; s.age = h.age; s.gen = n.gen; s.treeId = n.id; s.seed = n.seed;
-  s.dynasty.tree[n.id].played = true;
+  s.dynasty.tree[n.id].played = true; s.paspor = old.paspor; s.situasi = old.situasi && { ...old.situasi };
   s.dynasty.past.push({ name: `${old.first} ${old.last}`, born: old.born, died: old.year, age: old.age, worth: Math.round(netWorth(old)), cause: old.cause, title: lifeTitle(old), score: lifeScore(old) });
   const g = (v?: number) => Math.round(v ?? clamp(55 + gauss(s) * 18));
   s.stats = { happiness: int(s, 45, 65), health: g(p?.health ?? 85), smarts: g(p?.smarts), looks: g(p?.looks), karma: 50 };
