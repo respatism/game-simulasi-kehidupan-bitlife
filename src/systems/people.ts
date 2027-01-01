@@ -1,4 +1,5 @@
 import type { Gender, Life, Person, RelKind, TreeNode } from '../core/types';
+import { rupaPenuh, warisi } from '../data/rupa';
 import { lore } from '../data/lore';
 import { acakEtnis, etnisDari, seedWajah } from '../data/etnis';
 import { gajiLokal, kerjaKelas, KERJA_NPC, peluangKelas } from '../data/ekonomi';
@@ -37,9 +38,9 @@ export function newPerson(s: Life, kind: RelKind, o: Partial<Person> = {}): Pers
   };
 }
 export function addPerson(s: Life, kind: RelKind, o: Partial<Person> = {}) { const p = newPerson(s, kind, o); s.people.push(p); return p; }
-export function addTree(s: Life, p: Pick<Person, 'name' | 'gender' | 'seed'>, gen: number, born: number, parents: string[]): TreeNode {
+export function addTree(s: Life, p: Pick<Person, 'name' | 'gender' | 'seed' | 'rupa'>, gen: number, born: number, parents: string[]): TreeNode {
   const id = uid(s, 't');
-  return s.dynasty.tree[id] = { id, name: p.name, gender: p.gender, born, gen, parents, spouses: [], seed: p.seed };
+  return s.dynasty.tree[id] = { id, name: p.name, gender: p.gender, born, gen, parents, spouses: [], seed: p.seed, ...(p.rupa && { rupa: { ...p.rupa } }) };
 }
 
 export const first = (p: { name: string }) => p.name.split(' ')[0];
@@ -120,6 +121,7 @@ export function addChild(s: Life, other: Person | undefined, o: Partial<Person> 
   const mix = (k: 'smarts' | 'looks') => clamp((s.stats[k] + (other?.[k] ?? 50)) / 2 + gauss(s) * 14);
   const g: Gender = o.gender ?? (chance(s, 0.5) ? 'pria' : 'wanita');
   const c = addPerson(s, 'anak', { gender: g, name: `${fname(s, g, s.etnis, s.last)} ${s.last}`, etnis: s.etnis, age: 0, close: 80, smarts: mix('smarts'), looks: mix('looks'), health: int(s, 75, 98), money: 0, job: undefined, ...o });
+  c.rupa ??= warisi(c.seed, rupaPenuh(s.seed, s.gender, s.rupa, s.etnis), other && rupaPenuh(other.seed, other.gender, other.rupa, other.etnis));
   const t = addTree(s, c, s.gen + 1, s.year - c.age, [s.treeId, ...(other?.tree ? [other.tree] : [])]); c.tree = t.id; bump(s, 'anak'); return c;
 }
 export function adopt(s: Life) {
@@ -152,7 +154,8 @@ export function peopleYear(s: Life) {
     if (rnd(s) < 0.00006 * Math.exp(0.098 * p.age) * (1.7 - p.health / 100)) personDies(s, p);
     else if (p.kind === 'anak' && p.tree && p.age >= 23 && p.age <= 39 && s.gen + 2 < 60 && chance(s, 0.09)) {
       const g: Gender = chance(s, 0.5) ? 'pria' : 'wanita';
-      const t = addTree(s, { name: `${fname(s, g, s.etnis, s.last)} ${s.last}`, gender: g, seed: seedWajah(s, s.etnis) }, s.gen + 2, s.year, [p.tree]);
+      const nama = `${fname(s, g, s.etnis, s.last)} ${s.last}`, seed = seedWajah(s, s.etnis);
+      const t = addTree(s, { name: nama, gender: g, seed, rupa: warisi(seed, rupaPenuh(p.seed, p.gender, p.rupa, p.etnis), rupaPenuh(seed + 7, g)) }, s.gen + 2, s.year, [p.tree]);
       bump(s, 'cucu'); apply(s, { happiness: 7 }); log(s, 'relasi', `Cucumu, ${t.name}, lahir dari ${first(p)}.`, 'good');
     }
   }

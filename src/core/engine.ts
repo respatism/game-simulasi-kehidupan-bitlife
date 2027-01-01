@@ -61,7 +61,7 @@ export function prune(s: Life) {
 /* ---------- teks & resolusi ---------- */
 export const personOf = (s: Life, p?: PendingEvent) => p?.person ? s.people.find(q => q.id === p.person) : undefined;
 export function fill(s: Life, t: string, p?: Person, vars: PendingEvent['vars'] = {}): string {
-  return cap(t.replace(/\{\$(\d+)\}/g, (_, n) => money(s, +n)).replace(/\{(\w+)\}/g, (m, k: string) => {
+  return cap(t.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, (_, a: string, b: string) => (s.gender === 'pria' ? a : b)).replace(/\{\$(\d+)\}/g, (_, n) => money(s, +n)).replace(/\{(\w+)\}/g, (m, k: string) => {
     if (k in vars) return String(vars[k]).toLowerCase() === String(vars[k]) || k !== 'crime' && k !== 'target' ? String(vars[k]) : String(vars[k]).toLowerCase();
     switch (k) {
       case 'n': return p ? p.name.split(' ')[0] : 'seseorang';
@@ -103,7 +103,7 @@ export function die(s: Life, cause: string) {
 const QUIET: [number, number, string[]][] = [
   [0, 4, ['Kamu belajar berjalan sambil berpegangan pada kursi.', 'Kamu menolak semua sayur berwarna hijau.', 'Kamu tertawa setiap kali melihat kipas angin.', 'Kamu punya teman khayalan bernama Pak Bubu.']],
   [5, 12, ['Kamu mengumpulkan tutup botol dalam stoples.', 'Gigi susumu tanggal dan dilempar ke atap.', 'Kamu bercita-cita jadi astronaut minggu ini.']],
-  [13, 17, ['Suaramu mulai berubah, begitu juga selera musikmu.', 'Kamu menghabiskan sore di lapangan dekat rumah.', 'Kamu menulis puisi yang tak akan kamu tunjukkan pada siapa pun.']],
+  [13, 17, ['{Suaramu|Tinggi badanmu} mulai berubah, begitu juga selera musikmu.', 'Kamu menghabiskan sore di lapangan dekat rumah.', 'Kamu menulis puisi yang tak akan kamu tunjukkan pada siapa pun.']],
   [18, 40, ['Kamu akhirnya paham cara kerja mesin cuci.', 'Tahun ini lewat secepat akhir pekan.', 'Kamu mengganti kasur. Hidup terasa lebih baik.', 'Kamu berlangganan tiga aplikasi dan lupa membatalkannya.', 'Kamu belajar memarkir mundur dalam satu kali coba.', 'Tanaman hiasmu bertahan hidup setahun penuh.', 'Kamu menghafal semua jalan tikus di kota ini.', 'Kamu mencoba bangun pagi. Bertahan sembilan hari.']],
   [41, 64, ['Kamu mulai suka bangun pagi.', 'Kacamata baca pertamamu tiba.', 'Kamu mengeluhkan musik zaman sekarang.', 'Punggungmu kini bisa meramal hujan.', 'Kamu menyimpan kantong plastik di dalam kantong plastik.', 'Lagu masa mudamu kini diputar di radio nostalgia.', 'Kamu memperbaiki keran sendiri dan menceritakannya ke semua orang.']],
   [65, 200, ['Kamu memberi makan burung setiap pagi.', 'Kamu bercerita kisah yang sama tiga kali, dan semua tetap mendengarkan.', 'Teh sore di teras jadi acara utama hari ini.', 'Kamu mengetik pesan dengan satu jari dan huruf besar semua.', 'Kamu tertidur di depan televisi dan menyangkalnya.', 'Semua orang di pasar kini memanggilmu dengan hormat.']],
@@ -124,7 +124,7 @@ export function ageUp(s: Life): boolean {
   if (cause) { die(s, cause); checkChallenge(s); return true; }
   if (s.age === 18) log(s, 'umum', 'Kamu resmi dewasa. Tagihan pun mulai mengenal namamu.');
   if (s.age === 60 && s.job) log(s, 'karier', 'Kamu sudah bisa mengajukan pensiun dari menu Karier.');
-  if (s.log.length === start || chance(s, 0.25)) { const q = QUIET.find(x => s.age >= x[0] && s.age <= x[1]); if (q && !s.crime.prison) { const seen = new Set(s.log.slice(-40).map(e => e.text)); const l = lore(s); const khas = [...(s.age < 5 ? [] : s.age < 13 ? l.kecil : s.age < 18 ? [] : s.age < 65 ? l.dewasa : l.tua), ...sunyiEtnis(s)]; const segar = khas.filter(t => !seen.has(t)); const fresh = segar.length && chance(s, 0.4) ? segar : q[2].filter(t => !seen.has(t)); if (fresh.length) log(s, 'umum', sample(s, fresh, 1)[0]); } else if (s.crime.prison) log(s, 'hukum', `Tahun ke-${s.crime.prison.served} dari ${s.crime.prison.sentence} di penjara.`); }
+  if (s.log.length === start || chance(s, 0.25)) { const q = QUIET.find(x => s.age >= x[0] && s.age <= x[1]); if (q && !s.crime.prison) { const seen = new Set(s.log.slice(-40).map(e => e.text)); const l = lore(s); const khas = [...(s.age < 5 ? [] : s.age < 13 ? l.kecil : s.age < 18 ? [] : s.age < 65 ? l.dewasa : l.tua), ...sunyiEtnis(s)]; const segar = khas.filter(t => !seen.has(t)); const fresh = segar.length && chance(s, 0.4) ? segar : q[2].filter(t => !seen.has(fill(s, t))); if (fresh.length) log(s, 'umum', fill(s, sample(s, fresh, 1)[0])); } else if (s.crime.prison) log(s, 'hukum', `Tahun ke-${s.crime.prison.served} dari ${s.crime.prison.sentence} di penjara.`); }
   drawEvents(s); prune(s); checkChallenge(s);
   if (partner(s)?.kind === 'pasangan') s.count.maxNikah = Math.max(s.count.maxNikah ?? 0, partner(s)!.years);
   s.stress = clamp(s.stress); return true;

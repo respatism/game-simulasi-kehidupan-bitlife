@@ -2,6 +2,9 @@
 export type Cat = 'umum' | 'karier' | 'uang' | 'relasi' | 'hukum';
 export type StatKey = 'happiness' | 'health' | 'smarts' | 'looks' | 'karma';
 export type Gender = 'pria' | 'wanita';
+/** Ciri wajah dan busana; lihat data/rupa.ts. Hanya ciri yang dipilih atau diwariskan yang disimpan. */
+export type KunciRupa = 'kulit' | 'muka' | 'hidung' | 'bibir' | 'ciri' | 'mata' | 'iris' | 'alis' | 'kaca' | 'rambut' | 'warna' | 'uban' | 'bulu' | 'kepala' | 'kain' | 'anting' | 'baju' | 'warnaBaju';
+export type Rupa = Partial<Record<KunciRupa, number>>;
 export type Tone = 'good' | 'bad' | 'neutral' | 'big';
 export type RelKind =
   | 'ayah' | 'ibu' | 'saudara' | 'anak' | 'pacar' | 'tunangan' | 'pasangan'
@@ -10,7 +13,7 @@ export type RelKind =
 export interface Person {
   id: string; name: string; gender: Gender; age: number; kind: RelKind; alive: boolean;
   close: number; smarts: number; looks: number; health: number; money: number;
-  trait: string; job?: string; /** id etnis, `negara:kunci` */ etnis?: string; years: number; prenup?: boolean; seed: number;
+  trait: string; job?: string; /** id etnis, `negara:kunci` */ etnis?: string; years: number; prenup?: boolean; seed: number; rupa?: Rupa;
   /** reaksi terakhir kepada pemain (kunci RASA) dan usia pemain saat itu */ rasa?: string; rasaTh?: number;
   /** id di pohon keluarga dinasti, bila anggota keluarga */
   tree?: string; pregnant?: boolean;
@@ -72,7 +75,7 @@ export interface FameState {
 
 export interface TreeNode {
   id: string; name: string; gender: Gender; born: number; died?: number; gen: number;
-  parents: string[]; spouses: string[]; played?: boolean; seed: number; note?: string; worth?: number;
+  parents: string[]; spouses: string[]; played?: boolean; seed: number; rupa?: Rupa; note?: string; worth?: number;
 }
 
 export interface GenerationSummary { name: string; born: number; died: number; age: number; worth: number; cause: string; title: string; score: number }
@@ -81,7 +84,7 @@ export interface Dynasty { id: string; surname: string; tree: Record<string, Tre
 
 export interface Life {
   v: 1; id: string; rng: number; uid: number;
-  first: string; last: string; gender: Gender; seed: number; likes: 'pria' | 'wanita' | 'semua';
+  first: string; last: string; gender: Gender; seed: number; rupa: Rupa; likes: 'pria' | 'wanita' | 'semua';
   country: string; /** negara asal; beda dengan `country` berarti perantau */ origin: string; /** kewarganegaraan; berubah lewat naturalisasi */ paspor: string; /** usia saat tiba di negara sekarang */ tiba: number; /** keadaan genting di negara ini */ situasi: { jenis: 'konflik' | 'krisis' | 'wabah'; sisa: number } | null; /** akar keluarga, `negara:kunci`; kosong di simpanan lama */ etnis: string; city: string; born: number; year: number; age: number;
   alive: boolean; cause: string;
   stats: Record<StatKey, number>;

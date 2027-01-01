@@ -45,6 +45,12 @@ Cukup tambah entri di berkas `src/data` terkait. UI membaca daftarnya langsung.
 - `Profile.lihat` mencatat event yang pernah tampil di semua kehidupan. `ingat()` dan `segar()` di `engine.ts` mengecilkan peluang event yang baru dilihat.
 - `tests/harian.test.ts` menjaga tiap usia punya cukup event dan kehidupan berurutan tidak berisi event yang sama.
 
+### Usia dan gender
+- Awalan label pilihan membatasi siapa yang melihatnya: `<18+>`, `<6-12>`, `<-65>`, `<pria>`, `<wanita>`, `<wanita 18+>`. Berlaku di `c()`, `cx()`, dan format baris.
+- `{teks pria|teks wanita}` di cerita, pilihan, atau hasil mengikuti gender pemain. Di format baris, `#pria` dan `#wanita` membatasi event, dan `@anak(3-8)` memilih tokoh dengan rentang usia itu.
+- `sesuaikan()` di `events/index.ts` menahan event yang menyebut orang tua, kakek-nenek, atau paman-bibi bila mereka sudah tidak wajar ada.
+- `tests/usia.test.ts` memeriksa setiap event di setiap usia dan gender.
+
 ## Negara dan budaya
 - `src/data/world.ts`: nama, kota, mata uang, hukum, pajak, dan kesehatan tiap negara.
 - `src/data/lore/{asean,asia,eropa,benua,lanjut}.ts`: profil budaya (`Lore`) dan event khas tiap negara. `lokal('jp')` membuat event yang hanya muncul di Jepang.
@@ -68,6 +74,13 @@ Menambah negara: isi `COUNTRIES`, satu profil `Lore`, minimal 4 event, minimal 3
 
 ## Tinggi layar
 `src/ui/tinggi.ts` mengisi `--tinggi` dengan area yang benar-benar terlihat. Pakai `var(--tinggi,100dvh)`, bukan `100vh` atau `position:fixed;inset:0`, supaya tombol bawah tidak tertutup bilah browser. Tombol Lahir dan Kembali menempel di atas layar.
+
+## Rupa dan potret
+- `src/data/rupa.ts`: daftar ciri (`CIRI`), penurunan dari seed (`rupaPenuh`), dan pewarisan (`warisi`, `mirip`). Yang disimpan di `Life`, `Person`, dan `TreeNode` hanya ciri yang dipilih atau diwariskan, jadi simpanan lama tetap terbuka.
+- `src/ui/wajah.tsx`: satu komponen `Face` untuk semua orang. Proporsi, uban, keriput, kebotakan, raut, dan busana dihitung dari usia, rupa, suasana hati, kesehatan, dan pekerjaan. Atribut Penampilan hanya mengubah potret usia 18 ke atas. Pakai pembungkus `WajahDiri`, `WajahOrang`, `WajahSimpul`.
+- `src/ui/rupa.tsx`: penyunting, dipakai saat membuat karakter dan di God Mode (diri sendiri dan orang lain). `god.rupa()` ikut memperbarui silsilah.
+- Rupa tidak memengaruhi atribut atau peluang. Penutup kepala pemain hanya muncul bila dipilih.
+- Menambah pilihan: tambahkan nama di akhir `CIRI[...]`, lalu gambarnya di `wajah.tsx`. Jangan mengubah urutan, karena nomornya tersimpan.
 
 ## Antarmuka
 - `Tabs` di `src/ui/kit.tsx` otomatis membuat isi induknya bisa digeser. Gerakan yang dimulai di penggeser, grafik, atau elemen yang bisa digulir mendatar diabaikan (`DIAM`).

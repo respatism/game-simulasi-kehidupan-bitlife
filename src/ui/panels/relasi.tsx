@@ -9,7 +9,8 @@ import { god } from '../../systems/god';
 import { money, pct, usable } from '../../core/util';
 import { Acts, Bar, BarisEdit, Btn, Card, Deltas, Empty, Modal, Tabs, Toast } from '../kit';
 import { etnisDari } from '../../data/etnis';
-import { Face } from '../art';
+import { EditorRupa } from '../rupa';
+import { WajahOrang, WajahSimpul } from '../wajah';
 import { commit, confirm, go, life, mulaiEdit, paint, run, runOrang, tutupOrang, ui } from '../store';
 const ORDER = ['pasangan', 'tunangan', 'pacar', 'anak', 'ibu', 'ayah', 'saudara', 'teman', 'mantan', 'musuh', 'kerabat'];
 export function Relasi() {
@@ -18,7 +19,7 @@ export function Relasi() {
 }
 function Orang() {
   const s = life(); const list = [...s.people].filter(p => p.alive).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || b.close - a.close); const gone = s.people.filter(p => !p.alive);
-  return <>{s.flags.hamil && <Card title="Menanti kelahiran" sub="Bayimu lahir tahun depan." />}<ul class="people">{list.map(p => <li key={p.id}><button type="button" onClick={() => { ui.person = p.id; paint(); }}><Face seed={p.seed} gender={p.gender} age={p.age} mood={p.close} /><span class="grow"><b>{p.name}</b><small>{P.label(s, p)}, {p.age} tahun{R.suasana(s, p) ? `, ${RASA[R.suasana(s, p)!].nama.toLowerCase()}` : ''}</small><i class="mini"><em class={p.close < 30 ? 'low' : ''} style={{ width: p.close + '%' }} /></i></span></button></li>)}</ul>
+  return <>{s.flags.hamil && <Card title="Menanti kelahiran" sub="Bayimu lahir tahun depan." />}<ul class="people">{list.map(p => <li key={p.id}><button type="button" onClick={() => { ui.person = p.id; paint(); }}><WajahOrang p={p} rasa={R.suasana(s, p)} size={50} /><span class="grow"><b>{p.name}</b><small>{P.label(s, p)}, {p.age} tahun{R.suasana(s, p) ? `, ${RASA[R.suasana(s, p)!].nama.toLowerCase()}` : ''}</small><i class="mini"><em class={p.close < 30 ? 'low' : ''} style={{ width: p.close + '%' }} /></i></span></button></li>)}</ul>
     {!s.crime.prison && s.age >= 4 && <Btn wide off={!usable(s, 'teman', 2)} why="Cukup berkenalan tahun ini" on={() => run(P.makeFriend)}>Cari teman baru</Btn>}
     {gone.length > 0 && <Card title="Dalam kenangan"><ul class="plain">{gone.map(p => <li key={p.id}><span>{p.name} <small>{P.label(s, p)}</small></span><b>{p.age} th</b></li>)}</ul></Card>}</>;
 }
@@ -26,8 +27,8 @@ export function PersonModal({ p }: { p: Person }) {
   const s = life(), close = tutupOrang, E = etnisDari(p.etnis), edit = s.settings.god && ui.edit?.apa === p.id; const jail = !!s.crime.prison, talked = !usable(s, 'talk:' + p.id, R.BATAS_TEMU), love = ['pacar', 'tunangan', 'pasangan'].includes(p.kind); const [pre, setPre] = useState(false); const [law, setLaw] = useState(false); const [nm, setNm] = useState(p.name.split(' ')[0]); const now = P.spouse(s);
   const T = ui.tanggap?.orang === p.id ? ui.tanggap : null, kotak = useRef<HTMLDivElement>(null); useEffect(() => { kotak.current?.closest('.modal')?.scrollTo({ top: 0 }); }, [T?.k]);
   const rasa = R.suasana(s, p), upah = gajiOrang(s, p); const G = ['close', 'smarts', 'looks', 'health'] as const, L = { close: 'Kedekatan', smarts: 'Cerdas', looks: 'Penampilan', health: 'Sehat' };
-  if (edit) return <Modal label={`Edit ${p.name}`} kelas="orang"><div class="who"><Face seed={p.seed} gender={p.gender} age={p.age} mood={p.close} size={84} /><div><h2>{p.name}</h2><p>{P.label(s, p)}, {p.age} tahun</p></div></div>{G.map(k => <label key={k} class="slide">{L[k]}<b>{Math.round(p[k])}</b><input id={'g-' + k} type="range" min="0" max="100" value={p[k]} onInput={e => { god.person(s, p, k, +e.currentTarget.value); commit(); }} /></label>)}<BarisEdit /></Modal>;
-  return <Modal close={close} label={p.name} kelas="orang" atas={<Toast di="orang" />}><div class="who"><Face seed={p.seed} gender={p.gender} age={p.age} mood={p.close} size={84} /><div><h2>{p.name}</h2><p>{P.label(s, p)}, {p.age} tahun{p.job ? `, ${p.job}` : ''}. Orangnya {p.trait}{E ? `, dari keluarga ${E.nama}` : ''}.</p></div></div>
+  if (edit) return <Modal label={`Edit ${p.name}`} kelas="orang"><div class="who"><WajahOrang p={p} rasa={R.suasana(s, p)} size={96} /><div><h2>{p.name}</h2><p>{P.label(s, p)}, {p.age} tahun</p></div></div>{G.map(k => <label key={k} class="slide">{L[k]}<b>{Math.round(p[k])}</b><input id={'g-' + k} type="range" min="0" max="100" value={p[k]} onInput={e => { god.person(s, p, k, +e.currentTarget.value); commit(); }} /></label>)}<h4>Rupa</h4><EditorRupa seed={p.seed} gender={p.gender} etnis={p.etnis} rupa={p.rupa ?? {}} usia={p.age} looks={p.looks} npc set={r => { god.rupa(s, r, p); commit(); }} /><BarisEdit /></Modal>;
+  return <Modal close={close} label={p.name} kelas="orang" atas={<Toast di="orang" />}><div class="who"><WajahOrang p={p} rasa={R.suasana(s, p)} size={96} /><div><h2>{p.name}</h2><p>{P.label(s, p)}, {p.age} tahun{p.job ? `, ${p.job}` : ''}. Orangnya {p.trait}{E ? `, dari keluarga ${E.nama}` : ''}.</p></div></div>
     {T && <div class={`tanggap ${T.tone ?? ''}`} key={T.k} ref={kotak} role="status">{T.rasa && <b class="rasa">{T.rasa}</b>}<p>{T.t}</p><Deltas d={T.deltas} s={s} /></div>}
     {!T && rasa && <p class={`rasa ${RASA[rasa].baik < 0 ? 'no' : RASA[rasa].baik > 0 ? 'ya' : ''}`}>Suasana hati: <b>{RASA[rasa].nama}</b></p>}{upah > 0 && <p>Penghasilan sekitar {money(s, upah)} setahun.</p>}
     <Bar label="Kedekatan" v={p.close} tone={p.close < 30 ? 'low' : ''} /><div class="two"><Bar label="Cerdas" v={p.smarts} /><Bar label="Penampilan" v={p.looks} /></div>
@@ -45,14 +46,14 @@ export function PersonModal({ p }: { p: Person }) {
 }
 function Jodoh() {
   const s = life(), cur = P.partner(s);
-  return <>{cur && <Card icon={<Face seed={cur.seed} gender={cur.gender} age={cur.age} mood={cur.close} />} title={cur.name} sub={`${P.label(s, cur)}, bersama ${cur.years} tahun`}><Btn kind="main" on={() => { ui.person = cur.id; paint(); }}>Kelola hubungan</Btn></Card>}
+  return <>{cur && <Card icon={<WajahOrang p={cur} size={50} />} title={cur.name} sub={`${P.label(s, cur)}, bersama ${cur.years} tahun`}><Btn kind="main" on={() => { ui.person = cur.id; paint(); }}>Kelola hubungan</Btn></Card>}
     <Card title={cur ? 'Aplikasi kencan' : 'Cari pasangan'} sub={cur ? `Kamu masih bersama ${P.first(cur)}. Berkencan diam-diam ada akibatnya.` : 'Tiga calon baru setiap kali mencari.'}><Btn off={!usable(s, 'jodoh', 3) || s.cash < 30} why={s.cash < 30 ? 'Dana kurang' : 'Istirahat dulu tahun ini'} on={() => run(x => { P.findSuitors(x); })}>Cari, {money(s, 30)}</Btn></Card>
-    {s.suitors.map(p => <Card key={p.id} icon={<Face seed={p.seed} gender={p.gender} age={p.age} size={56} />} title={`${p.name}, ${p.age}`} sub={`${p.job ?? 'mahasiswa'}, orangnya ${p.trait}${etnisDari(p.etnis) ? `, dari keluarga ${etnisDari(p.etnis)!.nama}` : ''}`}><div class="two"><Bar label="Cerdas" v={p.smarts} /><Bar label="Penampilan" v={p.looks} /></div><Btn on={() => run(x => P.askOut(x, p))}>Ajak kencan, peluang {pct(P.charm(s, p))}</Btn></Card>)}
+    {s.suitors.map(p => <Card key={p.id} icon={<WajahOrang p={p} size={72} />} title={`${p.name}, ${p.age}`} sub={`${p.job ?? 'mahasiswa'}, orangnya ${p.trait}${etnisDari(p.etnis) ? `, dari keluarga ${etnisDari(p.etnis)!.nama}` : ''}`}><div class="two"><Bar label="Cerdas" v={p.smarts} /><Bar label="Penampilan" v={p.looks} /></div><Btn on={() => run(x => P.askOut(x, p))}>Ajak kencan, peluang {pct(P.charm(s, p))}</Btn></Card>)}
     <Card title="Adopsi" sub="Panti memeriksa karma, stres, dan catatan hukummu."><Btn off={s.age < 25 || s.cash < 3500 || !usable(s, 'adopsi')} why={s.age < 25 ? 'Mulai usia 25' : s.cash < 3500 ? `Butuh ${money(s, 3500)}` : 'Sudah tahun ini'} on={() => run(P.adopt)}>Ajukan, {money(s, 3500)}</Btn></Card></>;
 }
 export function Silsilah() {
   const s = life(), T = s.dynasty.tree; const all = Object.values(T); const done = new Set<string>();
-  const cell = (n: TreeNode) => <span class={`node ${n.id === s.treeId ? 'me' : ''}`}><Face seed={n.seed} gender={n.gender} age={(n.died ?? s.year) - n.born} dead={!!n.died} size={38} /><span><b>{n.name}</b><small>{n.born}{n.died ? `–${n.died}` : ''}{n.played ? ' · dimainkan' : ''}{n.note ? ` · ${n.note}` : ''}</small></span></span>;
+  const cell = (n: TreeNode) => <span class={`node ${n.id === s.treeId ? 'me' : ''}`}><WajahSimpul s={s} n={n} size={42} /><span><b>{n.name}</b><small>{n.born}{n.died ? `–${n.died}` : ''}{n.played ? ' · dimainkan' : ''}{n.note ? ` · ${n.note}` : ''}</small></span></span>;
   const branch = (n: TreeNode) => { if (done.has(n.id)) return null; done.add(n.id); const sp = n.spouses.map(i => T[i]).filter(x => x && !done.has(x.id)); sp.forEach(x => done.add(x.id)); const ks = all.filter(c => c.parents.includes(n.id) || sp.some(x => c.parents.includes(x.id))).sort((a, b) => a.born - b.born); return <li key={n.id}><div class="pair">{cell(n)}{sp.map(x => <span key={x.id}>{cell(x)}</span>)}</div>{ks.length > 0 && <ul>{ks.map(branch)}</ul>}</li>; };
   const inlaw = new Set(all.filter(n => n.parents.length).flatMap(n => n.spouses)); const roots = all.filter(n => !n.parents.length && !inlaw.has(n.id));
   return <><Card title={`Keluarga ${s.dynasty.surname}`} sub={`${all.length} anggota, kamu generasi ke-${s.gen}`}><div class="scroll"><ul class="tree">{roots.map(branch)}</ul></div></Card>

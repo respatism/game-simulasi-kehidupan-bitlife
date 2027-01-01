@@ -2,6 +2,7 @@ import type { Life, LogEntry } from './types';
 import { blankLife } from './life';
 import { COUNTRIES } from '../data/world';
 import { etnisDari } from '../data/etnis';
+import { rapikanRupa } from '../data/rupa';
 import { TICKERS } from '../data/assets';
 import { initMarket } from '../systems/finance';
 
@@ -54,6 +55,7 @@ export function conformLife(x: unknown): Life {
   l.paspor = typeof x.paspor === 'string' && COUNTRIES[x.paspor] ? x.paspor : l.origin;
   if (!l.situasi || !['konflik', 'krisis', 'wabah'].includes(l.situasi.jenis) || !Number.isFinite(l.situasi.sisa)) l.situasi = null;
   l.etnis = typeof x.etnis === 'string' && etnisDari(x.etnis) ? x.etnis : ''; // kosong: pemain bisa memilihnya di Budaya
+  l.rupa = rapikanRupa(x.rupa) ?? {}; for (const p of [...l.people, ...l.suitors, ...Object.values(l.dynasty.tree)]) if (isObj(p)) { const r = rapikanRupa(p.rupa); if (r) p.rupa = r; else delete p.rupa; } // simpanan lama: wajah dari seed
   if (!l.dynasty.tree[l.treeId]) throw new Error('Data keluarga di berkas ini rusak.');
   if (TICKERS.some(t => !Array.isArray(l.market.prices[t.id]))) initMarket(l);
   l.log = l.log.filter((e): e is LogEntry => isObj(e) && typeof e.text === 'string');
