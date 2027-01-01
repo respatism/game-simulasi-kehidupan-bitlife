@@ -1,13 +1,16 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Person, TreeNode } from '../../core/types';
 import * as P from '../../systems/people';
+import * as R from '../../systems/reaksi';
+import { AKSI, RASA } from '../../data/reaksi';
+import { gajiOrang } from '../../systems/keluarga';
 import { estate, heirs } from '../../core/life';
 import { god } from '../../systems/god';
 import { money, pct, usable } from '../../core/util';
-import { Acts, Bar, BarisEdit, Btn, Card, Empty, Modal, Tabs, Toast } from '../kit';
+import { Acts, Bar, BarisEdit, Btn, Card, Deltas, Empty, Modal, Tabs, Toast } from '../kit';
 import { etnisDari } from '../../data/etnis';
 import { Face } from '../art';
-import { commit, confirm, go, life, mulaiEdit, paint, run, tutupOrang, ui } from '../store';
+import { commit, confirm, go, life, mulaiEdit, paint, run, runOrang, tutupOrang, ui } from '../store';
 const ORDER = ['pasangan', 'tunangan', 'pacar', 'anak', 'ibu', 'ayah', 'saudara', 'teman', 'mantan', 'musuh', 'kerabat'];
 export function Relasi() {
   const t = ui.tabs.relasi, s = life();
@@ -15,19 +18,22 @@ export function Relasi() {
 }
 function Orang() {
   const s = life(); const list = [...s.people].filter(p => p.alive).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || b.close - a.close); const gone = s.people.filter(p => !p.alive);
-  return <>{s.flags.hamil && <Card title="Menanti kelahiran" sub="Bayimu lahir tahun depan." />}<ul class="people">{list.map(p => <li key={p.id}><button type="button" onClick={() => { ui.person = p.id; paint(); }}><Face seed={p.seed} gender={p.gender} age={p.age} mood={p.close} /><span class="grow"><b>{p.name}</b><small>{P.label(s, p)}, {p.age} tahun</small><i class="mini"><em class={p.close < 30 ? 'low' : ''} style={{ width: p.close + '%' }} /></i></span></button></li>)}</ul>
+  return <>{s.flags.hamil && <Card title="Menanti kelahiran" sub="Bayimu lahir tahun depan." />}<ul class="people">{list.map(p => <li key={p.id}><button type="button" onClick={() => { ui.person = p.id; paint(); }}><Face seed={p.seed} gender={p.gender} age={p.age} mood={p.close} /><span class="grow"><b>{p.name}</b><small>{P.label(s, p)}, {p.age} tahun{R.suasana(s, p) ? `, ${RASA[R.suasana(s, p)!].nama.toLowerCase()}` : ''}</small><i class="mini"><em class={p.close < 30 ? 'low' : ''} style={{ width: p.close + '%' }} /></i></span></button></li>)}</ul>
     {!s.crime.prison && s.age >= 4 && <Btn wide off={!usable(s, 'teman', 2)} why="Cukup berkenalan tahun ini" on={() => run(P.makeFriend)}>Cari teman baru</Btn>}
     {gone.length > 0 && <Card title="Dalam kenangan"><ul class="plain">{gone.map(p => <li key={p.id}><span>{p.name} <small>{P.label(s, p)}</small></span><b>{p.age} th</b></li>)}</ul></Card>}</>;
 }
 export function PersonModal({ p }: { p: Person }) {
-  const s = life(), close = tutupOrang, E = etnisDari(p.etnis), edit = s.settings.god && ui.edit?.apa === p.id; const jail = !!s.crime.prison, talked = !usable(s, 'talk:' + p.id, 2), love = ['pacar', 'tunangan', 'pasangan'].includes(p.kind); const [pre, setPre] = useState(false); const [law, setLaw] = useState(false); const [nm, setNm] = useState(p.name.split(' ')[0]); const now = P.spouse(s);
-  const G = ['close', 'smarts', 'looks', 'health'] as const, L = { close: 'Kedekatan', smarts: 'Cerdas', looks: 'Penampilan', health: 'Sehat' };
+  const s = life(), close = tutupOrang, E = etnisDari(p.etnis), edit = s.settings.god && ui.edit?.apa === p.id; const jail = !!s.crime.prison, talked = !usable(s, 'talk:' + p.id, R.BATAS_TEMU), love = ['pacar', 'tunangan', 'pasangan'].includes(p.kind); const [pre, setPre] = useState(false); const [law, setLaw] = useState(false); const [nm, setNm] = useState(p.name.split(' ')[0]); const now = P.spouse(s);
+  const T = ui.tanggap?.orang === p.id ? ui.tanggap : null, kotak = useRef<HTMLDivElement>(null); useEffect(() => { kotak.current?.closest('.modal')?.scrollTo({ top: 0 }); }, [T?.k]);
+  const rasa = R.suasana(s, p), upah = gajiOrang(s, p); const G = ['close', 'smarts', 'looks', 'health'] as const, L = { close: 'Kedekatan', smarts: 'Cerdas', looks: 'Penampilan', health: 'Sehat' };
   if (edit) return <Modal label={`Edit ${p.name}`} kelas="orang"><div class="who"><Face seed={p.seed} gender={p.gender} age={p.age} mood={p.close} size={84} /><div><h2>{p.name}</h2><p>{P.label(s, p)}, {p.age} tahun</p></div></div>{G.map(k => <label key={k} class="slide">{L[k]}<b>{Math.round(p[k])}</b><input id={'g-' + k} type="range" min="0" max="100" value={p[k]} onInput={e => { god.person(s, p, k, +e.currentTarget.value); commit(); }} /></label>)}<BarisEdit /></Modal>;
   return <Modal close={close} label={p.name} kelas="orang" atas={<Toast di="orang" />}><div class="who"><Face seed={p.seed} gender={p.gender} age={p.age} mood={p.close} size={84} /><div><h2>{p.name}</h2><p>{P.label(s, p)}, {p.age} tahun{p.job ? `, ${p.job}` : ''}. Orangnya {p.trait}{E ? `, dari keluarga ${E.nama}` : ''}.</p></div></div>
+    {T && <div class={`tanggap ${T.tone ?? ''}`} key={T.k} ref={kotak} role="status">{T.rasa && <b class="rasa">{T.rasa}</b>}<p>{T.t}</p><Deltas d={T.deltas} s={s} /></div>}
+    {!T && rasa && <p class={`rasa ${RASA[rasa].baik < 0 ? 'no' : RASA[rasa].baik > 0 ? 'ya' : ''}`}>Suasana hati: <b>{RASA[rasa].nama}</b></p>}{upah > 0 && <p>Penghasilan sekitar {money(s, upah)} setahun.</p>}
     <Bar label="Kedekatan" v={p.close} tone={p.close < 30 ? 'low' : ''} /><div class="two"><Bar label="Cerdas" v={p.smarts} /><Bar label="Penampilan" v={p.looks} /></div>
     {p.kind === 'anak' && p.age === 0 && <div class="inline"><input id="nama-anak" aria-label="Nama anak" maxLength={18} value={nm} onInput={e => setNm(e.currentTarget.value)} /><Btn off={!nm.trim()} on={() => { p.name = `${nm.trim()} ${s.last}`; if (p.tree) s.dynasty.tree[p.tree].name = p.name; commit(); }}>Beri nama</Btn></div>}
-    {jail ? <Empty>Dari penjara kamu hanya bisa berhubungan lewat surat.</Empty> : <><Acts>{(Object.keys(P.TALK) as (keyof typeof P.TALK)[]).filter(k => k !== 'maaf' || p.close < 50).map(k => <Btn key={k} off={talked || s.age < 3} kind={k === 'hina' ? 'danger' : ''} on={() => run(x => P.talk(x, p, k))}>{P.TALK[k].l}</Btn>)}</Acts>{talked && <p>Kalian sudah cukup sering bertemu tahun ini.</p>}
-      {s.age >= 10 && <><h4>Hadiah</h4><Acts>{P.GIFTS.map(([n, c], i) => <Btn key={n} off={s.cash < c || !usable(s, 'gift:' + p.id)} on={() => run(x => P.gift(x, p, i))}>{n}, {money(s, c)}</Btn>)}{['ayah', 'ibu', 'saudara', 'pasangan', 'teman'].includes(p.kind) && p.age >= 18 && <Btn off={!usable(s, 'ask:' + p.id)} on={() => run(x => P.askMoney(x, p))}>Minta uang</Btn>}</Acts></>}
+    {jail ? <Empty>Dari penjara kamu hanya bisa berhubungan lewat surat.</Empty> : <><Acts>{R.aksiUntuk(s, p).map(k => <Btn key={k} off={talked || s.age < 3 || s.cash < R.biayaAksi(k)} kind={k === 'hina' ? 'danger' : ''} on={() => runOrang(p.id, x => R.interaksi(x, p, k))}>{AKSI[k].l}{R.biayaAksi(k) ? `, ${money(s, R.biayaAksi(k))}` : ''}</Btn>)}</Acts>{talked && <p>Kalian sudah cukup sering bertemu tahun ini.</p>}
+      {s.age >= 10 && <><h4>Hadiah</h4><Acts>{R.HADIAH_KELAS.map(([n, c], i) => <Btn key={n} off={s.cash < c || !usable(s, 'gift:' + p.id)} on={() => runOrang(p.id, x => R.gift(x, p, i))}>{n}, {money(s, c)}</Btn>)}{['ayah', 'ibu', 'saudara', 'pasangan', 'teman'].includes(p.kind) && p.age >= 18 && <Btn off={!usable(s, 'ask:' + p.id)} on={() => runOrang(p.id, x => R.askMoney(x, p))}>Minta uang</Btn>}</Acts></>}
       {love && <><h4>Hubungan</h4>
         {p.kind === 'pacar' && <Acts>{([['Tanpa cincin', 0], ['Cincin perak', 400], ['Cincin berlian', 6000]] as const).map(([l, c]) => <Btn key={l} off={s.cash < c || !usable(s, 'lamar')} on={() => run(x => P.propose(x, p, c))}>Lamar: {l}{c ? `, ${money(s, c)}` : ''}</Btn>)}</Acts>}
         {p.kind === 'tunangan' && (now ? <p>Kamu masih menikah dengan {P.first(now)}.</p> : <><label class="check"><input id="pranikah" type="checkbox" checked={pre} onChange={e => setPre(e.currentTarget.checked)} />Perjanjian pranikah (hartamu aman saat bercerai, tapi ia bisa tersinggung)</label><Acts>{([['Akad sederhana', 150], ['Resepsi', 6000], ['Pesta mewah', 60000]] as const).map(([l, c]) => <Btn key={l} kind="main" off={s.cash < c || !usable(s, 'nikah')} on={() => run(x => P.wed(x, p, c, pre))}>{l}, {money(s, c)}</Btn>)}</Acts></>)}

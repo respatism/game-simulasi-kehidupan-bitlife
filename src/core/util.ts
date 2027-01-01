@@ -1,5 +1,6 @@
 import type { Life } from './types';
 import { COUNTRIES } from '../data/world';
+import { EKO, unit } from '../data/ekonomi';
 
 export const clamp = (n: number, a = 0, b = 100) => Math.max(a, Math.min(b, n));
 
@@ -37,7 +38,7 @@ export const use = (s: Life, id: string) => { s.used[id] = (s.used[id] ?? 0) + 1
 const UNITS: [number, string][] = [[1e15, ' kuadriliun'], [1e12, ' triliun'], [1e9, ' miliar'], [1e6, ' juta'], [1e3, ' ribu']];
 export function money(s: Pick<Life, 'country'>, v: number): string {
   const c = COUNTRIES[s.country] ?? COUNTRIES.id;
-  let n = Math.abs(v * c.rate); const neg = v < 0 && n >= 1 ? '−' : '';
+  let n = Math.abs(v * unit(EKO[s.country] ? s.country : 'id')); const neg = v < 0 && n >= 1 ? '−' : '';
   // naikkan ke satuan berikutnya bila pembulatan menghasilkan "1.000 juta"
   for (const [u, l] of UNITS) if (n >= u * 0.9995) {
     n /= u; const d = n >= 100 ? 0 : n >= 10 ? 1 : 2;

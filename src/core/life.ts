@@ -3,10 +3,12 @@ import { COUNTRIES, TALENTS, TRAITS } from '../data/world';
 import { addPerson, addTree, fname, kids, lname, spouse } from '../systems/people';
 import { initMarket, netWorth, refreshAuction, refreshListings } from '../systems/finance';
 import { refreshGoods } from '../systems/crime';
+import { lahirkanKeluarga, kalimatOrtu, kelasKeluarga } from '../systems/keluarga';
+import { KELAS } from '../data/ekonomi';
 import { log } from './effects';
 import { lore } from '../data/lore';
 import { acakEtnis, etnisDari, etnisLain } from '../data/etnis';
-import { chance, clamp, gauss, int, pick, range, rnd, sample } from './util';
+import { chance, clamp, gauss, int, pick, rnd, sample } from './util';
 
 export interface NewOpts {
   first: string; last: string; gender: Gender; country: string; /** `negara:kunci`; kosong berarti acak menurut negaranya */ etnis?: string; city: string; likes: Life['likes'];
@@ -36,22 +38,21 @@ export function newLife(o: NewOpts): Life {
   if (!o.stats) s.stats = { happiness: int(s, 60, 90), health: int(s, 78, 99), smarts: st(), looks: st(), karma: 50 };
   s.traits = [...new Set([o.trait && TRAITS[o.trait] ? o.trait : pick(s, Object.keys(TRAITS)), pick(s, Object.keys(TRAITS))])];
   s.talent = o.talent ?? (chance(s, 0.3) ? pick(s, Object.keys(TALENTS).slice(1)) : 'none');
-  const wealth = Math.exp(range(s, 7.2, 12)); const pa = int(s, 22, 42);
-  const dad = addPerson(s, 'ayah', { gender: 'pria', name: `${fname(s, 'pria', s.etnis, s.last)} ${s.last}`, etnis: s.etnis, age: pa, close: int(s, 55, 92), money: Math.round(wealth), looks: clamp(s.stats.looks + gauss(s) * 15) });
-  const mom = addPerson(s, 'ibu', { gender: 'wanita', name: `${fname(s, 'wanita', ibu)} ${lname(s, ibu)}`, etnis: ibu, age: clamp(pa + int(s, -6, 3), 21, 42), close: int(s, 65, 96), money: Math.round(wealth * range(s, 0.3, 1)) });
-  s.flags.kelas = wealth > 60000 ? 3 : wealth > 12000 ? 2 : 1;
+  const pa = int(s, 22, 42);
+  const dad = addPerson(s, 'ayah', { gender: 'pria', name: `${fname(s, 'pria', s.etnis, s.last)} ${s.last}`, etnis: s.etnis, age: pa, close: int(s, 55, 92), looks: clamp(s.stats.looks + gauss(s) * 15) });
+  const mom = addPerson(s, 'ibu', { gender: 'wanita', name: `${fname(s, 'wanita', ibu)} ${lname(s, ibu)}`, etnis: ibu, age: clamp(pa + int(s, -6, 3), 21, 42), close: int(s, 65, 96) });
+  lahirkanKeluarga(s);
   dad.tree = addTree(s, dad, 0, s.year - dad.age, []).id; mom.tree = addTree(s, mom, 0, s.year - mom.age, []).id;
   s.dynasty.tree[dad.tree].spouses.push(mom.tree); s.dynasty.tree[mom.tree].spouses.push(dad.tree);
   const me = addTree(s, { name: `${s.first} ${s.last}`, gender: s.gender, seed: s.seed }, 1, s.year, [dad.tree, mom.tree]); me.played = true; s.treeId = me.id;
   const sib = Math.min(Math.max(0, mom.age - 20), rnd(s) < 0.45 ? 0 : rnd(s) < 0.7 ? 1 : 2);
   for (let i = 0; i < sib; i++) { const old = Math.max(0, ...s.people.filter(p => p.kind === 'saudara').map(p => p.age)); if (old + 1 <= mom.age - 20) addSibling(s, int(s, old + 1, Math.min(old + 5, mom.age - 20))); }
   common(s);
-  const kelas = ['', 'sederhana', 'berkecukupan', 'kaya raya'][s.flags.kelas];
-  log(s, 'umum', `${s.first} ${s.last} lahir di ${s.city}, ${COUNTRIES[s.country].name}, di keluarga ${kelas}.`, 'big');
+  log(s, 'umum', `${s.first} ${s.last} lahir di ${s.city}, ${COUNTRIES[s.country].name}, di keluarga ${KELAS[kelasKeluarga(s)].lahir}.`, 'big');
   log(s, 'umum', lore(s).lahir, 'good');
   const akar = etnisDari(s.etnis), lain = ibu !== s.etnis ? etnisDari(ibu) : undefined;
   if (akar) log(s, 'relasi', `Keluargamu ${akar.nama}${lain ? `, dan keluarga ibumu ${lain.nama}: kamu tumbuh dengan dua adat` : ''}. Pegangannya, "${akar.pegangan[0]}": ${akar.pegangan[1]}`);
-  log(s, 'relasi', `Ayahmu ${dad.name} (${dad.age}), seorang ${dad.job}. Ibumu ${mom.name} (${mom.age}), seorang ${mom.job}.${s.people.length > 2 ? ` Kamu punya ${s.people.length - 2} kakak.` : ''}`);
+  log(s, 'relasi', `${kalimatOrtu(s)}${s.people.length > 2 ? ` Kamu punya ${s.people.length - 2} kakak.` : ''}`);
   return s;
 }
 export function addSibling(s: Life, age: number) {
@@ -108,10 +109,11 @@ export function continueAs(old: Life, h: Heir): Life {
   s.stats = { happiness: int(s, 45, 65), health: g(p?.health ?? 85), smarts: g(p?.smarts), looks: g(p?.looks), karma: 50 };
   s.traits = sample(s, Object.keys(TRAITS), 2); s.talent = chance(s, 0.35) ? (old.talent !== 'none' && chance(s, 0.5) ? old.talent : pick(s, Object.keys(TALENTS).slice(1))) : 'none';
   s.cash = Math.round(e.share(p?.id) + (p?.money ?? 0) * 0.5); s.fame.fame = Math.round(old.fame.fame * 0.35); s.fame.fans = Math.round(old.fame.fans * 0.1);
-  s.flags.kelas = s.cash > 60000 ? 3 : s.cash > 12000 ? 2 : 1;
+  const harta = e.rest + e.sp; s.flags.ekonomi = [1500, 9000, 50000, 400000, 5e6].filter(a => harta >= a).length; // tumbuh di keluarga yang dibangun pendahulunya
   // keluarga yang masih hidup
   const kin = (node: TreeNode, kind: Person['kind'], src?: Person) => addPerson(s, kind, { name: node.name, gender: node.gender, age: s.year - node.born, tree: node.id, seed: node.seed, etnis: src?.etnis ?? old.etnis, close: src ? int(s, 45, 85) : int(s, 35, 75), ...(src ? { money: src.money, smarts: src.smarts, looks: src.looks, health: src.health, trait: src.trait, job: src.job } : {}) });
   for (const pid of n.parents) { const t = s.dynasty.tree[pid]; if (t && !t.died) kin(t, t.gender === 'pria' ? 'ayah' : 'ibu', old.people.find(q => q.tree === pid)); }
+  const ortu = s.people.find(p => p.kind === 'ayah' || p.kind === 'ibu'); if (ortu) ortu.money += Math.round(e.sp);
   for (const t of Object.values(s.dynasty.tree)) {
     if (t.id === n.id || t.died) continue;
     if (t.parents.some(x => n.parents.includes(x))) kin(t, 'saudara', old.people.find(q => q.tree === t.id));

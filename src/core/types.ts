@@ -11,6 +11,7 @@ export interface Person {
   id: string; name: string; gender: Gender; age: number; kind: RelKind; alive: boolean;
   close: number; smarts: number; looks: number; health: number; money: number;
   trait: string; job?: string; /** id etnis, `negara:kunci` */ etnis?: string; years: number; prenup?: boolean; seed: number;
+  /** reaksi terakhir kepada pemain (kunci RASA) dan usia pemain saat itu */ rasa?: string; rasaTh?: number;
   /** id di pohon keluarga dinasti, bila anggota keluarga */
   tree?: string; pregnant?: boolean;
 }
@@ -107,7 +108,7 @@ export interface Life {
   ledger: { label: string; v: number }[];
 }
 
-/** Efek deklaratif yang dipakai event & aksi. Uang dalam "unit" (≈ dolar daya beli). */
+/** Efek deklaratif yang dipakai event & aksi. Uang dalam "unit", 1/22.000 upah setahun rata-rata setempat (data/ekonomi.ts). */
 export interface Fx {
   happiness?: number; health?: number; smarts?: number; looks?: number; karma?: number;
   stress?: number; cash?: number; cashPct?: number; loan?: number;
@@ -129,5 +130,5 @@ export interface GameEvent {
   /** hanya dipicu sistem, tidak ikut undian tahunan */
   manual?: boolean;
 }
-export interface Result { t: string; tone?: Tone; deltas?: Delta[] }
+export interface Result { t: string; tone?: Tone; /** nama reaksi lawan bicara */ rasa?: string; deltas?: Delta[] }
 export interface Delta { k: string; v: number; money?: boolean }

@@ -1,6 +1,9 @@
 import { useState } from 'preact/hooks';
 import { ITEMS, PROPS, TICKERS } from '../../data/assets';
 import * as F from '../../systems/finance';
+import { gajiLokal, unitUsd, EKO, DASAR, beban } from '../../data/ekonomi';
+import { COUNTRIES } from '../../data/world';
+import { orangTua, ringkasKeluarga } from '../../systems/keluarga';
 import { money, pct, usable } from '../../core/util';
 import { Acts, Bar, Btn, Card, Empty, Line, Tabs } from '../kit';
 import { confirm, go, life, run, ui } from '../store';
@@ -12,7 +15,9 @@ function Ringkas() {
   const s = life(), b = F.breakdown(s), nw = F.netWorth(s); const rows = Object.entries(b).filter(([k, v]) => k !== 'utang' && v > 0.5); const tot = rows.reduce((a, r) => a + r[1], 0) || 1; const L = { tunai: 'Tunai', investasi: 'Investasi', properti: 'Properti', koleksi: 'Koleksi', bisnis: 'Bisnis' } as Record<string, string>; const debt = s.loan + s.studentLoan; const mx = F.maxLoan(s);
   return <><Card title="Kekayaan bersih"><p class={`hero ${nw < 0 ? 'neg' : ''}`}>{money(s, nw)}</p>{s.worth.length > 1 && <Line data={s.worth} label="Kekayaan bersih" x={i => `Usia ${s.age - (s.worth.length - 1 - i)}`} />}{rows.map(([k, v]) => <Bar key={k} label={L[k]} v={v} max={tot} text={money(s, v)} />)}{b.utang < 0 && <Bar label="Total utang" tone="low" v={-b.utang} max={Math.max(tot, -b.utang)} text={money(s, b.utang)} />}</Card>
     {s.ledger.length > 0 && <Card title="Laporan tahun lalu"><ul class="plain">{s.ledger.map((x, i) => <li key={i}><span>{x.label}</span><b class={x.v < 0 ? 'neg' : 'pos'}>{x.v > 0 ? '+' : ''}{money(s, x.v)}</b></li>)}<li><span><b>Selisih</b></span><b>{money(s, s.ledger.reduce((a, x) => a + x.v, 0))}</b></li></ul></Card>}
-    {s.age >= 18 && <><Card title="Gaya hidup" sub={`Biaya hidupmu ${money(s, F.livingCost(s))} per tahun`}><Acts>{F.LIFESTYLE.map(([n, c], i) => <Btn key={n} kind={s.lifestyle === i ? 'main' : ''} on={() => run(x => { x.lifestyle = i as 0; return { t: `Gaya hidupmu sekarang: ${n.toLowerCase()}.` }; })}>{n}, {money(s, c)}</Btn>)}</Acts></Card>
+    {orangTua(s).length > 0 && (() => { const k = ringkasKeluarga(s); return <Card title="Keuangan keluarga" side={<b>{k.nama}</b>} sub={k.ket}><ul class="plain">{orangTua(s).map(p => <li key={p.id}><span>{p.kind === 'ayah' ? 'Ayah' : 'Ibu'}</span><b>{p.job ?? 'tidak bekerja'}</b></li>)}<li><span>Penghasilan setahun</span><b>{k.gaji}</b></li><li><span>Tabungan</span><b>{k.tabungan}</b></li></ul></Card>; })()}
+    <Card title={`Ekonomi ${COUNTRIES[s.country].name}`} sub={EKO[s.country].resmi ? 'Dari statistik upah resmi.' : 'Perkiraan dari laporan upah.'}><ul class="plain"><li><span>Upah rata-rata sebulan</span><b>{money(s, DASAR / 12)}</b></li><li><span>Kasir pemula sebulan</span><b>{money(s, gajiLokal(s.country, 8500) / 12)}</b></li><li><span>Biaya hidup biasa sebulan</span><b>{money(s, F.LIFESTYLE[1][1] * beban(s.country) / 12)}</b></li><li><span>Upah rata-rata dalam dolar</span><b>${Math.round(DASAR / 12 * unitUsd(s.country)).toLocaleString('id-ID')}</b></li></ul></Card>
+    {s.age >= 18 && <><Card title="Gaya hidup" sub={`Biaya hidupmu ${money(s, F.livingCost(s))} per tahun`}><Acts>{F.LIFESTYLE.map(([n, c], i) => <Btn key={n} kind={s.lifestyle === i ? 'main' : ''} on={() => run(x => { x.lifestyle = i as 0; return { t: `Gaya hidupmu sekarang: ${n.toLowerCase()}.` }; })}>{n}, {money(s, c * beban(s.country))}</Btn>)}</Acts></Card>
       <Card title="Bank" sub={debt > 1 ? `Pinjaman bank ${money(s, s.loan)}, pinjaman kuliah ${money(s, s.studentLoan)}` : 'Kamu tidak punya utang.'}><Acts>{[0.25, 1].map(k => <Btn key={k} off={mx < 100 || !usable(s, 'pinjam')} why={mx < 100 ? 'Belum layak pinjam' : 'Sudah tahun ini'} on={() => run(x => F.borrow(x, mx * k))}>Pinjam {money(s, mx * k)}</Btn>)}<Btn off={debt < 1 || s.cash < 1} on={() => run(F.repay)}>Lunasi utang</Btn></Acts></Card></>}</>;
 }
 function Pasar() {

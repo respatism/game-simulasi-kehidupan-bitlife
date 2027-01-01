@@ -1,10 +1,11 @@
 import type { Gender, Life, Person, RelKind, TreeNode } from '../core/types';
 import { lore } from '../data/lore';
 import { acakEtnis, etnisDari, seedWajah } from '../data/etnis';
-import { COUNTRIES, NPC_JOBS, PERSON_TRAITS } from '../data/world';
+import { gajiLokal, kerjaKelas, KERJA_NPC, peluangKelas } from '../data/ekonomi';
+import { COUNTRIES, PERSON_TRAITS } from '../data/world';
 import { BATAS } from '../data/perbatasan';
 import { act, apply, bump, has, log } from '../core/effects';
-import { chance, clamp, gauss, int, money, pick, range, rnd, uid, use } from '../core/util';
+import { chance, clamp, gauss, int, money, pick, range, rnd, uid, use, weighted } from '../core/util';
 
 export const REL: Record<RelKind, string> = {
   ayah: 'Ayah', ibu: 'Ibu', saudara: 'Saudara', anak: 'Anak', pacar: 'Pacar', tunangan: 'Tunangan', pasangan: 'Pasangan',
@@ -22,13 +23,16 @@ export function namaUntuk(co: string, etnis?: string) {
 }
 export function fname(s: Life, g: Gender, etnis?: string, last?: string) { const a = namaUntuk(s.country, etnis)[g]; const b = a.filter(n => n !== last); return pick(s, b.length ? b : a); }
 export const lname = (s: Life, etnis?: string) => pick(s, namaUntuk(s.country, etnis).last);
+/** Pekerjaan acak menurut susunan kelas di negara itu; yang muda jarang sudah di puncak. */
+export const kerjaAcak = (s: Life, age: number) => { const w = peluangKelas(s.country); return pick(s, kerjaKelas(s.country, Math.min(age < 27 ? 3 : 5, weighted(s, [0, 1, 2, 3, 4, 5], i => w[i]) ?? 2))); };
+const gaji = (s: Life, p: Pick<Person, 'job' | 'age'>) => gajiLokal(s.country, KERJA_NPC[p.job ?? ''] ?? 0) * (p.age >= 65 ? 0.25 : 1);
 export function newPerson(s: Life, kind: RelKind, o: Partial<Person> = {}): Person {
   const gender = o.gender ?? (chance(s, 0.5) ? 'pria' : 'wanita');
-  const age = o.age ?? s.age; const etnis = o.etnis ?? acakEtnis(s, s.country); const last = lname(s, etnis);
+  const age = o.age ?? s.age; const etnis = o.etnis ?? acakEtnis(s, s.country); const last = lname(s, etnis), job = o.job ?? (age >= 20 ? kerjaAcak(s, age) : undefined);
   return {
     id: uid(s, 'p'), name: `${fname(s, gender, etnis, last)} ${last}`, etnis, gender, age, kind, alive: true,
     close: int(s, 45, 75), smarts: clamp(50 + gauss(s) * 18), looks: clamp(52 + gauss(s) * 18), health: clamp(80 + gauss(s) * 10),
-    money: age < 18 ? 0 : Math.round(Math.exp(range(s, 7, 11))), trait: pick(s, PERSON_TRAITS), job: age >= 20 ? pick(s, NPC_JOBS) : undefined,
+    money: age < 18 ? 0 : Math.round(gaji(s, { job, age }) * range(s, 0.1, 1) * Math.max(0.4, (age - 16) / 14) + 200), trait: pick(s, PERSON_TRAITS), job,
     years: 0, seed: seedWajah(s, etnis), ...o,
   };
 }
@@ -38,41 +42,7 @@ export function addTree(s: Life, p: Pick<Person, 'name' | 'gender' | 'seed'>, ge
   return s.dynasty.tree[id] = { id, name: p.name, gender: p.gender, born, gen, parents, spouses: [], seed: p.seed };
 }
 
-/* ---------- interaksi ---------- */
-export const TALK = {
-  waktu: { l: 'Habiskan waktu', t: ['Kamu dan {n} jalan-jalan sore tanpa tujuan.', 'Kamu memasak bersama {n}. Dapurnya berantakan.', 'Kamu dan {n} menonton film sampai tertidur.'] },
-  bicara: { l: 'Bicara dari hati', t: ['Kamu dan {n} bicara panjang sampai teh menjadi dingin.', '{n} bercerita sesuatu yang belum pernah diceritakan.'] },
-  puji: { l: 'Beri pujian', t: ['{n} tersenyum lebar mendengar pujianmu.', 'Pujianmu membuat hari {n} lebih ringan.'] },
-  hina: { l: 'Ajak bertengkar', t: ['Kamu dan {n} saling berteriak sampai tetangga keluar.', 'Kata-katamu melukai {n}.'] },
-  maaf: { l: 'Minta maaf', t: ['Kamu meminta maaf kepada {n}.'] },
-} as const;
-export function talk(s: Life, p: Person, k: keyof typeof TALK) {
-  use(s, `talk:${p.id}`);
-  return act(s, 'relasi', p, () => {
-    const t = pick(s, TALK[k].t).replace('{n}', first(p));
-    if (k === 'hina') { apply(s, { rel: -int(s, 14, 28), happiness: -3, karma: -3 }, p); return { t, tone: 'bad' as const }; }
-    if (k === 'maaf') {
-      if (chance(s, 0.35 + s.stats.karma / 200)) { apply(s, { rel: int(s, 12, 24), karma: 2 }, p); if (p.kind === 'musuh' && p.close > 45) p.kind = 'teman'; return `${t} Kalian berdamai.`; }
-      apply(s, { rel: -4 }, p); return `${t} ${first(p)} belum siap memaafkan.`;
-    }
-    if (k !== 'puji' && p.trait === 'pendiam' && chance(s, 0.3)) { apply(s, { rel: 2 }, p); return `${first(p)} lebih banyak diam, tapi tidak pergi.`; }
-    apply(s, { rel: k === 'puji' ? int(s, 3, 9) : int(s, 6, 14), happiness: 3, stress: -3 }, p); return { t, tone: 'good' as const };
-  });
-}
 export const first = (p: { name: string }) => p.name.split(' ')[0];
-export const GIFTS = [['Kecil', 40, 6], ['Bagus', 500, 13], ['Mewah', 8000, 24]] as const;
-export function gift(s: Life, p: Person, i: number) {
-  use(s, `gift:${p.id}`); const [n, c, r] = GIFTS[i];
-  return act(s, 'relasi', p, () => { apply(s, { cash: -c, rel: r * (p.trait === 'materialistis' ? 1.5 : 1), karma: 1 }, p); return `Kamu memberi hadiah ${n.toLowerCase()} untuk ${first(p)}.`; });
-}
-export function askMoney(s: Life, p: Person) {
-  use(s, `ask:${p.id}`);
-  return act(s, 'uang', p, () => {
-    const ok = chance(s, p.close / 130) && p.money > 100; const amt = Math.round(p.money * range(s, 0.02, 0.08));
-    if (!ok) { apply(s, { rel: -6 }, p); return `${first(p)} menolak memberimu uang.`; }
-    p.money -= amt; apply(s, { cash: amt, rel: -3 }, p); return { t: `${first(p)} memberimu ${money(s, amt)}.`, tone: 'good' as const };
-  });
-}
 
 /* ---------- asmara (semua pihak 18+) ---------- */
 export function findSuitors(s: Life) {
@@ -87,23 +57,28 @@ export const etnisAsing = (s: Life) => { const k = Object.keys(COUNTRIES).filter
 export function charm(s: Life, p: Person) {
   return clamp(0.45 + (s.stats.looks - p.looks) / 160 + s.fame.fame / 250 + (s.stats.karma - 50) / 400 + (has(s, 'karismatik') ? 0.12 : 0) + (p.trait === 'materialistis' ? Math.min(0.25, s.cash / 400000) : 0) - (s.crime.prison ? 1 : 0), 0.05, 0.95);
 }
+const TOLAK = ['{n} menolak ajakan kencanmu dengan halus.', '{n} tertawa, lalu sadar kamu serius.', '{n} bilang kamu seperti saudara sendiri.', '"Aku sedang fokus pada tanaman hiasku," kata {n}.', '{n} memberimu nomor telepon. Ternyata nomor restoran.', '{n} tersinggung dengan caramu mengajak dan pergi.', '{n} menangis. Ia baru saja putus kemarin.'];
+const TERIMA_KENCAN = ['Kamu dan {n} resmi berpacaran.', '{n} menjawab "ya" sebelum kamu selesai bertanya. Kalian resmi berpacaran.', 'Kencan pertamamu dengan {n} berlangsung sampai pagi. Kalian resmi berpacaran.', '{n} tersipu dan mengangguk. Kalian resmi berpacaran.', '{n} berpura-pura berpikir selama satu menit penuh. Kalian resmi berpacaran.'];
+const TERIMA_LAMAR = ['{n} menerima lamaranmu.', '{n} berteriak "ya" sampai burung-burung terbang.', '{n} menangis dan mengangguk sekaligus.', 'Ternyata {n} juga sudah menyiapkan lamaran untukmu.', '{n} tertawa karena kamu berlutut di genangan air, lalu bilang ya.'];
+const TOLAK_LAMAR: [string, number, string][] = [['{n} belum siap menikah dan menolak lamaranmu.', -12, 'canggung'], ['{n} marah karena kamu melamarnya di depan umum.', -22, 'marah'], ['{n} menangis. "Jangan sekarang," katanya.', -8, 'sedih'], ['{n} bertanya kenapa kamu terburu-buru, dan nadanya curiga.', -14, 'curiga'], ['{n} menutup kotak cincinnya pelan-pelan dan mengembalikannya.', -16, 'kecewa']];
+const GAGAL_KENAL = ['Kamu mencoba berkenalan, tapi obrolannya mati di menit kedua.', 'Kamu menyapa seseorang yang ternyata sedang menelepon.', 'Ia tersenyum, lalu pindah meja.', 'Kamu lupa namanya tiga detik setelah ia menyebutkannya. Ia sadar.', 'Kalian ternyata pernah bertengkar di internet.'];
 export function askOut(s: Life, p: Person) {
   s.suitors = s.suitors.filter(q => q.id !== p.id);
   return act(s, 'relasi', undefined, () => {
-    if (!chance(s, charm(s, p))) { apply(s, { happiness: -4 }); return { t: `${first(p)} menolak ajakan kencanmu dengan halus.`, tone: 'bad' as const }; }
+    if (!chance(s, charm(s, p))) { apply(s, { happiness: -4 }); return { t: pick(s, TOLAK).replaceAll('{n}', first(p)), tone: 'bad' as const }; }
     const cur = partner(s);
     p.kind = 'pacar'; p.close = int(s, 50, 72); s.people.push(p); bump(s, 'pacar');
     apply(s, { happiness: 10 });
     if (cur) { s.flags.selingkuh = s.age; apply(s, { karma: -10 }); return { t: `Kamu mulai berkencan dengan ${p.name} diam-diam, padahal masih bersama ${first(cur)}.`, tone: 'bad' as const }; }
-    s.suitors = []; return { t: `Kamu dan ${p.name} resmi berpacaran.`, tone: 'good' as const };
+    s.suitors = []; return { t: pick(s, TERIMA_KENCAN).replaceAll('{n}', p.name), tone: 'good' as const };
   });
 }
 export function propose(s: Life, p: Person, ring: number) {
   use(s, 'lamar');
   return act(s, 'relasi', p, () => {
     apply(s, { cash: -ring });
-    if (chance(s, clamp(p.close / 100 + p.years * 0.05 + (ring > 3000 ? 0.12 : 0) - 0.15, 0.05, 0.97))) { p.kind = 'tunangan'; if (s.country === 'tr' && s.age <= 60) s.pending.push({ id: 'tr_kopi_asin', person: p.id, vars: {} }); apply(s, { rel: 12, happiness: 14 }, p); return { t: `${first(p)} menerima lamaranmu. Kalian bertunangan!`, tone: 'big' as const }; }
-    apply(s, { rel: -15, happiness: -14 }, p); return { t: `${first(p)} belum siap menikah dan menolak lamaranmu.`, tone: 'bad' as const };
+    if (chance(s, clamp(p.close / 100 + p.years * 0.05 + (ring > 3000 ? 0.12 : 0) - 0.15, 0.05, 0.97))) { p.kind = 'tunangan'; if (s.country === 'tr' && s.age <= 60) s.pending.push({ id: 'tr_kopi_asin', person: p.id, vars: {} }); apply(s, { rel: 12, happiness: 14 }, p); return { t: `${pick(s, TERIMA_LAMAR).replaceAll('{n}', first(p))} Kalian bertunangan!`, tone: 'big' as const }; }
+    const [t, rel, rasa] = pick(s, TOLAK_LAMAR); apply(s, { rel, happiness: -14 }, p); p.rasa = rasa; p.rasaTh = s.age; return { t: t.replaceAll('{n}', first(p)), tone: 'bad' as const };
   });
 }
 export function wed(s: Life, p: Person, cost: number, prenup: boolean) {
@@ -160,7 +135,7 @@ export function makeFriend(s: Life) {
   use(s, 'teman');
   return act(s, 'relasi', undefined, () => {
     if (chance(s, 0.75)) { const p = addPerson(s, 'teman', { age: Math.max(3, s.age + int(s, -3, 3)) }); apply(s, { happiness: 5 }); return { t: `Kamu berteman dengan ${p.name}, orangnya ${p.trait}.`, tone: 'good' as const }; }
-    return { t: 'Kamu mencoba berkenalan, tapi obrolannya mati di menit kedua.', quiet: true };
+    return { t: pick(s, GAGAL_KENAL), quiet: true };
   });
 }
 
@@ -172,8 +147,8 @@ export function peopleYear(s: Life) {
     const drift = { ayah: -0.8, ibu: -0.6, saudara: -1.2, anak: -0.9, pacar: -3, tunangan: -2, pasangan: -2.4, mantan: -1, teman: -3, musuh: 0, kerabat: -1 }[p.kind];
     p.close = clamp(p.close + drift * (has(s, 'romantis') && ['pacar', 'pasangan', 'tunangan'].includes(p.kind) ? 0.4 : 1) * (s.crime.prison ? 1.8 : 1) + gauss(s) * 1.5);
     p.health = clamp(p.health - (p.age > 60 ? 1.6 : p.age > 40 ? 0.6 : 0) + gauss(s));
-    if (p.age >= 20 && !p.job && chance(s, 0.4)) p.job = pick(s, NPC_JOBS);
-    if (p.age >= 20 && p.age < 65) p.money += Math.round(range(s, 200, 3500));
+    if (p.age >= 20 && !p.job && chance(s, 0.4)) p.job = kerjaAcak(s, p.age);
+    if (p.age >= 20) p.money = Math.max(0, Math.round(p.money * range(s, 0.97, 1.04) + gaji(s, p) * range(s, -0.05, 0.17)));
     if (rnd(s) < 0.00006 * Math.exp(0.098 * p.age) * (1.7 - p.health / 100)) personDies(s, p);
     else if (p.kind === 'anak' && p.tree && p.age >= 23 && p.age <= 39 && s.gen + 2 < 60 && chance(s, 0.09)) {
       const g: Gender = chance(s, 0.5) ? 'pria' : 'wanita';

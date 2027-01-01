@@ -9,6 +9,8 @@ import { crimeYear } from '../systems/crime';
 import { healthYear } from '../systems/health';
 import { financeYear, worthYear } from '../systems/finance';
 import { loreToken, lore } from '../data/lore';
+import { relasiYear } from '../systems/reaksi';
+import { keluargaYear } from '../systems/keluarga';
 import { imigrasiYear } from '../systems/imigrasi';
 import { sunyiEtnis, tokenEtnis } from '../data/etnis';
 import { budayaYear } from '../systems/budaya';
@@ -112,6 +114,7 @@ export function ageUp(s: Life): boolean {
   s.age++; s.year++;
   const start = s.log.length;
   peopleYear(s);
+  keluargaYear(s); relasiYear(s);
   const L = [...eduYear(s), ...careerYear(s), ...bizYear(s), ...fameYear(s), ...crimeYear(s)];
   financeYear(s, L);
   budayaYear(s);

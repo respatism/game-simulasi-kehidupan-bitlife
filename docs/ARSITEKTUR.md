@@ -15,7 +15,7 @@
 | `src/core/save.ts` | Slot, ekspor/impor tervalidasi, snapshot, mundur |
 | `src/data/events/*` | Event pool: `muda`, `dewasa`, `khusus` (fame, hukum, penjara, sistem) |
 | `src/data/{careers,assets,crimes,challenges,world}.ts` | Definisi karier, usaha, aset, kejahatan, misi, negara, sifat |
-| `src/systems/*` | Aturan tiap modul: `career`, `finance`, `crime`, `fame`, `people`, `health`, `god` |
+| `src/systems/*` | Aturan tiap modul: `career`, `finance`, `keluarga`, `crime`, `fame`, `people`, `reaksi`, `imigrasi`, `health`, `god` |
 | `src/minigame/maze.ts` | Labirin kabur; BFS menjamin selalu ada jalan keluar |
 | `src/ui/*` | Preact: store, kartu, panel, avatar SVG, efek suara |
 
@@ -74,3 +74,22 @@ Menambah negara: isi `COUNTRIES`, satu profil `Lore`, minimal 4 event, minimal 3
 - `Toast` selalu mengambil tempat sendiri di tata letak: di bawah panel, atau di atas jendela orang. Jangan membuatnya melayang di atas tombol.
 - God Mode terkunci sampai `mulaiEdit()`. `selesaiEdit(true)` mengembalikan kehidupan ke keadaan sebelum diedit; pindah menu atau menambah umur mengunci lagi.
 - `src/ui/layar.ts`: layar penuh. Tombolnya tidak tampil bila peramban tidak mendukung.
+
+## Ekonomi tiap negara
+
+Uang di state memakai **unit**: 1/22.000 upah setahun rata-rata di negara tempat tinggal (`src/data/ekonomi.ts`). Tulis harga dan gaji dalam unit; `money()` mengubahnya ke mata uang setempat. Karena itu biaya event, harga rumah, dan gaji otomatis sepadan di semua negara.
+
+- `gajiLokal` merapatkan upah terbawah di negara berupah rendah. Pakai ini untuk setiap angka gaji patokan.
+- `hargaDunia` untuk barang berharga internasional: mobil, koleksi, visa, tiket.
+- `beban` membuat kebutuhan pokok lebih berat di negara berupah rendah.
+- `tukarHarta` di `finance.ts` menukar semua nilai uang saat pindah negara. Kolom uang baru di `Life` harus ikut didaftarkan di sana.
+
+Sumber: upah OECD 2025, BPS Agustus 2025 untuk Indonesia, faktor PPP dan Gini Bank Dunia. Baris dengan `resmi: false` adalah perkiraan, dan Korea Utara yang paling tidak pasti.
+
+## Keluarga
+
+`src/systems/keluarga.ts` mengundi kelas lahir (enam tingkat, peluang per negara), lalu memilih pekerjaan dan tabungan orang tua yang cocok. Setiap tahun `keluargaYear` bisa memunculkan kejadian (naik jabatan, PHK, usaha, sakit, tertipu, warisan), dan kelas dihitung ulang dari pekerjaan serta tabungan orang tua yang masih hidup. Event harian bisa memakai syarat `#miskin`, `#tengah`, `#kaya`.
+
+## Reaksi orang lain
+
+`src/data/reaksi.ts` berisi 12 aksi, 18 perasaan, dan kalimatnya. `src/systems/reaksi.ts` memilih perasaan memakai bobot dari watak, hubungan, kedekatan, suasana hati terakhir (`Person.rasa`), pengulangan, dan keadaan pemain, lalu kadang menambah buntut. Kalimat yang baru muncul di catatan dihindari. Kalimat baru cukup ditambah sebagai `aksi.rasa|teks~teks`, `watak.rasa|…`, atau `hubungan.rasa|…`.

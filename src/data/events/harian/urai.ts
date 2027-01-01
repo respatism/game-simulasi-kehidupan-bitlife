@@ -1,4 +1,5 @@
 import type { Cat, Choice, Fx, GameEvent, Life, Outcome, Person } from '../../../core/types';
+import { kelasKeluarga, orangTua } from '../../../systems/keluarga';
 import { addPerson } from '../../../systems/people';
 import { any, by } from '../dsl';
 /**
@@ -6,12 +7,13 @@ import { any, by } from '../dsl';
  *   id;min-max;Judul;Cerita;Pilihan=Hasil [efek] ~ Hasil lain [efek];Pilihan=Hasil [efek]
  * Efek: b bahagia, s sehat, c cerdas, p penampilan, k karma, t stres, u uang, g keluarga, n nilai, o populer, a keahlian seni, r hubungan, e KPI.
  * Tambahan dalam kurung: T = dapat teman baru, %c (atau %s %p %k %b) = peluang ikut atribut, *2 = bobot.
- * Setelah id: @teman @saudara @pasangan @anak @ibu @ayah = tokoh {n}; #sekolah #kerja #kuliah #anakkecil = syarat.
+ * Setelah id: @teman @saudara @pasangan @anak @ibu @ayah = tokoh {n}; #sekolah #kerja #kuliah #anakkecil #miskin #tengah #kaya = syarat.
  */
 const FX: Record<string, keyof Fx> = { b: 'happiness', s: 'health', c: 'smarts', p: 'looks', k: 'karma', t: 'stress', u: 'cash', g: 'family', n: 'grades', o: 'popular', a: 'skill', r: 'rel', e: 'kpi' };
 const STAT = { c: 'smarts', s: 'health', p: 'looks', k: 'karma', b: 'happiness' } as const;
 const SYARAT: Record<string, (s: Life) => boolean> = {
   sekolah: s => s.age < 19 && s.edu.stage !== 'none', kerja: s => !!s.job, kuliah: s => s.age >= 18 && s.edu.stage !== 'none',
+  miskin: s => orangTua(s).length > 0 && kelasKeluarga(s) <= 1, tengah: s => orangTua(s).length > 0 && [2, 3].includes(kelasKeluarga(s)), kaya: s => orangTua(s).length > 0 && kelasKeluarga(s) >= 4,
   anakkecil: s => s.people.some(p => p.alive && p.kind === 'anak' && p.age >= 2 && p.age < 12),
 };
 const ada = (...k: Person['kind'][]) => (s: Life) => s.people.some(p => p.alive && k.includes(p.kind));

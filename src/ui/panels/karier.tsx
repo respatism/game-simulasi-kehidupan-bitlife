@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { gajiLokal } from '../../data/ekonomi';
 import { BUSINESSES, FREELANCE, MAJORS, TIERS, TRACKS, eduRank, track, trackBlockers } from '../../data/careers';
 import * as C from '../../systems/career';
 import * as F from '../../systems/fame';
@@ -41,9 +42,9 @@ function Kerja() {
     {!j && s.pension > 0 && <Empty>Kamu pensiun dengan {money(s, s.pension)} per tahun.</Empty>}
     {C.inSchool(s) && !C.higher(s) && s.edu.stage !== 'paketc' ? <Empty>Selesaikan atau tinggalkan sekolah dulu untuk bekerja penuh waktu.</Empty> : <><h2>{j ? 'Pindah jalur' : 'Lowongan'}</h2>
       {ok.length === 0 && <Empty>Belum ada pekerjaan yang cocok. Usia, ijazah, atau kecerdasanmu perlu naik dulu.</Empty>}
-      {ok.filter(x => x.t.id !== j?.track).map(({ t }) => <Card key={t.id} title={t.name} sub={t.desc} side={<b>{money(s, t.levels[0][1])}</b>}><p class="path">{t.levels.map(l => l[0]).join(' → ')}</p><Btn off={busy || once('lamar:' + t.id)} why={DONE} on={() => run(x => { C.applyJob(x, t.id); })}>Lamar, peluang {pct(C.interviewOdds(s, t.id))}</Btn></Card>)}
+      {ok.filter(x => x.t.id !== j?.track).map(({ t }) => <Card key={t.id} title={t.name} sub={t.desc} side={<b>{money(s, gajiLokal(s.country, t.levels[0][1]))}</b>}><p class="path">{t.levels.map(l => l[0]).join(' → ')}</p><Btn off={busy || once('lamar:' + t.id)} why={DONE} on={() => run(x => { C.applyJob(x, t.id); })}>Lamar, peluang {pct(C.interviewOdds(s, t.id))}</Btn></Card>)}
       <Btn kind="ghost" wide on={() => setAll(!all)}>{all ? 'Sembunyikan' : 'Lihat'} {no.length} jalur yang belum terbuka</Btn>
-      {all && no.map(({ t, b }) => <Card key={t.id} title={t.name} sub={t.desc} side={<b>{money(s, t.levels.at(-1)![1])}</b>} tone="dim"><p>Butuh: {b.join(', ')}</p></Card>)}</>}</>;
+      {all && no.map(({ t, b }) => <Card key={t.id} title={t.name} sub={t.desc} side={<b>{money(s, gajiLokal(s.country, t.levels.at(-1)![1]))}</b>} tone="dim"><p>Butuh: {b.join(', ')}</p></Card>)}</>}</>;
 }
 function Bisnis() {
   const s = life(); if (s.age < 18) return <Empty>Kamu bisa membuka usaha sendiri mulai usia 18 tahun.</Empty>;

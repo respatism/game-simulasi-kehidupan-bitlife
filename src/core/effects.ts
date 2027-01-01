@@ -70,9 +70,9 @@ export function rollOutcome(s: Life, outs: Outcome[], p?: Person): Outcome {
 }
 
 /** Pembungkus standar untuk semua aksi pemain. */
-export function act(s: Life, cat: Cat | null, p: Person | undefined, fn: () => string | { t: string; tone?: Tone; quiet?: boolean }): Result {
+export function act(s: Life, cat: Cat | null, p: Person | undefined, fn: () => string | { t: string; tone?: Tone; quiet?: boolean; rasa?: string }): Result {
   let r: ReturnType<typeof fn> = ''; const deltas = track(s, p, () => { r = fn(); });
-  const o = typeof r === 'string' ? { t: r as string } : r as { t: string; tone?: Tone; quiet?: boolean };
+  const o = typeof r === 'string' ? { t: r as string } : r as { t: string; tone?: Tone; quiet?: boolean; rasa?: string };
   if (cat && !o.quiet) log(s, cat, o.t, o.tone);
-  return { t: o.t, tone: o.tone, deltas };
+  return { t: o.t, tone: o.tone, rasa: o.rasa, deltas };
 }

@@ -9,6 +9,7 @@ import * as C from '../src/systems/career';
 import * as X from '../src/systems/crime';
 import * as F from '../src/systems/finance';
 import * as P from '../src/systems/people';
+import { aksiUntuk, askMoney, gift, interaksi } from '../src/systems/reaksi';
 import { SELF, selfAct, treat } from '../src/systems/health';
 import { jalani, jalaniAkar, kuliner } from '../src/systems/budaya';
 import { belumWamil, berangkat, halangan, halanganWarga, jadiWarga, jalaniWamil, JALUR, type Jalur } from '../src/systems/imigrasi';
@@ -47,9 +48,10 @@ export function play(s: Life) {
     const L = s.listings.find(p => F.canMortgage(s, p)); if (L && yes(0.3)) { F.buyProp(s, L, true); F.setUse(s, L, 'sewa'); } if (s.props[0] && yes(0.1)) F.sellProp(s, s.props[0]);
     const it = s.auction.find(i => i.bought < s.cash * 0.2); if (it && yes(0.3)) F.buyItem(s, it); if (s.items[0] && yes(0.2)) F.sellItem(s, s.items[0]);
     const p = P.partner(s); if (!p && yes(0.5)) { P.findSuitors(s); if (s.suitors[0]) P.askOut(s, s.suitors[0]); }
-    if (p?.kind === 'pacar' && yes(0.4)) P.propose(s, p, 0); if (p?.kind === 'tunangan') P.wed(s, p, 0, yes(0.3)); if (p?.kind === 'pasangan' && s.age < 45 && yes(0.4) && !s.flags.hamil) P.tryBaby(s, p); if (p && yes(0.02)) P.breakup(s, p); if (p && yes(0.6)) P.talk(s, p, 'waktu');
+    if (p?.kind === 'pacar' && yes(0.4)) P.propose(s, p, 0); if (p?.kind === 'tunangan') P.wed(s, p, 0, yes(0.3)); if (p?.kind === 'pasangan' && s.age < 45 && yes(0.4) && !s.flags.hamil) P.tryBaby(s, p); if (p && yes(0.02)) P.breakup(s, p); 
     if (s.cash < 0) s.cash = 0;
   }
+  if (s.age >= 3) for (const p of s.people.filter(p => p.alive).slice(0, 5)) { if (yes(0.5)) interaksi(s, p, pick(r, aksiUntuk(s, p))); if (s.age >= 10 && yes(0.05) && s.cash > 600) gift(s, p, yes(0.5) ? 0 : 1); if (s.age >= 12 && p.age >= 18 && yes(0.04)) askMoney(s, p); }
   if (s.age >= 14 && s.seed % 3 === 0) { const c = pick(r, CRIMES); if (s.age >= c.minAge && (c.id !== 'gelap' || s.job)) X.commit(s, c.id); if (!s.crime.trial && s.age > 18) { if (!s.crime.syndicate && s.crime.respect > 12) X.syndicate(s, 'gabung'); else if (s.crime.syndicate) X.syndicate(s, 'tugas'); if (!s.crime.trial && s.cash > 3000) { X.buyGoods(s, 'jam', 1); X.smuggle(s, 'laut'); } if (!s.crime.trial && !s.crime.heist && s.crime.respect > 20) X.planHeist(s, 'emas'); if (s.crime.heist) X.runHeist(s); } }
   if (s.age >= 14 && s.seed % 4 === 1) { if (!s.fame.path) choosePath(s, pick(r, ['aktor', 'musisi', 'kreator'] as const)); practice(s); const w = WORKS[s.fame.path!].filter(w => w.min <= s.fame.fame && w.cost <= s.cash).at(-1); if (w) doWork(s, w); if (s.fame.offers[0]) takeDeal(s, s.fame.offers[0]); }
   if (s.age >= 5 && yes(0.12)) { const to = pick(r, Object.keys(COUNTRIES)); const js = (Object.keys(JALUR) as Jalur[]).filter(j => !halangan(s, to, j)); if (js.length) berangkat(s, to, pick(r, js), yes(0.5)); } if (!s.crime.prison && !halanganWarga(s) && s.paspor !== s.country && yes(0.3)) jadiWarga(s); if (belumWamil(s) && !s.crime.prison && !C.inSchool(s) && yes(0.2)) jalaniWamil(s);

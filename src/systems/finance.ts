@@ -5,6 +5,8 @@ import { ITEMS, PROPS, TICKERS } from '../data/assets';
 import { act, apply, bump, has, log } from '../core/effects';
 import { chance, clamp, gauss, int, money, pick, range, rnd, uid, use } from '../core/util';
 import { kids, spouse } from './people';
+import { beban, hargaDunia, tukarUang } from '../data/ekonomi';
+import { gajiOrang, uangKeluarga } from './keluarga';
 
 export const price = (s: Life, id: string) => s.market.prices[id]?.at(-1) ?? 0;
 export const holdingsValue = (s: Life) => Object.entries(s.holdings).reduce((a, [k, h]) => a + h.qty * price(s, k), 0);
@@ -46,7 +48,7 @@ export function marketYear(s: Life) {
     m.left = int(s, m.regime === 'normal' ? 3 : 1, m.regime === 'normal' ? 7 : 3);
   }
   m.news = pick(s, NEWS[m.regime]); rollNext(s);
-  for (const it of s.items) { const d = ITEMS[it.type]; it.value = Math.max(d.min * 0.05, it.value * (1 + d.drift + d.vol * gauss(s))); }
+  for (const it of s.items) { const d = ITEMS[it.type]; it.value = Math.max(d.min * hargaDunia(s.country) * 0.05, it.value * (1 + d.drift + d.vol * gauss(s))); }
   return div;
 }
 export function hint(s: Life, id: string): string | null {
@@ -101,7 +103,7 @@ export function setUse(s: Life, p: Property, u: Property['use']) { if (u === 'hu
 /* ---------- koleksi ---------- */
 export function refreshAuction(s: Life) {
   s.auction = Array.from({ length: 5 }, (_, i): Item => {
-    const type = i === 0 ? pick(s, ['motor', 'mobil']) : pick(s, Object.keys(ITEMS)); const d = ITEMS[type]; const v = Math.round(d.min * Math.pow(d.max / d.min, rnd(s)));
+    const type = i === 0 ? pick(s, ['motor', 'mobil']) : pick(s, Object.keys(ITEMS)); const d = ITEMS[type]; const v = Math.round(d.min * hargaDunia(s.country) * Math.pow(d.max / d.min, rnd(s)));
     return { id: uid(s, 'i'), type, name: pick(s, d.names), value: v, bought: Math.round(v * range(s, 0.8, 1.25)), real: !chance(s, d.fake), checked: d.fake === 0, year: s.year };
   });
 }
@@ -129,14 +131,14 @@ export function livingCost(s: Life) {
   if (s.crime.prison || s.age < 18) return 0;
   // sebelum 25 dan belum bekerja: masih menumpang di rumah orang tua
   const home = s.age < 25 && !s.job && !s.props.length && s.people.some(p => p.alive && (p.kind === 'ayah' || p.kind === 'ibu'));
-  const base = LIFESTYLE[s.lifestyle][1] * (['kuliah', 'vokasi', 's2'].includes(s.edu.stage) || home ? 0.35 : 1);
-  return (base * (s.props.some(p => p.use === 'huni') ? 0.65 : 1) + kids(s).filter(k => k.age < 19).length * 1500 - (spouse(s) ? 900 : 0)) * (has(s, 'hemat') ? 0.8 : has(s, 'boros') ? 1.25 : 1);
+  const sp = spouse(s), base = LIFESTYLE[s.lifestyle][1] * beban(s.country) * (['kuliah', 'vokasi', 's2'].includes(s.edu.stage) || home ? 0.35 : 1);
+  return (base * (s.props.some(p => p.use === 'huni') ? 0.65 : 1) + kids(s).filter(k => k.age < 19).length * 1500 - (sp ? 900 + Math.min(base * 0.5, gajiOrang(s, sp) * 0.15) : 0)) * (has(s, 'hemat') ? 0.8 : has(s, 'boros') ? 1.25 : 1);
 }
 
 export function financeYear(s: Life, extra: [string, number][]) {
   const L: [string, number][] = [...extra]; const tax = COUNTRIES[s.country].tax;
   if (s.pension) L.push(['Pensiun', s.pension]);
-  else if (s.age >= 60 && !s.job && !s.crime.prison) L.push(['Santunan lansia', 4200]);
+  else if (s.age >= 60 && !s.job && !s.crime.prison) L.push(['Santunan lansia', beban(s.country) > 1.1 ? 3000 : 5000]);
   else if (s.age >= 18 && !s.job && !s.retired && !s.businesses.length && !s.crime.prison && !['kuliah', 's2', 'vokasi'].includes(s.edu.stage)) L.push(['Kerja serabutan', 4400]);
   const div = marketYear(s); if (div > 1) L.push(['Dividen dan bunga', div]);
   const growth = { normal: 0.03, boom: 0.09, resesi: -0.07 }[s.market.regime];
@@ -148,7 +150,8 @@ export function financeYear(s: Life, extra: [string, number][]) {
   }
   const taxable = L.filter(x => x[1] > 0).reduce((a, x) => a + x[1], 0); if (taxable > 3000) L.push(['Pajak', -taxable * tax * (taxable > 150000 ? 1.4 : 1)]);
   const c = livingCost(s); if (c > 0) L.push(['Biaya hidup', -c]);
-  if (s.age < 18 && s.age >= 7 && !s.crime.prison) L.push(['Uang jajan', [0, 25, 90, 700][s.flags.kelas ?? 1]]);
+  L.push(...uangKeluarga(s));
+  if (s.age >= 60 && !s.crime.prison) { const k = kids(s).filter(a => a.age >= 24 && a.close > 50).reduce((a, x) => a + gajiOrang(s, x), 0) * (beban(s.country) > 1.1 ? 0.1 : 0.03); if (k > 50) L.push(['Kiriman anak', k]); }
   if (s.studentLoan > 0) { s.studentLoan *= 1.03; if (s.job) { const p = Math.min(s.studentLoan, Math.max(600, s.job.salary * 0.08)); s.studentLoan -= p; L.push(['Cicilan pinjaman kuliah', -p]); } }
   if (s.loan > 0) { s.loan *= 1.09; const p = Math.min(s.loan, Math.max(200, s.loan * 0.16)); s.loan -= p; L.push(['Cicilan bank', -p]); }
   s.cash += L.reduce((a, x) => a + x[1], 0); s.ledger = L.filter(x => Math.abs(x[1]) >= 1).map(([label, v]) => ({ label, v }));
@@ -166,3 +169,11 @@ export function bankrupt(s: Life) {
   apply(s, { happiness: -25, stress: 20 }); log(s, 'uang', 'Pengadilan menyatakan kamu bangkrut. Utang dihapus, hampir semua aset disita.', 'big');
 }
 export const worthYear = (s: Life) => { s.worth.push(Math.round(netWorth(s))); };
+/** Pindah negara: semua nilai uang ditukar ke mata uang baru memakai kurs pasar. */
+export function tukarHarta(s: Life, dari: string, ke: string) {
+  const r = tukarUang(dari, ke), x = (o: object, ...ks: string[]) => { const q = o as Record<string, number>; for (const k of ks) if (q[k]) q[k] *= r; };
+  x(s, 'cash', 'loan', 'studentLoan', 'pension'); x(s.count, 'cuan', 'hasilGelap');
+  for (const h of Object.values(s.holdings)) h.qty *= r; for (const p of s.props) x(p, 'value', 'mortgage', 'rent'); for (const i of s.items) x(i, 'value', 'bought');
+  for (const b of s.businesses) x(b, 'value', 'debt', 'lastProfit'); for (const p of [...s.people, ...s.suitors]) x(p, 'money'); for (const d of [...s.fame.deals, ...s.fame.offers]) x(d, 'pay'); for (const w of s.fame.works) x(w, 'income');
+  s.worth = s.worth.map(w => Math.round(w * r)); for (const g of s.dynasty.past) x(g, 'worth'); for (const l of s.ledger) x(l, 'v'); refreshListings(s); refreshAuction(s);
+}

@@ -4,6 +4,7 @@ import { ageUp, fill } from '../src/core/engine';
 import { conformLife, parseImport, rewind, snapshot, type SaveFile } from '../src/core/save';
 import { CHALLENGES, progress } from '../src/data/challenges';
 import { makeMaze, solve } from '../src/minigame/maze';
+import { unit } from '../src/data/ekonomi';
 import { money } from '../src/core/util';
 import { mk, invariants, drain } from './bot';
 describe('simpanan & mesin waktu', () => {
@@ -15,6 +16,6 @@ describe('simpanan & mesin waktu', () => {
 describe('lain-lain', () => {
   it('labirin selalu bisa diselesaikan', () => { for (let i = 0; i < 60; i++) { const m = makeMaze(i * 991, i % 3); expect(solve(m)?.length).toBe(m.best); } });
   it('misi memakai progres yang valid', () => { const s = mk(3); for (const c of CHALLENGES) for (const p of progress(s, c)) expect(Number.isFinite(p.cur) && p.max > 0).toBe(true); });
-  it('format uang', () => { expect(money({ country: 'id' }, 1000)).toBe('Rp4,8 juta'); expect(money({ country: 'us' }, 999999)).toBe('$1 juta'); expect(money({ country: 'us' }, -50)).toBe('−$50'); });
+  it('format uang', () => { expect(money({ country: 'id' }, 1000)).toBe('Rp1,82 juta'); expect(money({ country: 'us' }, 1e6 / unit('us') - 1)).toBe('$1 juta'); expect(money({ country: 'us' }, -50 / unit('us'))).toBe('−$50'); });
   it('event teks terisi', () => { const s = mk(1); expect(fill(s, 'halo {kota} {$5}')).toContain(s.city); addSibling(s, 1); });
 });

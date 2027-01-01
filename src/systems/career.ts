@@ -1,4 +1,5 @@
 import type { Business, Job, Life } from '../core/types';
+import { gajiLokal, KULIAH } from '../data/ekonomi';
 import { BUSINESSES, FREELANCE, MAJORS, TIERS, track, trackBlockers } from '../data/careers';
 import { act, apply, bump, has, log } from '../core/effects';
 import { chance, clamp, gauss, int, money, pick, range, uid, use } from '../core/util';
@@ -13,7 +14,7 @@ export const stageName = (s: Life, k: keyof typeof STAGE = s.edu.stage) => k ===
 export const inSchool = (s: Life) => s.edu.stage !== 'none';
 export const higher = (s: Life) => ['kuliah', 's2', 'vokasi'].includes(s.edu.stage);
 export const CLUBS = ['Paduan suara', 'Futsal', 'Teater', 'Klub sains', 'Pramuka', 'Majalah sekolah', 'Klub debat'];
-export const tuition = (s: Life, lvl: 'kuliah' | 's2' | 'vokasi', m: string) => Math.round(3800 * MAJORS[m].cost * { kuliah: 1, s2: 1.6, vokasi: 0.6 }[lvl] * ({ us: 3, gb: 2.2, sg: 1.8, jp: 1.4, kr: 1.4, nl: 1.2, au: 1.8, cn: 1.1, fr: 0.3, de: 0.1, it: 0.4, ar: 0.1, sa: 0.3, eg: 0.4, tr: 0.5 }[s.country] ?? 1));
+export const tuition = (s: Life, lvl: 'kuliah' | 's2' | 'vokasi', m: string) => Math.round(3800 * MAJORS[m].cost * { kuliah: 1, s2: 1.6, vokasi: 0.6 }[lvl] * (KULIAH[s.country] ?? 1));
 export function enroll(s: Life, lvl: 'kuliah' | 's2' | 'vokasi', major: string, pay: 'self' | 'loan' | 'parents' | 'scholar') {
   use(s, 'daftar');
   return act(s, 'karier', undefined, () => {
@@ -62,7 +63,7 @@ export function interviewOdds(s: Life, id: string) {
 export function hire(s: Life, id: string, company: string) {
   const t = track(id); const lv = trackBlockers(s, t).length === 0 && (s.count['peak:' + id] ?? 0) > 1 ? s.count['peak:' + id] - 1 : 0;
   const g = chance(s, 0.5) ? 'pria' as const : 'wanita' as const;
-  s.job = { track: id, level: lv, years: 0, atLevel: 0, salary: Math.round(t.levels[lv][1] * range(s, 0.94, 1.1)), kpi: [50, 50, 50], boss: int(s, 40, 65), bossName: `${fname(s, g)} ${lname(s)}`, company, warned: false, focus: 0 };
+  s.job = { track: id, level: lv, years: 0, atLevel: 0, salary: Math.round(gajiLokal(s.country, t.levels[lv][1]) * range(s, 0.94, 1.1)), kpi: [50, 50, 50], boss: int(s, 40, 65), bossName: `${fname(s, g)} ${lname(s)}`, company, warned: false, focus: 0 };
   s.retired = false; bump(s, 'kerja'); log(s, 'karier', `Diterima sebagai ${t.levels[lv][0]} di ${company}, gaji ${money(s, s.job.salary)} per tahun.`, 'big'); apply(s, { happiness: 10 });
 }
 export function focus(s: Life, i: number) {
@@ -86,7 +87,7 @@ export function promoOdds(s: Life) {
   const a = avg(j) - target(j); return a < 0 ? 0 : clamp(0.3 + a / 45 + (j.boss - 50) / 140 + j.atLevel * 0.04 - j.level * 0.05, 0.03, 0.92);
 }
 export function promote(s: Life) {
-  const j = s.job!, t = track(j.track); j.level++; j.atLevel = 0; j.salary = Math.round(Math.max(j.salary * 1.08, t.levels[j.level][1] * range(s, 0.95, 1.1))); j.kpi = j.kpi.map(v => clamp(v - 12)) as Job['kpi'];
+  const j = s.job!, t = track(j.track); j.level++; j.atLevel = 0; j.salary = Math.round(Math.max(j.salary * 1.08, gajiLokal(s.country, t.levels[j.level][1]) * range(s, 0.95, 1.1))); j.kpi = j.kpi.map(v => clamp(v - 12)) as Job['kpi'];
   s.count['peak:' + j.track] = j.level; bump(s, 'promosi'); if (t.levels[j.level][0] === 'Presiden') { bump(s, 'presiden'); apply(s, { fame: 50 }); } if (t.levels[j.level][0] === 'CEO') bump(s, 'ceo');
   apply(s, { happiness: 12, fame: ['atlet', 'model', 'politik', 'media'].includes(j.track) ? 9 : 0 }); log(s, 'karier', `Promosi! Kamu sekarang ${t.levels[j.level][0]} dengan gaji ${money(s, j.salary)}.`, 'big');
 }

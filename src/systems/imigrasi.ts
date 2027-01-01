@@ -6,6 +6,8 @@ import { COUNTRIES } from '../data/world';
 import { act, apply, bump, log } from '../core/effects';
 import { chance, clamp, int, money, pick, use } from '../core/util';
 import { arrest } from './crime';
+import { tukarHarta } from './finance';
+import { hargaDunia } from '../data/ekonomi';
 import { ILLNESS } from './health';
 import { alive, kids, partner } from './people';
 
@@ -27,12 +29,14 @@ export const SITUASI = {
   krisis: { nama: 'Krisis ekonomi', mulai: 'Mata uang jatuh. Antrean bank mengular, dan kedutaan kebanjiran pemohon visa.', usai: 'Harga akhirnya tenang. Warung-warung buka lagi.' },
   wabah: { nama: 'Wabah', mulai: 'Wabah menyebar. Perbatasan ditutup, dan jalanan mendadak sunyi.', usai: 'Wabah mereda. Kamu lupa betapa hangatnya sebuah jabat tangan.' },
 } as const;
+/** Visa dan tiket berharga dunia, jadi berat bagi yang bergaji rendah. */
+const dunia = (s: Life) => hargaDunia(s.country);
 const tertutup = (s: Life) => BATAS[s.country].keluar === 3;
 export const belumWamil = (s: Life) => { const w = BATAS[s.paspor]?.wamil; return !!w && s.country === s.paspor && s.gender === 'pria' && !s.flags.wamil && s.age >= w[0] && s.age <= w[1]; };
 const penjamin = (s: Life, to: string): Person | undefined => alive(s, 'pasangan', 'tunangan').find(p => p.etnis && negeriEtnis(p.etnis) === to);
 const ortu = (s: Life) => alive(s, 'ayah', 'ibu');
 export const rombongan = (s: Life): Person[] => { const p = partner(s); return [...(p && p.kind !== 'pacar' ? [p] : []), ...kids(s).filter(k => k.age < 18)]; };
-export const ongkos = (s: Life, j: Jalur, bawa: boolean) => JALUR[j].biaya * (bawa && j !== 'ortu' && j !== 'investor' ? 1 + rombongan(s).length * 0.5 : 1);
+export const ongkos = (s: Life, j: Jalur, bawa: boolean) => JALUR[j].biaya * dunia(s) * (j === 'gelap' && tertutup(s) ? 0.3 : 1) * (bawa && j !== 'ortu' && j !== 'investor' ? 1 + rombongan(s).length * 0.5 : 1);
 
 /** Alasan jalur ini tidak bisa dipakai; undefined berarti boleh dicoba. */
 export function halangan(s: Life, to: string, j: Jalur, bawa = false): string | undefined {
@@ -54,9 +58,9 @@ export function halangan(s: Life, to: string, j: Jalur, bawa = false): string | 
   if (j === 'negara' && !tertutup(s)) return 'Tidak berlaku di negaramu';
   if (j === 'negara' && (s.stats.smarts < 75 || s.stats.karma < 60 || s.crime.record.length || !s.job)) return 'Butuh pekerjaan, Cerdas 75, Karma 60, catatan bersih';
   if (j === 'suaka' && sit !== 'konflik') return 'Tak ada bahaya yang bisa dibuktikan';
-  if (j === 'ortu') { if (s.age < 5) return 'Mulai usia 5'; const o = ortu(s); if (!o.length) return 'Tidak ada orang tua'; if (o.reduce((a, p) => a + p.money, 0) < 5000) return 'Orang tuamu belum mampu'; return undefined; }
-  if (j === 'investor' && s.cash < 150000) return `Butuh kas ${money(s, 150000)}`;
-  if ((j === 'kerja' || j === 'kuliah') && s.cash < 5000) return `Butuh bukti tabungan ${money(s, 5000)}`;
+  if (j === 'ortu') { if (s.age < 5) return 'Mulai usia 5'; const o = ortu(s); if (!o.length) return 'Tidak ada orang tua'; if (o.reduce((a, p) => a + p.money, 0) < 2500 * dunia(s)) return 'Orang tuamu belum mampu'; return undefined; }
+  if (j === 'investor' && s.cash < 150000 * dunia(s)) return `Butuh kas ${money(s, 150000 * dunia(s))}`;
+  if ((j === 'kerja' || j === 'kuliah') && s.cash < 5000 * dunia(s)) return `Butuh bukti tabungan ${money(s, 5000 * dunia(s))}`;
   const c = ongkos(s, j, bawa); if (s.cash < c) return `Butuh ${money(s, c)}`;
   return undefined;
 }
@@ -77,7 +81,7 @@ export function faktor(s: Life, to: string, j: Jalur, bawa = false): Faktor[] {
     add(T.pilih >= 0.65 ? `${COUNTRIES[to].name} sangat selektif` : `${COUNTRIES[to].name} cukup terbuka`, 1.15 - T.pilih * 0.5);
     add('Izin keluar negaramu berliku', 0.8, A.keluar === 1 && s.country === s.paspor);
   }
-  if (j === 'kerja' || j === 'kuliah') { add(s.stats.smarts >= 60 ? 'Kecerdasanmu meyakinkan' : 'Nilai tesmu kurang', clamp(0.7 + s.stats.smarts / 170, 0.7, 1.28)); add('Gelarmu diakui', 1.15, j === 'kerja' && s.edu.degrees.length > 0); add('Pengalaman panjang', 1.12, j === 'kerja' && s.jobYears >= 8); add('Usia di atas 50', 0.7, s.age > 50); add('Tabunganmu tipis', 0.75, s.cash < 12000); }
+  if (j === 'kerja' || j === 'kuliah') { add(s.stats.smarts >= 60 ? 'Kecerdasanmu meyakinkan' : 'Nilai tesmu kurang', clamp(0.7 + s.stats.smarts / 170, 0.7, 1.28)); add('Gelarmu diakui', 1.15, j === 'kerja' && s.edu.degrees.length > 0); add('Pengalaman panjang', 1.12, j === 'kerja' && s.jobYears >= 8); add('Usia di atas 50', 0.7, s.age > 50); add('Tabunganmu tipis', 0.75, s.cash < 12000 * dunia(s)); }
   if (j === 'ortu') { add('Orang tuamu menyayangimu', 1.15, ortu(s).some(p => p.close >= 75)); add('Hubungan dengan orang tua renggang', 0.5, ortu(s).every(p => p.close < 45)); }
   else { add('Punya catatan kriminal', s.crime.record.length > 1 ? 0.25 : 0.5, s.crime.record.length > 0 && j !== 'bebas'); add('Polisi sedang mengincarmu', 0.6, s.crime.heat > 35); add('Utangmu besar', 0.8, s.loan > 20000); add('Penyakit berat', 0.8, berat && j !== 'suaka'); add('Wajib militer belum selesai', 0.3, belumWamil(s)); }
   add('Bahayamu nyata dan tercatat', 1.25, j === 'suaka'); add('Jalan keluar terputus konflik', 0.6, j === 'suaka'); add('Konflik mempersulit dokumen', 0.6, sit === 'konflik' && j === 'keluarga'); add('Krisis: pemohon visa membeludak', 0.75, sit === 'krisis' && j !== 'bebas'); add('Kamu pendatang tanpa dokumen', 0.5, !!s.flags.tanpaDokumen); add('Membawa keluarga', 0.92, bawa && rombongan(s).length > 0);
@@ -89,7 +93,7 @@ export const terbaik = (s: Life, to: string) => Math.max(0, ...(Object.keys(JALU
 
 /** Pindah begitu saja; aturan perbatasan sudah diperiksa pemanggilnya. */
 export function pindahKe(s: Life, to: string, x: { bawa?: boolean; gelap?: boolean } = {}) {
-  const anak = s.age < 18, ikut = x.bawa ? rombongan(s) : []; s.country = to; s.city = pick(s, COUNTRIES[to].cities); s.job = null; s.situasi = null; s.tiba = s.age; delete s.cooldown.rayakan;
+  const anak = s.age < 18, ikut = x.bawa ? rombongan(s) : [], dari = s.country; s.country = to; tukarHarta(s, dari, to); s.city = pick(s, COUNTRIES[to].cities); s.job = null; s.situasi = null; s.tiba = s.age; delete s.cooldown.rayakan;
   if (!anak) s.edu.stage = 'none'; if (to === s.paspor || !x.gelap) delete s.flags.tanpaDokumen; else s.flags.tanpaDokumen = s.age;
   if (s.crime.fugitive) s.crime.heat = clamp(s.crime.heat - 45);
   for (const p of s.people) if (p.alive && !ikut.includes(p) && !(anak && ['ayah', 'ibu', 'saudara'].includes(p.kind))) p.close = clamp(p.close - (['pasangan', 'tunangan', 'anak'].includes(p.kind) ? 14 : 8));
@@ -104,7 +108,7 @@ export function berangkat(s: Life, to: string, j: Jalur, bawa = false) {
       const palsu = s.crime.fugitive; pindahKe(s, to, { bawa, gelap: j === 'gelap' });
       if (j === 'suaka' || tutup) s.flags.pengungsi = s.age; if (dari === 'kp' && to === 'kr') delete s.flags.tanpaDokumen; // Seoul menerima pelarian dari utara
       const cara = j === 'gelap' ? (tutup ? 'Semalaman kamu menahan napas di sungai yang dingin, lalu berbulan-bulan bersembunyi. ' : palsu ? 'Paspor palsumu lolos. ' : 'Setelah berminggu-minggu di truk dan perahu, kamu tiba. ') : j === 'suaka' ? 'Petugas membaca kisahmu dua kali, lalu mengecap berkasnya. ' : j === 'pulang' ? 'Petugas imigrasi tersenyum: "Selamat datang di rumah." ' : j === 'ortu' ? 'Orang tuamu menjual perabot, dan kamu memilih satu mainan untuk dibawa. ' : j === 'negara' ? 'Namamu ada di daftar. Seluruh kantor menunduk saat kamu berangkat. ' : 'Visamu disetujui! ';
-      return { t: `${cara}Kamu kini tinggal di ${s.city}, ${N}. "${lore(s).sapaan}" adalah kata pertama yang menyambutmu.`, tone: 'big' };
+      return { t: `${cara}Kamu kini tinggal di ${s.city}, ${N}. "${lore(s).sapaan}" adalah kata pertama yang menyambutmu.${s.age >= 18 ? ` Setelah ditukar, uangmu menjadi ${money(s, s.cash)}.` : ''}`, tone: 'big' };
     }
     if (j !== 'gelap') { s.cash -= biaya * (j === 'investor' ? 0.05 : 0.35); apply(s, { happiness: -6, stress: 5 }); return { t: j === 'ortu' ? 'Orang tuamu berunding semalaman, lalu memutuskan tetap tinggal tahun ini.' : j === 'negara' ? 'Nama orang lain yang dipilih. Kamu belajar untuk tidak bertanya.' : `${j === 'suaka' ? 'Permohonan suakamu' : 'Visamu'} ke ${N} ditolak. Kamu bisa mencoba lagi tahun depan.`, tone: 'bad' }; }
     s.cash -= biaya;

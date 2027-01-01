@@ -2,13 +2,14 @@ import type { Life } from '../core/types';
 import { money, num } from '../core/util';
 import { netWorth } from '../systems/finance';
 import { kids } from '../systems/people';
+import { ulangKeluarga } from '../systems/keluarga';
 import { log } from '../core/effects';
 
 export interface Goal { l: (s: Life) => string; v: (s: Life) => [number, number]; money?: boolean }
 export interface Challenge { id: string; name: string; tag: 'Kekayaan' | 'Karier' | 'Keluarga' | 'Hukum' | 'Ketenaran' | 'Hidup'; desc: string; setup?: (s: Life) => void; goals: Goal[]; fail?: (s: Life) => string | null }
 const g = (l: string | ((s: Life) => string), v: Goal['v'], m = false): Goal => ({ l: typeof l === 'string' ? () => l : l, v, money: m });
 const n = (k: string) => (s: Life) => s.count[k] ?? 0;
-const poor = (s: Life) => { s.flags.kelas = 1; s.people.forEach(p => { if (p.kind === 'ayah' || p.kind === 'ibu') p.money = Math.min(p.money, 300); }); };
+const poor = (s: Life) => ulangKeluarga(s, 0);
 export const CHALLENGES: Challenge[] = [
   { id: 'nol', name: 'Dari Nol ke Puncak', tag: 'Kekayaan', desc: 'Lahir di keluarga tanpa tabungan, lalu kumpulkan kekayaan bersih tujuh digit sebelum usia 60.', setup: poor, goals: [g(s => `Kekayaan bersih ${money(s, 1e6)}`, s => [Math.max(0, netWorth(s)), 1e6], true), g('Miliki 2 properti', s => [s.props.length, 2])], fail: s => (s.age > 60 ? 'Usiamu melewati 60 tahun.' : null) },
   { id: 'taat', name: 'Warga Teladan', tag: 'Hukum', desc: 'Capai usia 70 tanpa satu pun kejahatan, dengan karma tinggi.', goals: [g('Usia 70', s => [s.age, 70]), g('Karma 75', s => [s.stats.karma, 75])], fail: s => (n('kriminal')(s) || n('selundup')(s) || n('heistCoba')(s) || n('suap')(s) || s.crime.record.length ? 'Kamu melanggar hukum.' : null) },
