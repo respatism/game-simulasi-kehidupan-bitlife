@@ -1,5 +1,6 @@
 import type { Gender, Life, Person, RelKind, TreeNode } from '../core/types';
 import { lore } from '../data/lore';
+import { acakEtnis, etnisDari, seedWajah } from '../data/etnis';
 import { COUNTRIES, NPC_JOBS, PERSON_TRAITS } from '../data/world';
 import { act, apply, bump, has, log } from '../core/effects';
 import { chance, clamp, gauss, int, money, pick, range, rnd, uid, use } from '../core/util';
@@ -13,16 +14,21 @@ export const partner = (s: Life) => s.people.find(p => p.alive && ['pasangan', '
 export const spouse = (s: Life) => s.people.find(p => p.alive && p.kind === 'pasangan');
 export const kids = (s: Life) => alive(s, 'anak');
 
-export function fname(s: Life, g: Gender) { const c = COUNTRIES[s.country]; return pick(s, g === 'pria' ? c.male : c.female); }
-export function lname(s: Life) { return pick(s, COUNTRIES[s.country].last); }
+/** Daftar nama menurut etnis; kosong berarti memakai nama umum negaranya. */
+export function namaUntuk(co: string, etnis?: string) {
+  const e = etnisDari(etnis), c = COUNTRIES[e ? etnis!.split(':')[0] : co]; const isi = (a: string[] | undefined, b: readonly string[]) => (a?.length ? a : b);
+  return { pria: isi(e?.male, c.male), wanita: isi(e?.female, c.female), last: isi(e?.last, c.last) };
+}
+export function fname(s: Life, g: Gender, etnis?: string, last?: string) { const a = namaUntuk(s.country, etnis)[g]; const b = a.filter(n => n !== last); return pick(s, b.length ? b : a); }
+export const lname = (s: Life, etnis?: string) => pick(s, namaUntuk(s.country, etnis).last);
 export function newPerson(s: Life, kind: RelKind, o: Partial<Person> = {}): Person {
   const gender = o.gender ?? (chance(s, 0.5) ? 'pria' : 'wanita');
-  const age = o.age ?? s.age;
+  const age = o.age ?? s.age; const etnis = o.etnis ?? acakEtnis(s, s.country); const last = lname(s, etnis);
   return {
-    id: uid(s, 'p'), name: `${fname(s, gender)} ${lname(s)}`, gender, age, kind, alive: true,
+    id: uid(s, 'p'), name: `${fname(s, gender, etnis, last)} ${last}`, etnis, gender, age, kind, alive: true,
     close: int(s, 45, 75), smarts: clamp(50 + gauss(s) * 18), looks: clamp(52 + gauss(s) * 18), health: clamp(80 + gauss(s) * 10),
     money: age < 18 ? 0 : Math.round(Math.exp(range(s, 7, 11))), trait: pick(s, PERSON_TRAITS), job: age >= 20 ? pick(s, NPC_JOBS) : undefined,
-    years: 0, seed: int(s, 1, 1e9), ...o,
+    years: 0, seed: seedWajah(s, etnis), ...o,
   };
 }
 export function addPerson(s: Life, kind: RelKind, o: Partial<Person> = {}) { const p = newPerson(s, kind, o); s.people.push(p); return p; }
@@ -103,7 +109,7 @@ export function wed(s: Life, p: Person, cost: number, prenup: boolean) {
     const now = spouse(s); if (now && now !== p) return { t: `Kamu masih terikat pernikahan dengan ${first(now)}.`, quiet: true };
     if (prenup && chance(s, p.trait === 'materialistis' ? 0.6 : 0.2 - p.close / 1000)) { apply(s, { rel: -25, happiness: -8 }, p); return { t: `${first(p)} tersinggung dengan perjanjian pranikah dan menunda pernikahan.`, tone: 'bad' as const }; }
     marry(s, p, prenup); apply(s, { cash: -cost, happiness: 20, rel: 15, stress: -5 }, p); bump(s, 'nikah');
-    return { t: `Kamu menikah dengan ${p.name}${prenup ? ' dengan perjanjian pranikah' : ''}. ${lore(s).nikah}`, tone: 'big' as const };
+    return { t: `Kamu menikah dengan ${p.name}${prenup ? ' dengan perjanjian pranikah' : ''}. ${etnisDari(s.etnis)?.nikah ?? lore(s).nikah}${p.etnis && p.etnis !== s.etnis && etnisDari(p.etnis) ? ` Lalu giliran adat ${etnisDari(p.etnis)!.nama}. ${etnisDari(p.etnis)!.nikah}` : ''}`, tone: 'big' as const };
   });
 }
 export function marry(s: Life, p: Person, prenup: boolean) {
@@ -135,7 +141,7 @@ export function tryBaby(s: Life, p: Person) {
 export function addChild(s: Life, other: Person | undefined, o: Partial<Person> = {}): Person {
   const mix = (k: 'smarts' | 'looks') => clamp((s.stats[k] + (other?.[k] ?? 50)) / 2 + gauss(s) * 14);
   const g: Gender = o.gender ?? (chance(s, 0.5) ? 'pria' : 'wanita');
-  const c = addPerson(s, 'anak', { gender: g, name: `${fname(s, g)} ${s.last}`, age: 0, close: 80, smarts: mix('smarts'), looks: mix('looks'), health: int(s, 75, 98), money: 0, job: undefined, ...o });
+  const c = addPerson(s, 'anak', { gender: g, name: `${fname(s, g, s.etnis, s.last)} ${s.last}`, etnis: s.etnis, age: 0, close: 80, smarts: mix('smarts'), looks: mix('looks'), health: int(s, 75, 98), money: 0, job: undefined, ...o });
   const t = addTree(s, c, s.gen + 1, s.year - c.age, [s.treeId, ...(other?.tree ? [other.tree] : [])]); c.tree = t.id; bump(s, 'anak'); return c;
 }
 export function adopt(s: Life) {
@@ -168,7 +174,7 @@ export function peopleYear(s: Life) {
     if (rnd(s) < 0.00006 * Math.exp(0.098 * p.age) * (1.7 - p.health / 100)) personDies(s, p);
     else if (p.kind === 'anak' && p.tree && p.age >= 23 && p.age <= 39 && s.gen + 2 < 60 && chance(s, 0.09)) {
       const g: Gender = chance(s, 0.5) ? 'pria' : 'wanita';
-      const t = addTree(s, { name: `${fname(s, g)} ${s.last}`, gender: g, seed: int(s, 1, 1e9) }, s.gen + 2, s.year, [p.tree]);
+      const t = addTree(s, { name: `${fname(s, g, s.etnis, s.last)} ${s.last}`, gender: g, seed: seedWajah(s, s.etnis) }, s.gen + 2, s.year, [p.tree]);
       bump(s, 'cucu'); apply(s, { happiness: 7 }); log(s, 'relasi', `Cucumu, ${t.name}, lahir dari ${first(p)}.`, 'good');
     }
   }

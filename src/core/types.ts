@@ -10,7 +10,7 @@ export type RelKind =
 export interface Person {
   id: string; name: string; gender: Gender; age: number; kind: RelKind; alive: boolean;
   close: number; smarts: number; looks: number; health: number; money: number;
-  trait: string; job?: string; years: number; prenup?: boolean; seed: number;
+  trait: string; job?: string; /** id etnis, `negara:kunci` */ etnis?: string; years: number; prenup?: boolean; seed: number;
   /** id di pohon keluarga dinasti, bila anggota keluarga */
   tree?: string; pregnant?: boolean;
 }
@@ -81,7 +81,7 @@ export interface Dynasty { id: string; surname: string; tree: Record<string, Tre
 export interface Life {
   v: 1; id: string; rng: number; uid: number;
   first: string; last: string; gender: Gender; seed: number; likes: 'pria' | 'wanita' | 'semua';
-  country: string; /** negara asal; beda dengan `country` berarti perantau */ origin: string; city: string; born: number; year: number; age: number;
+  country: string; /** negara asal; beda dengan `country` berarti perantau */ origin: string; /** akar keluarga, `negara:kunci`; kosong di simpanan lama */ etnis: string; city: string; born: number; year: number; age: number;
   alive: boolean; cause: string;
   stats: Record<StatKey, number>;
   stress: number; traits: string[]; talent: string;

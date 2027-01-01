@@ -10,10 +10,10 @@ import * as X from '../src/systems/crime';
 import * as F from '../src/systems/finance';
 import * as P from '../src/systems/people';
 import { SELF, selfAct, treat } from '../src/systems/health';
-import { jalani, kuliner } from '../src/systems/budaya';
+import { jalani, jalaniAkar, kuliner } from '../src/systems/budaya';
 import { rnd, pick, usable } from '../src/core/util';
 import type { Life } from '../src/core/types';
-export const mk = (seed: number, country = Object.keys(COUNTRIES)[seed % 25]) => newLife({ first: 'Uji', last: 'Coba', gender: seed % 2 ? 'pria' : 'wanita', country, city: COUNTRIES[country].cities[0], likes: seed % 2 ? 'wanita' : 'pria', seed, year: 2026 });
+export const mk = (seed: number, country = Object.keys(COUNTRIES)[seed % Object.keys(COUNTRIES).length]) => newLife({ first: 'Uji', last: 'Coba', gender: seed % 2 ? 'pria' : 'wanita', country, city: COUNTRIES[country].cities[0], likes: seed % 2 ? 'wanita' : 'pria', seed, year: 2026 });
 
 export function finite(x: unknown, path = 's'): void {
   if (typeof x === 'number') { if (!Number.isFinite(x)) throw new Error(`angka rusak di ${path}`); }
@@ -52,7 +52,7 @@ export function play(s: Life) {
   if (s.age >= 14 && s.seed % 3 === 0) { const c = pick(r, CRIMES); if (s.age >= c.minAge && (c.id !== 'gelap' || s.job)) X.commit(s, c.id); if (!s.crime.trial && s.age > 18) { if (!s.crime.syndicate && s.crime.respect > 12) X.syndicate(s, 'gabung'); else if (s.crime.syndicate) X.syndicate(s, 'tugas'); if (!s.crime.trial && s.cash > 3000) { X.buyGoods(s, 'jam', 1); X.smuggle(s, 'laut'); } if (!s.crime.trial && !s.crime.heist && s.crime.respect > 20) X.planHeist(s, 'emas'); if (s.crime.heist) X.runHeist(s); } }
   if (s.age >= 14 && s.seed % 4 === 1) { if (!s.fame.path) choosePath(s, pick(r, ['aktor', 'musisi', 'kreator'] as const)); practice(s); const w = WORKS[s.fame.path!].filter(w => w.min <= s.fame.fame && w.cost <= s.cash).at(-1); if (w) doWork(s, w); if (s.fame.offers[0]) takeDeal(s, s.fame.offers[0]); }
   if (s.age >= 18 && s.cash > 9000 && yes(0.03)) X.flee(s, pick(r, Object.keys(COUNTRIES).filter(k => k !== s.country)));
-  if (s.age >= 5 && yes(0.3)) jalani(s, yes(0.5) ? s.country : s.origin); if (s.cash > 50 && yes(0.2)) kuliner(s);
+  if (s.age >= 5 && yes(0.3)) jalani(s, yes(0.5) ? s.country : s.origin); if (s.age >= 5 && s.etnis && yes(0.2)) jalaniAkar(s); if (s.cash > 50 && yes(0.2)) kuliner(s);
   for (const i of [...s.illness]) if (s.cash > 40000) treat(s, i.id);
   const a = pick(r, SELF.filter(a => s.age >= a.min && a.cost <= Math.max(0, s.cash))); if (a && usable(s, 'diri:' + a.id)) selfAct(s, a);
 }

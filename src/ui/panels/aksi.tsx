@@ -1,3 +1,4 @@
+import { daftarEtnis, etnisDari, negeriEtnis } from '../../data/etnis';
 import { useState } from 'preact/hooks';
 import { CRIMES, GOODS, HEISTS, RANKS, ROUTES } from '../../data/crimes';
 import { COUNTRIES } from '../../data/world';
@@ -20,10 +21,18 @@ function Diri() {
     <div class="grid">{SELF.filter(a => s.age >= a.min && (!jail || a.jail)).map(a => <Card key={a.id} title={a.name} sub={a.desc}><Btn off={once('diri:' + a.id) || s.cash < a.cost} why={once('diri:' + a.id) ? DONE : 'Dana kurang'} on={() => run(x => selfAct(x, a))}>{a.cost ? money(s, a.cost) : 'Lakukan'}</Btn></Card>)}</div>{s.age < 1 && <Empty>Kamu masih bayi. Tugasmu tidur dan menangis.</Empty>}
     {s.age >= 18 && !jail && <Pindah />}</>;
 }
+function Akar() {
+  const s = life(), a = etnisDari(s.etnis); const [k, setK] = useState(''); const jail = !!s.crime.prison;
+  if (!a) { const d = daftarEtnis(s.origin); return <Card title="Akar keluarga" sub="Simpanan lamamu belum mencatat etnis keluargamu. Pilih sekali, dan kisahnya ikut muncul."><label>Etnis<select id="akar" value={k} onChange={e => setK(e.currentTarget.value)}><option value="">Pilih etnis</option>{d.map(([i, x]) => <option key={i} value={i}>{x.nama}</option>)}</select></label><Btn kind="main" off={!k} on={() => run(x => { x.etnis = k; for (const p of x.people) if (['ayah', 'saudara', 'anak'].includes(p.kind)) p.etnis ??= k; return { t: `Keluargamu kini tercatat sebagai keluarga ${etnisDari(k)!.nama}.`, tone: 'good' }; })}>Simpan</Btn></Card>; }
+  const ibu = s.people.find(p => p.kind === 'ibu'), b = ibu?.etnis !== s.etnis ? etnisDari(ibu?.etnis) : undefined;
+  return <Card title={`Akar keluarga: ${a.nama}`} sub={`${COUNTRIES[negeriEtnis(s.etnis)].name}${b ? `. Ibumu dari keluarga ${b.nama}` : ''}`} side={<Bendera co={negeriEtnis(s.etnis)} />}><blockquote class="petuah"><p>“{a.pegangan[0]}”</p><small>{a.pegangan[1]}</small></blockquote>
+    <ul class="plain"><li><span>Masakan keluarga</span><b>{a.makan}</b></li><li><span>{a.tradisi[0]} <small>{a.tradisi[1]}</small></span>{jail || s.age < 5 ? <small>{jail ? 'Setelah bebas' : 'Mulai usia 5'}</small> : <Btn kind="main" off={once('akar')} why={DONE} on={() => run(B.jalaniAkar)}>Jalani</Btn>}</li></ul></Card>;
+}
 function Budaya() {
   const s = life(), l = lore(s), jail = !!s.crime.prison, rantau = s.origin !== s.country; const list = rantau ? [s.country, s.origin] : [s.country]; const kenal = Object.keys(LORE).filter(k => s.count['budaya:' + k]);
   return <><Card title={COUNTRIES[s.country].name} sub={rantau ? `Kamu perantau dari ${COUNTRIES[s.origin].name}` : 'Negeri kelahiranmu'} side={<Bendera co={s.country} />}><blockquote class="petuah"><p>“{l.pepatah[0]}”</p><small>{l.pepatah[1]}</small></blockquote>
       <ul class="plain">{([['Sapaan', l.sapaan], ['Makanan', l.makan], ['Jajanan', l.jajan], ['Minuman', l.minum], ['Musik', l.musik], ['Hari istimewa', l.rayakan[0]]] as const).map(([a, b]) => <li key={a}><span>{a}</span><b>{b}</b></li>)}</ul></Card>
+    <Akar />
     <Card title={l.nilai[0]} sub={l.nilai[1]}><p>Kearifan lokal ini membentukmu sedikit demi sedikit setiap tahun kamu tinggal di sini.</p></Card>
     {jail ? <Empty>Tradisi harus menunggu sampai kamu bebas.</Empty> : s.age < 5 ? <Empty>Tradisi bisa kamu jalani mulai usia 5 tahun.</Empty> : <>{list.map(k => <Card key={k} title={LORE[k].tradisi[0]} sub={LORE[k].tradisi[1]} side={<Bendera co={k} />}><Btn kind="main" off={once('budaya:' + k)} why={DONE} on={() => run(x => B.jalani(x, k))}>{k === s.country ? 'Jalani tradisi' : 'Lepas rindu kampung halaman'}</Btn></Card>)}
       <Card title={`Makan ${l.makan}`} sub="Bahagia naik, stres turun"><Btn off={once('kuliner') || s.cash < 15} why={once('kuliner') ? DONE : 'Dana kurang'} on={() => run(B.kuliner)}>{money(s, 15)}</Btn></Card></>}

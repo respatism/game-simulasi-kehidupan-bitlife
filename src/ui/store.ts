@@ -11,7 +11,7 @@ export const ui = {
   screen: 'menu' as 'menu' | 'create' | 'game', slot: -1, file: null as SaveFile | null, profile: readProfile(),
   panel: null as PanelId | null, tabs: { karier: 'sekolah', harta: 'ringkas', relasi: 'orang', aksi: 'diri', alat: 'misi' } as Record<PanelId, string>,
   toast: null as (Result & { k: number }) | null, resolved: null as Resolved | null, ask: null as { title: string; text: string; ok: string; fn: () => void } | null,
-  person: null as string | null, maze: false, mission: null as string | null, saveOk: true,
+  person: null as string | null, /** kunci God Mode: null berarti terkunci */ edit: null as { apa: string; awal: string } | null, maze: false, mission: null as string | null, saveOk: true,
 };
 const subs = new Set<() => void>(); let saveT = 0, toastT = 0, tk = 0;
 export const paint = () => subs.forEach(f => f());
@@ -24,21 +24,25 @@ export function commit() {
   clearTimeout(saveT); saveT = window.setTimeout(saveNow, 250); paint();
 }
 export function toast(r: Result) { ui.toast = { ...r, k: ++tk }; clearTimeout(toastT); toastT = window.setTimeout(() => { ui.toast = null; paint(); }, 4200); paint(); }
+/** God Mode baru bisa mengubah sesuatu setelah tombol Edit ditekan; Batal mengembalikan keadaan semula. */
+export function mulaiEdit(apa: string) { ui.edit = { apa, awal: JSON.stringify(life()) }; sfx('tap'); paint(); }
+export function selesaiEdit(batal = false) { if (ui.edit && batal) { ui.file!.life = JSON.parse(ui.edit.awal); ui.edit = null; commit(); } ui.edit = null; sfx('tap'); paint(); }
+export function tutupOrang() { ui.person = null; ui.edit = null; paint(); }
 /** Satu pintu untuk semua aksi pemain di luar event. */
 export function run(fn: (s: Life) => Result | void) {
   const s = life(); if (!s.alive || s.pending.length) return; const r = fn(s); commit(); if (r?.t) toast(r); sfx(!s.alive ? 'end' : r?.tone ?? 'tap');
 }
 export function doAge() {
-  const s = life(); if (!s.alive || s.pending.length || ui.resolved || ui.maze) return; if (s.settings.time) snapshot(ui.file!); ageUp(s); ui.toast = null; ui.person = null; commit(); sfx(s.alive ? 'age' : 'end');
+  const s = life(); if (!s.alive || s.pending.length || ui.resolved || ui.maze) return; if (s.settings.time) snapshot(ui.file!); ui.edit = null; ageUp(s); ui.toast = null; ui.person = null; commit(); sfx(s.alive ? 'age' : 'end');
 }
 export function choose(i: number) { const r = resolve(life(), i); if (!r) return; ui.resolved = r; commit(); sfx(!life().alive ? 'end' : r.tone ?? 'neutral'); }
 export function closeResolved() { ui.resolved = null; sfx('tap'); paint(); }
-export function goBack(sn: Snap) { rewind(ui.file!, sn); ui.resolved = null; ui.person = null; ui.panel = null; commit(); toast({ t: `Waktu berputar kembali ke usia ${ui.file!.life.age}.`, tone: 'good' }); sfx('big'); }
-export function openSlot(i: number) { const f = readSlot(i); if (!f) return; ui.slot = i; ui.file = f; ui.screen = 'game'; ui.panel = null; ui.resolved = null; ui.person = null; sfx('tap'); paint(); }
-export function startLife(s: Life, slot: number) { ui.slot = slot; ui.file = { app: 'lakon', v: 1, savedAt: Date.now(), life: s, snaps: [] }; ui.screen = 'game'; ui.panel = null; ui.mission = null; ui.resolved = null; ui.person = null; commit(); saveNow(); sfx('big'); }
-export function toMenu() { saveNow(); ui.screen = 'menu'; ui.file = null; ui.slot = -1; ui.panel = null; ui.resolved = null; ui.person = null; ui.toast = null; paint(); }
+export function goBack(sn: Snap) { ui.edit = null; rewind(ui.file!, sn); ui.resolved = null; ui.person = null; ui.panel = null; commit(); toast({ t: `Waktu berputar kembali ke usia ${ui.file!.life.age}.`, tone: 'good' }); sfx('big'); }
+export function openSlot(i: number) { const f = readSlot(i); if (!f) return; ui.edit = null; ui.slot = i; ui.file = f; ui.screen = 'game'; ui.panel = null; ui.resolved = null; ui.person = null; sfx('tap'); paint(); }
+export function startLife(s: Life, slot: number) { ui.edit = null; ui.slot = slot; ui.file = { app: 'lakon', v: 1, savedAt: Date.now(), life: s, snaps: [] }; ui.screen = 'game'; ui.panel = null; ui.mission = null; ui.resolved = null; ui.person = null; commit(); saveNow(); sfx('big'); }
+export function toMenu() { saveNow(); ui.edit = null; ui.screen = 'menu'; ui.file = null; ui.slot = -1; ui.panel = null; ui.resolved = null; ui.person = null; ui.toast = null; paint(); }
 export function freeSlot() { for (let i = 0; i < SLOTS; i++) if (!readSlot(i)) return i; return -1; }
-export function go(p: PanelId | null, tab?: string) { ui.panel = p; if (p && tab) ui.tabs[p] = tab; sfx('tap'); paint(); }
+export function go(p: PanelId | null, tab?: string) { ui.edit = null; ui.toast = null; ui.panel = p; if (p && tab) ui.tabs[p] = tab; sfx('tap'); paint(); }
 export function confirm(title: string, text: string, ok: string, fn: () => void) { ui.ask = { title, text, ok, fn }; paint(); }
 export function applyPrefs() { setMuted(ui.profile.muted); const r = document.documentElement; if (ui.profile.theme !== 'auto') { r.dataset.theme = ui.profile.theme; r.dataset.own = '1'; } else if (r.dataset.own) { delete r.dataset.theme; delete r.dataset.own; } }
 export function setPref(p: Partial<typeof ui.profile>) { Object.assign(ui.profile, p); writeProfile(ui.profile); applyPrefs(); paint(); }

@@ -42,9 +42,21 @@ Cukup tambah entri di berkas `src/data` terkait. UI membaca daftarnya langsung.
 
 ## Negara dan budaya
 - `src/data/world.ts`: nama, kota, mata uang, hukum, pajak, dan kesehatan tiap negara.
-- `src/data/lore/{asean,asia,eropa,benua}.ts`: profil budaya (`Lore`) dan event khas tiap negara. `lokal('jp')` membuat event yang hanya muncul di Jepang.
+- `src/data/lore/{asean,asia,eropa,benua,lanjut}.ts`: profil budaya (`Lore`) dan event khas tiap negara. `lokal('jp')` membuat event yang hanya muncul di Jepang.
 - `src/systems/budaya.ts`: pengaruh kearifan lokal per tahun, hari raya, tradisi, serta nama kantor dan usaha setempat.
 - `src/ui/negara.tsx`: bendera, landmark, dan pilihan negara.
 - Token budaya untuk event umum: `{makan}`, `{jajan}`, `{minum}`, `{warung}`, `{musik}`, `{ketua}`, `{sd}`, `{smp}`, `{sma}`. Awalan `asal_` (misalnya `{asal_makan}`) memakai negara asal perantau.
 
-Menambah negara: isi `COUNTRIES`, satu profil `Lore`, minimal 4 event, bendera, dan landmark. `tests/budaya.test.ts` memeriksa profil dan jumlah eventnya.
+Menambah negara: isi `COUNTRIES`, satu profil `Lore`, minimal 4 event, minimal 3 etnis, bendera, landmark, dan tempatnya di `WILAYAH`. `tests/budaya.test.ts` memeriksa profil dan jumlah eventnya.
+
+### Etnis
+- `src/data/etnis/{nusantara,asia,barat}.ts`: satu entri `et(...)` per etnis: nama orang, masakan, pegangan hidup, tradisi, adat nikah, dan satu kisah khas.
+- `Life.etnis` dan `Person.etnis` berisi `negara:kunci` (misalnya `id:sunda`). Etnis diwariskan ke anak dan tetap terbawa saat pindah negara. Simpanan lama kosong, lalu pemain memilihnya di Aksi → Budaya.
+- Etnis tidak mengubah atribut, peluang, atau sifat. Efek tradisinya sama untuk semua. Jaga aturan ini saat menambah data.
+- `EV_AKAR` adalah kisah bersama dengan token `{etnis}`, `{akar_makan}`, `{akar_tradisi}`, `{pegangan}`, `{arti}`, serta `{etnis_n}` dan `{akar_makan_n}` untuk orang yang terlibat.
+
+## Antarmuka
+- `Tabs` di `src/ui/kit.tsx` otomatis membuat isi induknya bisa digeser. Gerakan yang dimulai di penggeser, grafik, atau elemen yang bisa digulir mendatar diabaikan (`DIAM`).
+- `Toast` selalu mengambil tempat sendiri di tata letak: di bawah panel, atau di atas jendela orang. Jangan membuatnya melayang di atas tombol.
+- God Mode terkunci sampai `mulaiEdit()`. `selesaiEdit(true)` mengembalikan kehidupan ke keadaan sebelum diedit; pindah menu atau menambah umur mengunci lagi.
+- `src/ui/layar.ts`: layar penuh. Tombolnya tidak tampil bila peramban tidak mendukung.

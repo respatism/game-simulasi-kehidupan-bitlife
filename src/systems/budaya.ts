@@ -2,6 +2,7 @@ import type { Fx, Life } from '../core/types';
 import { act, apply, bump, log } from '../core/effects';
 import { chance, pick, use } from '../core/util';
 import { LORE, lore } from '../data/lore';
+import { etnisDari } from '../data/etnis';
 
 const scale = (f: Fx, m: number): Fx => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, typeof v === 'number' ? v * m : v]));
 /** Kearifan lokal membentuk warganya pelan-pelan; hari raya datang sesekali. */
@@ -14,6 +15,11 @@ export function budayaYear(s: Life) {
 export function jalani(s: Life, co: string) {
   use(s, 'budaya:' + co); const l = LORE[co]; const [nama, , hasil, fx] = l.tradisi;
   return act(s, 'umum', undefined, () => { const baru = !s.count['budaya:' + co]; bump(s, 'budaya:' + co); if (baru) bump(s, 'budaya'); apply(s, fx); apply(s, l.nilai[2]); return { t: `${nama}. ${hasil}`, tone: baru ? 'big' as const : 'good' as const }; });
+}
+/** Jalani tradisi keluarga. Hasilnya sama untuk semua etnis; yang berbeda hanya kisahnya. */
+export function jalaniAkar(s: Life) {
+  use(s, 'akar');
+  return act(s, 'umum', undefined, () => { const a = etnisDari(s.etnis)!; const baru = !s.count.akar; bump(s, 'akar'); apply(s, { happiness: 8, family: 6, stress: -6, karma: 2 }); return { t: `${a.tradisi[0]}. ${a.tradisi[2]}`, tone: baru ? 'big' as const : 'good' as const }; });
 }
 export function kuliner(s: Life) {
   use(s, 'kuliner'); const l = lore(s);

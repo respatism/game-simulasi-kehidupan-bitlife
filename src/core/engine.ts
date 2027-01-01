@@ -9,6 +9,7 @@ import { crimeYear } from '../systems/crime';
 import { healthYear } from '../systems/health';
 import { financeYear, worthYear } from '../systems/finance';
 import { loreToken, lore } from '../data/lore';
+import { sunyiEtnis, tokenEtnis } from '../data/etnis';
 import { budayaYear } from '../systems/budaya';
 import { checkChallenge } from '../data/challenges';
 
@@ -59,7 +60,7 @@ export function fill(s: Life, t: string, p?: Person, vars: PendingEvent['vars'] 
       case 'rel': return p ? label(s, p).toLowerCase() : '';
       case 'kota': return s.city; case 'bos': return s.job?.bossName.split(' ')[0] ?? 'Atasanmu'; case 'biz': return s.businesses[0]?.name ?? 'usahamu';
       case 'prop': return (s.props.find(x => x.use === 'sewa') ?? s.props.at(-1))?.name ?? 'propertimu';
-      case 'osis': return s.country === 'id' ? 'ketua OSIS' : 'ketua dewan siswa'; default: return loreToken(s, k) ?? m;
+      case 'osis': return s.country === 'id' ? 'ketua OSIS' : 'ketua dewan siswa'; default: return loreToken(s, k) ?? tokenEtnis(s, k, p) ?? m;
     }
   }));
 }
@@ -113,7 +114,7 @@ export function ageUp(s: Life): boolean {
   if (cause) { die(s, cause); checkChallenge(s); return true; }
   if (s.age === 18) log(s, 'umum', 'Kamu resmi dewasa. Tagihan pun mulai mengenal namamu.');
   if (s.age === 60 && s.job) log(s, 'karier', 'Kamu sudah bisa mengajukan pensiun dari menu Karier.');
-  if (s.log.length === start || chance(s, 0.25)) { const q = QUIET.find(x => s.age >= x[0] && s.age <= x[1]); if (q && !s.crime.prison) { const seen = new Set(s.log.slice(-40).map(e => e.text)); const l = lore(s); const khas = s.age < 5 ? [] : s.age < 13 ? l.kecil : s.age < 18 ? [] : s.age < 65 ? l.dewasa : l.tua; const segar = khas.filter(t => !seen.has(t)); const fresh = segar.length && chance(s, 0.4) ? segar : q[2].filter(t => !seen.has(t)); if (fresh.length) log(s, 'umum', sample(s, fresh, 1)[0]); } else if (s.crime.prison) log(s, 'hukum', `Tahun ke-${s.crime.prison.served} dari ${s.crime.prison.sentence} di penjara.`); }
+  if (s.log.length === start || chance(s, 0.25)) { const q = QUIET.find(x => s.age >= x[0] && s.age <= x[1]); if (q && !s.crime.prison) { const seen = new Set(s.log.slice(-40).map(e => e.text)); const l = lore(s); const khas = [...(s.age < 5 ? [] : s.age < 13 ? l.kecil : s.age < 18 ? [] : s.age < 65 ? l.dewasa : l.tua), ...sunyiEtnis(s)]; const segar = khas.filter(t => !seen.has(t)); const fresh = segar.length && chance(s, 0.4) ? segar : q[2].filter(t => !seen.has(t)); if (fresh.length) log(s, 'umum', sample(s, fresh, 1)[0]); } else if (s.crime.prison) log(s, 'hukum', `Tahun ke-${s.crime.prison.served} dari ${s.crime.prison.sentence} di penjara.`); }
   drawEvents(s); prune(s); checkChallenge(s);
   if (partner(s)?.kind === 'pasangan') s.count.maxNikah = Math.max(s.count.maxNikah ?? 0, partner(s)!.years);
   s.stress = clamp(s.stress); return true;
