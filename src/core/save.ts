@@ -8,7 +8,7 @@ import { initMarket } from '../systems/finance';
 /** Snapshot otomatis berbagi log dengan garis waktu aktif (hanya menyimpan panjangnya) agar hemat ruang. */
 export interface Snap { age: number; year: number; label: string; manual: boolean; life: Life; logLen: number }
 export interface SaveFile { app: 'lakon'; v: 1; savedAt: number; life: Life; snaps: Snap[] }
-export interface Profile { muted: boolean; theme: 'auto' | 'light' | 'dark'; done: Record<string, { name: string; age: number; assisted: boolean }>; last: number }
+export interface Profile { muted: boolean; theme: 'auto' | 'light' | 'dark'; done: Record<string, { name: string; age: number; assisted: boolean }>; last: number; /** id event yang pernah dilihat, terbaru di akhir */ lihat: string[] }
 export const SLOTS = 6;
 const mem = new Map<string, string>();
 export let persistent = true;
@@ -23,8 +23,16 @@ export function writeSlot(i: number, f: SaveFile): boolean {
 }
 export function readSlot(i: number): SaveFile | null { const r = get(key(i)); if (!r) return null; try { return parseSave(JSON.parse(r)); } catch { return null; } }
 export function clearSlot(i: number) { mem.delete(key(i)); try { localStorage.removeItem(key(i)); } catch { /* penyimpanan tidak tersedia */ } }
-const DEF: Profile = { muted: false, theme: 'auto', done: {}, last: -1 };
-export function readProfile(): Profile { try { return { ...DEF, ...JSON.parse(get('lakon:profil') ?? '{}') }; } catch { return { ...DEF }; } }
+const DEF: Profile = { muted: false, theme: 'auto', done: {}, last: -1, lihat: [] };
+export function readProfile(): Profile {
+  let p = { ...DEF, lihat: [] as string[] }; let ada = false;
+  try { const j = JSON.parse(get('lakon:profil') ?? '{}'); ada = Array.isArray(j.lihat); p = { ...p, ...j, lihat: ada ? j.lihat.filter((x: unknown) => typeof x === 'string') : [] }; } catch { /* profil rusak: mulai baru */ }
+  // pemain lama: anggap event di simpanan yang ada sudah pernah dilihat
+  if (!ada) { const S = new Set<string>(); for (let i = 0; i < SLOTS; i++) for (const k of Object.keys(readSlot(i)?.life.count ?? {})) if (k.startsWith('ev:')) S.add(k.slice(3)); p.lihat = [...S]; }
+  return p;
+}
+/** Catat event yang baru tampil; yang dilihat lagi pindah ke urutan terbaru. */
+export function catatLihat(p: Profile, ids: string[]) { if (ids.length) p.lihat = [...p.lihat.filter(x => !ids.includes(x)), ...ids].slice(-500); }
 export function writeProfile(p: Profile) { put('lakon:profil', JSON.stringify(p)); }
 
 /* ---------- impor aman ---------- */

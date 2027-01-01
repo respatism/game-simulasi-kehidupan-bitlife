@@ -16,4 +16,4 @@ export interface Lore {
 }
 /** Event khas satu negara; hanya muncul bila pemain tinggal di sana. */
 export const lokal = (co: string) => (id: string, cat: Cat, title: string, text: string, min: number, max: number, choices: Choice[], x: Partial<GameEvent> = {}): GameEvent =>
-  e(`${co}_${id}`, cat, title, text, min, max, choices, { w: 8, cd: 8, ...x, if: (s: Life) => s.country === co && !s.crime.prison && (!x.if || x.if(s)) });
+  e(`${co}_${id}`, cat, title, text, min, max, choices, { w: 22, cd: 12, ...x, if: (s: Life) => s.country === co && !s.crime.prison && (!x.if || x.if(s)) });

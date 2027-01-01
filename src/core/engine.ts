@@ -24,7 +24,12 @@ export function eligible(s: Life, e: GameEvent): boolean {
   if ((s.cooldown[e.id] ?? -1) > s.age) return false;
   return !e.if || e.if(s);
 }
-const weight = (s: Life, e: GameEvent) => (typeof e.w === 'function' ? e.w(s) : e.w ?? 3) / (1 + (s.count['ev:' + e.id] ?? 0) * 0.6);
+/** Event yang dilihat pemain di semua kehidupannya, terlama dulu. Diisi oleh tampilan; kosong berarti tanpa pengaruh. */
+let ingatan = new Map<string, number>();
+export const ingat = (ids: string[]) => { ingatan = new Map(ids.map((id, i) => [id, (ids.length - i) / ids.length])); };
+/** Makin baru dilihat, makin kecil peluangnya keluar lagi: mendekati 0 untuk yang terbaru, naik sampai sekitar 0,6 untuk yang terlama. */
+export const segar = (id: string) => { const a = ingatan.get(id); return a === undefined ? 1 : 0.008 + 0.59 * a ** 3; };
+const weight = (s: Life, e: GameEvent) => segar(e.id) * (typeof e.w === 'function' ? e.w(s) : e.w ?? 3) / (1 + (s.count['ev:' + e.id] ?? 0) * 0.6);
 export function queueEvent(s: Life, e: GameEvent): boolean {
   let person: Person | undefined;
   if (e.who) { person = e.who(s); if (!person) return false; }
@@ -35,7 +40,7 @@ export function drawEvents(s: Life) {
   let pool = EVENTS.filter(e => eligible(s, e));
   while (n > 0 && pool.length) {
     const e = weighted(s, pool, x => weight(s, x)); if (!e) break; pool = pool.filter(x => x !== e);
-    if (queueEvent(s, e)) { s.cooldown[e.id] = s.age + (e.cd ?? 3); bump(s, 'ev:' + e.id); n--; }
+    if (queueEvent(s, e)) { s.cooldown[e.id] = s.age + (e.cd ?? 8); bump(s, 'ev:' + e.id); n--; }
   }
 }
 /** Buang event antrean yang tidak lagi masuk akal setelah pilihan sebelumnya. */

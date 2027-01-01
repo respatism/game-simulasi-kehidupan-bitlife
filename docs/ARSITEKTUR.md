@@ -40,6 +40,11 @@ Lalu jalankan `npm test`. Tes gagal bila ada teks rusak, saldo negatif, atau sta
 ## Menambah karier, misi, aset
 Cukup tambah entri di berkas `src/data` terkait. UI membaca daftarnya langsung.
 
+### Event sehari-hari dan anti-pengulangan
+- `src/data/events/harian/`: satu event per baris teks, dibaca oleh `urai.ts` (format dan kode efek dijelaskan di sana). Cara tercepat menambah banyak event.
+- `Profile.lihat` mencatat event yang pernah tampil di semua kehidupan. `ingat()` dan `segar()` di `engine.ts` mengecilkan peluang event yang baru dilihat.
+- `tests/harian.test.ts` menjaga tiap usia punya cukup event dan kehidupan berurutan tidak berisi event yang sama.
+
 ## Negara dan budaya
 - `src/data/world.ts`: nama, kota, mata uang, hukum, pajak, dan kesehatan tiap negara.
 - `src/data/lore/{asean,asia,eropa,benua,lanjut}.ts`: profil budaya (`Lore`) dan event khas tiap negara. `lokal('jp')` membuat event yang hanya muncul di Jepang.

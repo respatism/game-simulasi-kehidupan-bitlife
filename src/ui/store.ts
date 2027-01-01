@@ -1,9 +1,9 @@
 import { useEffect, useReducer } from 'preact/hooks';
 import type { Life, Result } from '../core/types';
-import { ageUp, die, prune, resolve, type Resolved } from '../core/engine';
+import { ingat, ageUp, die, prune, resolve, type Resolved } from '../core/engine';
 import { settleCash } from '../core/effects';
 import { checkChallenge } from '../data/challenges';
-import { readProfile, readSlot, rewind, SLOTS, snapshot, writeProfile, writeSlot, type SaveFile, type Snap } from '../core/save';
+import { catatLihat, readProfile, readSlot, rewind, SLOTS, snapshot, writeProfile, writeSlot, type SaveFile, type Snap } from '../core/save';
 import { setMuted, sfx } from './sfx';
 
 export type PanelId = 'karier' | 'harta' | 'relasi' | 'aksi' | 'alat';
@@ -33,7 +33,7 @@ export function run(fn: (s: Life) => Result | void) {
   const s = life(); if (!s.alive || s.pending.length) return; const r = fn(s); commit(); if (r?.t) toast(r); sfx(!s.alive ? 'end' : r?.tone ?? 'tap');
 }
 export function doAge() {
-  const s = life(); if (!s.alive || s.pending.length || ui.resolved || ui.maze) return; if (s.settings.time) snapshot(ui.file!); ui.edit = null; ageUp(s); ui.toast = null; ui.person = null; commit(); sfx(s.alive ? 'age' : 'end');
+  const s = life(); if (!s.alive || s.pending.length || ui.resolved || ui.maze) return; if (s.settings.time) snapshot(ui.file!); ui.edit = null; ageUp(s); catatLihat(ui.profile, s.pending.map(p => p.id)); ingat(ui.profile.lihat); ui.toast = null; ui.person = null; commit(); sfx(s.alive ? 'age' : 'end');
 }
 export function choose(i: number) { const r = resolve(life(), i); if (!r) return; ui.resolved = r; commit(); sfx(!life().alive ? 'end' : r.tone ?? 'neutral'); }
 export function closeResolved() { ui.resolved = null; sfx('tap'); paint(); }
@@ -46,4 +46,5 @@ export function go(p: PanelId | null, tab?: string) { ui.edit = null; ui.toast =
 export function confirm(title: string, text: string, ok: string, fn: () => void) { ui.ask = { title, text, ok, fn }; paint(); }
 export function applyPrefs() { setMuted(ui.profile.muted); const r = document.documentElement; if (ui.profile.theme !== 'auto') { r.dataset.theme = ui.profile.theme; r.dataset.own = '1'; } else if (r.dataset.own) { delete r.dataset.theme; delete r.dataset.own; } }
 export function setPref(p: Partial<typeof ui.profile>) { Object.assign(ui.profile, p); writeProfile(ui.profile); applyPrefs(); paint(); }
+ingat(ui.profile.lihat);
 addEventListener('pagehide', saveNow); document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });

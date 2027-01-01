@@ -27,8 +27,9 @@ it('perantau: rindu rumah, tradisi asal, dan simpanan lama', () => {
   const lama = JSON.parse(JSON.stringify(mk(4, 'us'))); delete lama.origin; expect(conformLife(lama).origin).toBe('us');
 });
 it('seberapa sering budaya terasa dalam satu kehidupan', () => {
-  const out: string[] = []; for (const k of KS) { let n = 0, kr = 0, yrs = 0; for (let i = 0; i < 6; i++) { const s = live(mk(700 + i * 7, k), false, new Set<string>()); yrs += s.age; n += Object.entries(s.count).filter(([c]) => c.startsWith(`ev:${s.country}_`) || c.startsWith(`ev:${k}_`)).reduce((a, [, v]) => a + v, 0); kr += s.stats.karma; } out.push(`${k}:${(n / 6).toFixed(1)}/${Math.round(yrs / 6)}th k${Math.round(kr / 6)}`); expect(n / 6, k).toBeGreaterThan(2); }
+  const out: string[] = []; for (const k of KS) { let n = 0, kr = 0, yrs = 0; for (let i = 0; i < 6; i++) { const s = live(mk(700 + i * 7, k), false, new Set<string>()); yrs += s.age; n += Object.entries(s.count).filter(([c]) => c.startsWith(`ev:${s.country}_`) || c.startsWith(`ev:${k}_`)).reduce((a, [, v]) => a + v, 0); kr += s.stats.karma; } out.push(`${k}:${(n / 6).toFixed(1)}/${Math.round(yrs / 6)}th k${Math.round(kr / 6)}`); }
   console.log(out.join('  '));
+  for (const x of out) expect(+x.split(':')[1].split('/')[0], x).toBeGreaterThan(2);
 }, 60000);
 import { daftarEtnis, ETNIS, etnisDari, EV_KISAH, seedWajah } from '../src/data/etnis';
 import { continueAs, heirs, newLife } from '../src/core/life';

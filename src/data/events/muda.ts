@@ -5,7 +5,7 @@ import { sick } from '../../systems/health';
 const school = (...st: string[]) => ({ if: (s: import('../../core/types').Life) => st.includes(s.edu.stage) });
 export const MUDA = [
   e('kata_pertama', 'umum', 'Kata pertama', 'Semua orang mengerumunimu. Mulutmu terbuka, dan keluarlah...', 1, 1, [
-    c('"Mama"', o('Ibumu menangis bahagia dan menelepon semua kerabat.', { family: 5, happiness: 4 })), c('"Papa"', o('Ayahmu merekamnya dua belas kali.', { family: 5, happiness: 4 })), c('"Tidak"', o('Itulah kata favoritmu selama dua tahun berikutnya.', { smarts: 3 }))], { once: true, w: 9 }),
+    c('"Mama"', o('Ibumu menangis bahagia dan menelepon semua kerabat.', { family: 5, happiness: 4 })), c('"Papa"', o('Ayahmu merekamnya dua belas kali.', { family: 5, happiness: 4 })), c('"Tidak"', o('Itulah kata favoritmu selama dua tahun berikutnya.', { smarts: 3 }))], { once: true, w: 4 }),
   e('colokan', 'umum', 'Lubang di dinding', 'Ada dua lubang kecil di dinding, pas sekali untuk jarimu.', 1, 4, [
     c('Masukkan jari', o('Kamu tersetrum dan menangis keras.', { health: -9, happiness: -6 }, 1, 'bad'), o('Untung listrik sedang padam.', { smarts: 1 }, 1)), c('Merangkak pergi', o('Pilihan hidup terbaikmu sejauh ini.', { smarts: 2 }))], { once: true, w: 4 }),
   e('adik_baru', 'relasi', 'Anggota baru', 'Ibumu pulang dengan bungkusan kecil yang menangis. Kamu punya adik!', 2, 11, [
