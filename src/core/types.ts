@@ -8,7 +8,7 @@ export type Rupa = Partial<Record<KunciRupa, number>>;
 export type Tone = 'good' | 'bad' | 'neutral' | 'big';
 export type RelKind =
   | 'ayah' | 'ibu' | 'saudara' | 'anak' | 'pacar' | 'tunangan' | 'pasangan'
-  | 'mantan' | 'teman' | 'musuh' | 'kerabat';
+  | 'mantan' | 'teman' | 'musuh' | 'kerabat' | 'kenalan';
 
 export interface Person {
   id: string; name: string; gender: Gender; age: number; kind: RelKind; alive: boolean;
@@ -17,6 +17,9 @@ export interface Person {
   /** reaksi terakhir kepada pemain (kunci RASA) dan usia pemain saat itu */ rasa?: string; rasaTh?: number;
   /** id di pohon keluarga dinasti, bila anggota keluarga */
   tree?: string; pregnant?: boolean;
+  /** ikatan batin yang tersembunyi, lihat systems/duka.ts */ ikatan?: number; /** sudah berpamitan dengan baik */ pamit?: boolean;
+  sakit?: { id: string; sev: number; years: number; rawat?: boolean };
+  wafat?: { th: number; sebab: string; rasa?: string; berat?: number; pusaka?: string };
 }
 
 export interface LogEntry { age: number; year: number; cat: Cat; tone: Tone; text: string }
@@ -107,7 +110,7 @@ export interface Life {
   freelance: Freelance | null; businesses: Business[];
   market: Market; holdings: Record<string, Holding>;
   props: Property[]; listings: Property[]; items: Item[]; auction: Item[];
-  people: Person[]; suitors: Person[];
+  people: Person[]; suitors: Person[]; /** duka yang masih terasa */ duka: { id: string; nama: string; jenis: string; berat: number; mulai: number }[];
   crime: CrimeState; fame: FameState;
   illness: { id: string; sev: number; years: number }[];
   flags: Record<string, number>;
@@ -144,7 +147,7 @@ export interface GameEvent {
   /** boleh muncul di dalam penjara */
   jail?: boolean | 'only';
   /** hanya dipicu sistem, tidak ikut undian tahunan */
-  manual?: boolean;
+  manual?: boolean; /** orangnya sudah tiada */ wafat?: boolean;
 }
 export interface Result { t: string; tone?: Tone; /** nama reaksi lawan bicara */ rasa?: string; deltas?: Delta[] }
 export interface Delta { k: string; v: number; money?: boolean }

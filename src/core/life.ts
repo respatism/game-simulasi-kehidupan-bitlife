@@ -1,3 +1,4 @@
+import { berpulang } from '../systems/duka';
 import type { Gender, Life, Person, Rupa, TreeNode } from './types';
 import { mirip, rupaPenuh, warisi } from '../data/rupa';
 import { COUNTRIES, TALENTS, TRAITS } from '../data/world';
@@ -25,7 +26,7 @@ export function blankLife(o: NewOpts): Life {
     cash: 0, loan: 0, studentLoan: 0, lifestyle: 1,
     edu: { stage: 'none', yearsLeft: 0, grades: 60, popular: 50, hasSma: false, dropped: false, degrees: [], mapel: [50, 50, 50, 50], guru: null, sekolah: 'negeri', klubLv: 0, skripsi: 0, magang: 0, organ: 0, prestasi: [], sertifikat: {} },
     job: null, jobYears: 0, perk: [], riwayat: [], retired: false, pension: 0, freelance: null, businesses: [],
-    market: { prices: {}, regime: 'normal', left: 3, news: 'Pasar bergerak wajar.', next: {} }, holdings: {}, props: [], listings: [], items: [], auction: [], people: [], suitors: [],
+    market: { prices: {}, regime: 'normal', left: 3, news: 'Pasar bergerak wajar.', next: {} }, holdings: {}, props: [], listings: [], items: [], auction: [], people: [], suitors: [], duka: [],
     crime: { heat: 0, respect: 0, rank: 0, syndicate: false, record: [], prison: null, fugitive: false, escapes: 0, goods: {}, prices: {}, heist: null, trial: null, success: 0 },
     fame: { path: null, fame: 0, fans: 0, skill: 10, image: 60, works: [], deals: [], offers: [], scandals: 0, manager: false, saing: null, piala: [], tren: [], genre: {} },
     illness: [], flags: {}, count: {}, used: {}, cooldown: {}, pending: [], log: [], worth: [0], will: { mode: 'rata' },
@@ -116,7 +117,13 @@ export function continueAs(old: Life, h: Heir): Life {
   // keluarga yang masih hidup
   const kin = (node: TreeNode, kind: Person['kind'], src?: Person) => addPerson(s, kind, { name: node.name, gender: node.gender, age: s.year - node.born, tree: node.id, seed: node.seed, rupa: src?.rupa ?? node.rupa, etnis: src?.etnis ?? old.etnis, close: src ? int(s, 45, 85) : int(s, 35, 75), ...(src ? { money: src.money, smarts: src.smarts, looks: src.looks, health: src.health, trait: src.trait, job: src.job } : {}) });
   for (const pid of n.parents) { const t = s.dynasty.tree[pid]; if (t && !t.died) kin(t, t.gender === 'pria' ? 'ayah' : 'ibu', old.people.find(q => q.tree === pid)); }
-  const ortu = s.people.find(p => p.kind === 'ayah' || p.kind === 'ibu'); if (ortu) ortu.money += Math.round(e.sp);
+  // yang sudah tiada tetap dikenang, termasuk tokoh yang baru saja dimainkan
+  for (const t of Object.values(s.dynasty.tree)) {
+    const k = n.parents.includes(t.id) ? (t.gender === 'pria' ? 'ayah' : 'ibu') : t.id !== n.id && t.parents.some(x => n.parents.includes(x)) ? 'saudara' : t.id === old.treeId ? 'kerabat' : null; if (!t.died || !k) continue;
+    const baru = t.id === old.treeId, src = old.people.find(q => q.tree === t.id), q = kin(t, k, src); Object.assign(q, { alive: false, age: t.died - t.born, job: undefined, close: baru ? p?.close ?? int(s, 45, 75) : q.close, wafat: { th: t.died, sebab: baru ? old.cause.toLowerCase() : src?.wafat?.sebab ?? '' } });
+    if (baru) { q.rupa = { ...old.rupa }; q.looks = old.stats.looks; q.ikatan = p?.ikatan ?? 35 + q.close * 0.4; q.wafat!.rasa = undefined; berpulang(s, q); }
+  }
+  const ortu = s.people.find(p => p.alive && (p.kind === 'ayah' || p.kind === 'ibu')); if (ortu) ortu.money += Math.round(e.sp);
   for (const t of Object.values(s.dynasty.tree)) {
     if (t.id === n.id || t.died) continue;
     if (t.parents.some(x => n.parents.includes(x))) kin(t, 'saudara', old.people.find(q => q.tree === t.id));

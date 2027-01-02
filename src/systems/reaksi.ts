@@ -54,6 +54,7 @@ function rasakan(s: Life, p: Person, k: KRasa, kali = 1) {
 function buntut(s: Life, p: Person, k: KRasa): string {
   const R = RASA[k], n = first(p), dewasa = s.age >= 16 && p.age >= 16;
   if (p.kind === 'musuh' && R.baik > 0 && p.close > 40) { p.kind = 'teman'; return `Permusuhan kalian berakhir hari itu.`; }
+  if (p.kind === 'kenalan' && R.baik > 0 && p.close >= 15) { p.kind = 'teman'; p.close = Math.max(p.close, 30); return `Rasanya seperti tidak pernah berpisah. ${n} kembali menjadi temanmu.`; }
   if (R.baik < 0 && p.kind === 'teman' && p.close < 12 && chance(s, 0.6)) { p.kind = 'musuh'; return `${n} kini menganggapmu musuh.`; }
   if (['pacar', 'tunangan'].includes(p.kind) && R.baik < 0 && p.close < 18 && chance(s, 0.6)) { p.kind = 'mantan'; apply(s, { happiness: -10, stress: 6 }); return `${n} mengakhiri hubungan kalian malam itu juga.`; }
   if (!chance(s, 0.34)) return '';

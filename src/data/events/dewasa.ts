@@ -1,3 +1,4 @@
+import { wafatkan } from '../../systems/duka';
 import type { Life } from '../../core/types';
 import { any, by, c, cx, e, o } from './dsl';
 import { addPerson, doDivorce, kids, partner, spouse } from '../../systems/people';
@@ -126,7 +127,7 @@ export const SENJA = [
   e('panti', 'relasi', 'Usul dari anak-anak', '{n} pelan-pelan mengusulkan panti wreda.', 72, 100, [
     c('Setuju', o('Ada klub dansa setiap Rabu. Kamu juara bertahan.', { happiness: 6, health: 5, cash: -4000 })), c('Tolak keras', o('Rumah ini hafal langkah kakimu.', { rel: -10, happiness: 3 })), c('Minta tinggal bersama', o('{n} menyiapkan kamar menghadap taman.', { rel: 9, happiness: 10 }, s => s.people.some(p => p.kind === 'anak' && p.close > 55) ? 2 : 0.3), o('{n} mencari alasan.', { rel: -12, happiness: -10 }, 1))], { once: true, w: 6, who: any('anak') }),
   e('sahabat_pergi', 'relasi', 'Kursi kosong di meja langganan', '{n} tidak datang ke meja kalian hari ini, dan tidak akan lagi.', 62, 100, [
-    c('Bacakan puisi di pemakaman', o('Kamu membuat semua orang tertawa dan menangis.', { happiness: -9, karma: 6, run: (s, p) => { if (p) p.alive = false; void s; } })), c('Tetap duduk di meja itu', o('Pelayan membawakan dua cangkir tanpa bertanya.', { happiness: -7, run: (_, p) => { if (p) p.alive = false; } }))], { cd: 5, w: 4, who: s => s.people.find(p => p.alive && p.kind === 'teman' && p.age > 60) }),
+    c('Bacakan puisi di pemakaman', o('Kamu membuat semua orang tertawa dan menangis.', { happiness: -9, karma: 6, run: (s, p) => { if (p) wafatkan(s, p, 'usia tua', 'tua', true); } })), c('Tetap duduk di meja itu', o('Pelayan membawakan dua cangkir tanpa bertanya.', { happiness: -7, run: (s, p) => { if (p) wafatkan(s, p, 'usia tua', 'tua', true); } }))], { cd: 5, w: 4, who: s => s.people.find(p => p.alive && p.kind === 'teman' && p.age > 60) }),
   e('daftar_impian', 'umum', 'Daftar terakhir', 'Kamu menemukan daftar impian yang ditulis di usia dua puluh.', 58, 95, [
     cx('Lihat aurora', { cost: 6000 }, o('Langit bergerak seperti tirai raksasa. Kamu menangis.', { happiness: 22 })), c('Belajar berenang', o('Umur segini, dan akhirnya mengapung.', { happiness: 12, health: 5 })), c('Coret yang sudah tercapai', o('Ternyata lebih banyak daripada dugaanmu.', { happiness: 9 }))], { once: true, w: 5, if: s => !s.crime.prison }),
 ];

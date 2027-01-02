@@ -3,6 +3,9 @@ import type { Person, TreeNode } from '../../core/types';
 import * as P from '../../systems/people';
 import * as R from '../../systems/reaksi';
 import { AKSI, RASA } from '../../data/reaksi';
+import * as D from '../../systems/duka';
+import { KENANG, REAKSI, SAKIT, type Kenang, type Reaksi } from '../../data/duka';
+import { Lipat } from './karier/bagian';
 import { gajiOrang } from '../../systems/keluarga';
 import { estate, heirs } from '../../core/life';
 import { god } from '../../systems/god';
@@ -12,16 +15,30 @@ import { etnisDari } from '../../data/etnis';
 import { EditorRupa } from '../rupa';
 import { WajahOrang, WajahSimpul } from '../wajah';
 import { commit, confirm, go, life, mulaiEdit, paint, run, runOrang, tutupOrang, ui } from '../store';
-const ORDER = ['pasangan', 'tunangan', 'pacar', 'anak', 'ibu', 'ayah', 'saudara', 'teman', 'mantan', 'musuh', 'kerabat'];
+const ORDER = ['pasangan', 'tunangan', 'pacar', 'anak', 'ibu', 'ayah', 'saudara', 'teman', 'mantan', 'musuh', 'kerabat', 'kenalan'];
 export function Relasi() {
   const t = ui.tabs.relasi, s = life();
   return <><Tabs cur={t} set={k => go('relasi', k)} list={[['orang', 'Orang'], ['jodoh', 'Jodoh'], ['silsilah', 'Silsilah'], ['wasiat', 'Wasiat']]} />{t === 'orang' ? <Orang /> : t === 'jodoh' ? (s.age < 18 ? <Empty>Menu jodoh terbuka di usia 18 tahun.</Empty> : s.crime.prison ? <Empty>Tidak ada kencan di balik jeruji.</Empty> : <Jodoh />) : t === 'silsilah' ? <Silsilah /> : <Wasiat />}</>;
 }
 function Orang() {
-  const s = life(); const list = [...s.people].filter(p => p.alive).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || b.close - a.close); const gone = s.people.filter(p => !p.alive);
-  return <>{s.flags.hamil && <Card title="Menanti kelahiran" sub="Bayimu lahir tahun depan." />}<ul class="people">{list.map(p => <li key={p.id}><button type="button" onClick={() => { ui.person = p.id; paint(); }}><WajahOrang p={p} rasa={R.suasana(s, p)} size={50} /><span class="grow"><b>{p.name}</b><small>{P.label(s, p)}, {p.age} tahun{R.suasana(s, p) ? `, ${RASA[R.suasana(s, p)!].nama.toLowerCase()}` : ''}</small><i class="mini"><em class={p.close < 30 ? 'low' : ''} style={{ width: p.close + '%' }} /></i></span></button></li>)}</ul>
+  const s = life(); const list = [...s.people].filter(p => p.alive).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || b.close - a.close); const gone = s.people.filter(p => !p.alive).sort((a, b) => (b.wafat?.th ?? 0) - (a.wafat?.th ?? 0)), dekat = list.filter(p => p.kind !== 'kenalan'), lama = list.filter(p => p.kind === 'kenalan');
+  const baris = (p: Person, ket: string) => <li key={p.id}><button type="button" onClick={() => { ui.person = p.id; paint(); }}><WajahOrang p={p} rasa={p.alive ? R.suasana(s, p) : null} size={50} /><span class="grow"><b>{p.name}</b><small>{ket}</small>{p.alive && <i class="mini"><em class={p.close < 30 ? 'low' : ''} style={{ width: p.close + '%' }} /></i>}</span></button></li>;
+  return <>{s.flags.hamil && <Card title="Menanti kelahiran" sub="Bayimu lahir tahun depan." />}{s.duka.length > 0 && <Card title="Yang masih terasa" sub="Duka memudar seiring waktu. Mengenang dan konseling membantu meringankannya.">{s.duka.map(d => <Bar key={d.id} label={d.nama} v={Math.min(100, d.berat)} text={REAKSI[d.jenis as Reaksi]?.nama ?? 'Duka'} tone="calm" />)}</Card>}
+    <ul class="people">{dekat.map(p => baris(p, `${P.label(s, p)}, ${p.age} tahun${p.sakit ? `, sakit: ${SAKIT[p.sakit.id].nama}` : R.suasana(s, p) ? `, ${RASA[R.suasana(s, p)!].nama.toLowerCase()}` : ''}`))}</ul>
     {!s.crime.prison && s.age >= 4 && <Btn wide off={!usable(s, 'teman', 2)} why="Cukup berkenalan tahun ini" on={() => run(P.makeFriend)}>Cari teman baru</Btn>}
-    {gone.length > 0 && <Card title="Dalam kenangan"><ul class="plain">{gone.map(p => <li key={p.id}><span>{p.name} <small>{P.label(s, p)}</small></span><b>{p.age} th</b></li>)}</ul></Card>}</>;
+    {lama.length > 0 && <Lipat title={<>Kenalan lama <small>{lama.length} orang, lama tidak berkabar</small></>}><ul class="people">{lama.map(p => baris(p, `${p.age} tahun${p.sakit ? `, sakit: ${SAKIT[p.sakit.id].nama}` : ''}`))}</ul></Lipat>}
+    {gone.length > 0 && <Card title="Dalam kenangan" sub={`${gone.length} orang yang sudah tiada`}><ul class="people">{gone.map(p => baris(p, `${P.label(s, p)}, ${masa(p)}. ${D.sebutSebab(p)}`))}</ul></Card>}</>;
+}
+const masa = (p: Person) => (p.wafat ? `${p.wafat.th - p.age}–${p.wafat.th}` : `${p.age} tahun`);
+/** Halaman orang yang sudah tiada: sebab, yang tertinggal di hati, dan cara mengenangnya. */
+export function KenanganModal({ p }: { p: Person }) {
+  const s = life(), w = p.wafat, T = ui.tanggap?.orang === p.id ? ui.tanggap : null, d = s.duka.find(x => x.id === p.id), habis = !usable(s, `kenang:${p.id}`);
+  return <Modal close={tutupOrang} label={`Mengenang ${p.name}`} kelas="orang" atas={<Toast di="orang" />}><div class="who"><WajahOrang p={p} size={96} /><div><h2>{p.name}</h2><p>{P.label(s, p)}, {masa(p)}. Orangnya {p.trait}.</p></div></div>
+    {T && <div class={`tanggap ${T.tone ?? ''}`} key={T.k} role="status"><p>{T.t}</p><Deltas d={T.deltas} s={s} /></div>}
+    <ul class="plain"><li><span>Meninggal di usia</span><b>{p.age} tahun</b></li><li><span>Penyebab</span><b>{D.sebutSebab(p)}</b></li>{w?.rasa && <li><span>Yang kamu rasakan</span><b>{REAKSI[w.rasa as Reaksi]?.nama}</b></li>}</ul>
+    {w?.pusaka && <p>Ia meninggalkan {w.pusaka}.</p>}{d && <Bar label="Duka yang masih terasa" v={Math.min(100, d.berat)} tone="calm" />}
+    <h4>Mengenang</h4><Acts>{(Object.keys(KENANG) as Kenang[]).filter(k => s.age >= KENANG[k].min).map(k => <Btn key={k} off={habis || !!KENANG[k].bebas && !!s.crime.prison} on={() => runOrang(p.id, x => D.kenang(x, p, k))}>{KENANG[k].l}</Btn>)}</Acts>{habis && <p>Kamu sudah mengenangnya tahun ini.</p>}
+    <Btn kind="main" wide on={tutupOrang}>Tutup</Btn></Modal>;
 }
 export function PersonModal({ p }: { p: Person }) {
   const s = life(), close = tutupOrang, E = etnisDari(p.etnis), edit = s.settings.god && ui.edit?.apa === p.id; const jail = !!s.crime.prison, talked = !usable(s, 'talk:' + p.id, R.BATAS_TEMU), love = ['pacar', 'tunangan', 'pasangan'].includes(p.kind); const [pre, setPre] = useState(false); const [law, setLaw] = useState(false); const [nm, setNm] = useState(p.name.split(' ')[0]); const now = P.spouse(s);
@@ -31,9 +48,10 @@ export function PersonModal({ p }: { p: Person }) {
   return <Modal close={close} label={p.name} kelas="orang" atas={<Toast di="orang" />}><div class="who"><WajahOrang p={p} rasa={R.suasana(s, p)} size={96} /><div><h2>{p.name}</h2><p>{P.label(s, p)}, {p.age} tahun{p.job ? `, ${p.job}` : ''}. Orangnya {p.trait}{E ? `, dari keluarga ${E.nama}` : ''}.</p></div></div>
     {T && <div class={`tanggap ${T.tone ?? ''}`} key={T.k} ref={kotak} role="status">{T.rasa && <b class="rasa">{T.rasa}</b>}<p>{T.t}</p><Deltas d={T.deltas} s={s} /></div>}
     {!T && rasa && <p class={`rasa ${RASA[rasa].baik < 0 ? 'no' : RASA[rasa].baik > 0 ? 'ya' : ''}`}>Suasana hati: <b>{RASA[rasa].nama}</b></p>}{upah > 0 && <p>Penghasilan sekitar {money(s, upah)} setahun.</p>}
-    <Bar label="Kedekatan" v={p.close} tone={p.close < 30 ? 'low' : ''} /><div class="two"><Bar label="Cerdas" v={p.smarts} /><Bar label="Penampilan" v={p.looks} /></div>
+    {p.sakit && <p class="rasa no">Sakit: <b>{SAKIT[p.sakit.id].nama}</b>{p.sakit.years ? `, tahun ke-${p.sakit.years + 1}` : ''}</p>}
+    <Bar label="Kedekatan" v={p.close} tone={p.close < 30 ? 'low' : ''} />{s.age >= 12 && <p class="isi-hati">{D.isiHati(s, p)}</p>}<div class="two"><Bar label="Cerdas" v={p.smarts} /><Bar label="Penampilan" v={p.looks} /></div>
     {p.kind === 'anak' && p.age === 0 && <div class="inline"><input id="nama-anak" aria-label="Nama anak" maxLength={18} value={nm} onInput={e => setNm(e.currentTarget.value)} /><Btn off={!nm.trim()} on={() => { p.name = `${nm.trim()} ${s.last}`; if (p.tree) s.dynasty.tree[p.tree].name = p.name; commit(); }}>Beri nama</Btn></div>}
-    {jail ? <Empty>Dari penjara kamu hanya bisa berhubungan lewat surat.</Empty> : <><Acts>{R.aksiUntuk(s, p).map(k => <Btn key={k} off={talked || s.age < 3 || s.cash < R.biayaAksi(k)} kind={k === 'hina' ? 'danger' : ''} on={() => runOrang(p.id, x => R.interaksi(x, p, k))}>{AKSI[k].l}{R.biayaAksi(k) ? `, ${money(s, R.biayaAksi(k))}` : ''}</Btn>)}</Acts>{talked && <p>Kalian sudah cukup sering bertemu tahun ini.</p>}
+    {jail ? <Empty>Dari penjara kamu hanya bisa berhubungan lewat surat.</Empty> : <><Acts>{R.aksiUntuk(s, p).map(k => <Btn key={k} off={talked || s.age < 3 || s.cash < R.biayaAksi(k)} kind={k === 'hina' ? 'danger' : ''} on={() => runOrang(p.id, x => R.interaksi(x, p, k))}>{AKSI[k].l}{R.biayaAksi(k) ? `, ${money(s, R.biayaAksi(k))}` : ''}</Btn>)}{p.sakit && s.age >= 8 && <Btn kind="main" off={p.sakit.rawat || s.cash < 2500} why={p.sakit.rawat ? 'Sedang dirawat' : `Perawatan: butuh ${money(s, 2500)}`} on={() => runOrang(p.id, x => D.rawatOrang(x, p))}>Biayai perawatan, {money(s, 2500)}</Btn>}</Acts>{talked && <p>Kalian sudah cukup sering bertemu tahun ini.</p>}
       {s.age >= 10 && <><h4>Hadiah</h4><Acts>{R.HADIAH_KELAS.map(([n, c], i) => <Btn key={n} off={s.cash < c || !usable(s, 'gift:' + p.id)} on={() => runOrang(p.id, x => R.gift(x, p, i))}>{n}, {money(s, c)}</Btn>)}{['ayah', 'ibu', 'saudara', 'pasangan', 'teman'].includes(p.kind) && p.age >= 18 && <Btn off={!usable(s, 'ask:' + p.id)} on={() => runOrang(p.id, x => R.askMoney(x, p))}>Minta uang</Btn>}</Acts></>}
       {love && <><h4>Hubungan</h4>
         {p.kind === 'pacar' && <Acts>{([['Tanpa cincin', 0], ['Cincin perak', 400], ['Cincin berlian', 6000]] as const).map(([l, c]) => <Btn key={l} off={s.cash < c || !usable(s, 'lamar')} on={() => run(x => P.propose(x, p, c))}>Lamar: {l}{c ? `, ${money(s, c)}` : ''}</Btn>)}</Acts>}

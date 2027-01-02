@@ -18,7 +18,7 @@ it('semua pilihan di semua event bisa dijalankan', () => {
     else { hire(s, 'kantor', 'PT Uji'); startFreelance(s, 'desain'); s.businesses.push(usahaBaru(s, 'warung', { value: 9e4, quality: 50, market: 50, staff: 4, age: 2 })); s.props.push({ ...s.listings[0], use: 'sewa' }); planHeist(s, 'emas'); }
     if (e.id === 'sidang') s.crime.trial = { crime: 'Uji', severity: 4 };
     const p = e.who?.(s) ?? (e.who ? s.people.find(q => q.kind === 'anak') : undefined);
-    s.pending = [{ id: e.id, person: p?.id, vars: { track: 'kurir', nama: 'Kurir', kantor: 'PT', crime: 'Uji', severity: 4, target: 'Toko emas', bonus: 1 + k % 3, soal: 'Soal?', a: 'A', b: 'B', c: 'C', benar: 'A' } }];
+    s.pending = [{ id: e.id, person: p?.id, vars: { track: 'kurir', nama: 'Kurir', kantor: 'PT', crime: 'Uji', severity: 4, target: 'Toko emas', bonus: 1 + k % 3, soal: 'Soal?', a: 'A', b: 'B', c: 'C', benar: 'A', kabar: 'Kabar.', batin: 'Batin.', pusaka: '', sebab: 'kecelakaan', sakit: 'kanker', gejala: 'Gejala.', lama: 2 } }];
     const v = viewEvent(s)!; expect(v.title + v.text + v.choices.map(x => x.label).join()).not.toMatch(/undefined|\{/);
     const r = resolve(s, c); expect(r, `${e.id}#${c}`).toBeTruthy(); expect(r!.text).not.toMatch(/undefined|\{/); invariants(s); n++;
   }

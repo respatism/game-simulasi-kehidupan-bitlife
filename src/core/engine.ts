@@ -9,6 +9,7 @@ import { crimeYear } from '../systems/crime';
 import { healthYear } from '../systems/health';
 import { financeYear, worthYear } from '../systems/finance';
 import { loreToken, lore } from '../data/lore';
+import { dukaYear } from '../systems/duka';
 import { relasiYear } from '../systems/reaksi';
 import { keluargaYear } from '../systems/keluarga';
 import { imigrasiYear } from '../systems/imigrasi';
@@ -50,7 +51,7 @@ export function prune(s: Life) {
   if (!s.alive) { s.pending = []; return; }
   s.pending = s.pending.filter(p => {
     const e = EVENT_MAP.get(p.id); if (!e) return false;
-    if (p.person && !s.people.some(q => q.id === p.person && q.alive)) return false;
+    if (p.person && !s.people.some(q => q.id === p.person && (q.alive || e.wafat))) return false;
     if (p.id === 'sidang') return !!s.crime.trial;
     if (p.id.startsWith('heist_') && !s.crime.heist) return false;
     if (s.crime.prison ? !e.jail : e.jail === 'only') return false;
@@ -120,7 +121,7 @@ export function ageUp(s: Life): boolean {
   budayaYear(s);
   imigrasiYear(s);
   const cause = healthYear(s);
-  worthYear(s); s.used = {};
+  dukaYear(s); worthYear(s); s.used = {};
   if (cause) { die(s, cause); checkChallenge(s); return true; }
   if (s.age === 18) log(s, 'umum', 'Kamu resmi dewasa. Tagihan pun mulai mengenal namamu.');
   if (s.age === 60 && s.job) log(s, 'karier', 'Kamu sudah bisa mengajukan pensiun dari menu Karier.');

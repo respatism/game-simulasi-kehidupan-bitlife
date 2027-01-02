@@ -59,6 +59,7 @@ export function conformLife(x: unknown): Life {
   l.rupa = rapikanRupa(x.rupa) ?? {}; for (const p of [...l.people, ...l.suitors, ...Object.values(l.dynasty.tree)]) if (isObj(p)) { const r = rapikanRupa(p.rupa); if (r) p.rupa = r; else delete p.rupa; } // simpanan lama: wajah dari seed
   if (!l.dynasty.tree[l.treeId]) throw new Error('Data keluarga di berkas ini rusak.');
   if (TICKERS.some(t => !Array.isArray(l.market.prices[t.id]))) initMarket(l);
+  for (const p of l.people) if (!p.alive && !p.wafat) { const t = p.tree ? l.dynasty.tree[p.tree]?.died : undefined; if (t) p.wafat = { th: t, sebab: '' }; }
   lengkapiKarier(l);
   l.log = l.log.filter((e): e is LogEntry => isObj(e) && typeof e.text === 'string');
   return l;

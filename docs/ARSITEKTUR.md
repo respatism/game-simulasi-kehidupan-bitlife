@@ -118,3 +118,13 @@ Data ada di `src/data/karier.ts`, tampilan di `src/ui/panels/karier/` (satu berk
 - **Panggung**: `doWork` menerima genre, usaha, dan judul. Piala dinilai setahun setelah karya terbit.
 - **Tren**: `arus` dihitung dari benih dan tahun, jadi tidak menggeser undian utama.
 - **Simpanan lama**: `lengkapiKarier` mengisi kolom yang belum ada dan mengembalikan `rng` seperti semula.
+
+## Sakit, kematian, dan duka
+
+Data ada di `src/data/duka.ts`, aturan di `src/systems/duka.ts`, cerita di `src/data/events/duka.ts`.
+
+- **Dua lapis hubungan**: `close` adalah kedekatan yang terlihat. `ikatan` adalah ikatan batin yang tumbuh pelan dan jauh lebih lambat pudar. Selisih keduanya melahirkan penyesalan: dimusuhi, tetapi diam-diam disayang.
+- **Ajal**: `ajalYear` mengurus penyakit, kecelakaan, serangan mendadak, dan usia tua. Akhiri hidup seseorang hanya lewat `wafatkan`, supaya sebab, warisan, silsilah, dan dukanya tercatat.
+- **Reaksi**: `bobotDuka` memilih satu dari 12 reaksi. Setiap reaksi punya event `duka_<reaksi>` dengan `wafat: true`, agar tidak dibuang karena orangnya sudah tiada.
+- **Duka yang menetap**: `s.duka` memudar tiap tahun. Mati rasa tidak memudar, tetapi pecah belakangan lewat `duka_tunda`.
+- **Tidak ada yang dihapus**: teman yang renggang menjadi `kenalan`, dan yang meninggal tetap ada di `s.people` dengan `wafat`.

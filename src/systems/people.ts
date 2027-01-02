@@ -5,12 +5,13 @@ import { acakEtnis, etnisDari, seedWajah } from '../data/etnis';
 import { gajiLokal, kerjaKelas, KERJA_NPC, peluangKelas } from '../data/ekonomi';
 import { COUNTRIES, PERSON_TRAITS } from '../data/world';
 import { BATAS } from '../data/perbatasan';
+import { ajalYear, ikatanYear } from './duka';
 import { act, apply, bump, has, log } from '../core/effects';
-import { chance, clamp, gauss, int, money, pick, range, rnd, uid, use, weighted } from '../core/util';
+import { chance, clamp, gauss, int, money, pick, range, uid, use, weighted } from '../core/util';
 
 export const REL: Record<RelKind, string> = {
   ayah: 'Ayah', ibu: 'Ibu', saudara: 'Saudara', anak: 'Anak', pacar: 'Pacar', tunangan: 'Tunangan', pasangan: 'Pasangan',
-  mantan: 'Mantan', teman: 'Teman', musuh: 'Musuh', kerabat: 'Kerabat',
+  mantan: 'Mantan', teman: 'Teman', musuh: 'Musuh', kerabat: 'Kerabat', kenalan: 'Kenalan lama',
 };
 export const alive = (s: Life, ...k: RelKind[]) => s.people.filter(p => p.alive && k.includes(p.kind));
 export const partner = (s: Life) => s.people.find(p => p.alive && ['pasangan', 'tunangan', 'pacar'].includes(p.kind));
@@ -146,13 +147,13 @@ export function peopleYear(s: Life) {
   for (const p of s.people) {
     if (!p.alive) continue;
     p.age++; p.years++;
-    const drift = { ayah: -0.8, ibu: -0.6, saudara: -1.2, anak: -0.9, pacar: -3, tunangan: -2, pasangan: -2.4, mantan: -1, teman: -3, musuh: 0, kerabat: -1 }[p.kind];
+    const drift = { ayah: -0.8, ibu: -0.6, saudara: -1.2, anak: -0.9, pacar: -3, tunangan: -2, pasangan: -2.4, mantan: -1, teman: -3, musuh: 0, kerabat: -1, kenalan: -0.3 }[p.kind];
     p.close = clamp(p.close + drift * (has(s, 'romantis') && ['pacar', 'pasangan', 'tunangan'].includes(p.kind) ? 0.4 : 1) * (s.crime.prison ? 1.8 : 1) + gauss(s) * 1.5);
     p.health = clamp(p.health - (p.age > 60 ? 1.6 : p.age > 40 ? 0.6 : 0) + gauss(s));
     if (p.age >= 20 && !p.job && chance(s, 0.4)) p.job = kerjaAcak(s, p.age);
     if (p.age >= 20) p.money = Math.max(0, Math.round(p.money * range(s, 0.97, 1.04) + gaji(s, p) * range(s, -0.05, 0.17)));
-    if (rnd(s) < 0.00006 * Math.exp(0.098 * p.age) * (1.7 - p.health / 100)) personDies(s, p);
-    else if (p.kind === 'anak' && p.tree && p.age >= 23 && p.age <= 39 && s.gen + 2 < 60 && chance(s, 0.09)) {
+    ikatanYear(s, p); ajalYear(s, p);
+    if (p.alive && p.kind === 'anak' && p.tree && p.age >= 23 && p.age <= 39 && s.gen + 2 < 60 && chance(s, 0.09)) {
       const g: Gender = chance(s, 0.5) ? 'pria' : 'wanita';
       const nama = `${fname(s, g, s.etnis, s.last)} ${s.last}`, seed = seedWajah(s, s.etnis);
       const t = addTree(s, { name: nama, gender: g, seed, rupa: warisi(seed, rupaPenuh(p.seed, p.gender, p.rupa, p.etnis), rupaPenuh(seed + 7, g)) }, s.gen + 2, s.year, [p.tree]);
@@ -167,23 +168,12 @@ export function peopleYear(s: Life) {
     adat(s, lore(s).lahir);
     apply(s, { happiness: 12, stress: 6 });
   }
-  // lingkaran pertemanan yang memudar tidak menumpuk selamanya
-  s.people = s.people.filter(p => !(['teman', 'mantan', 'kerabat'].includes(p.kind) && (p.close < 3 || (!p.alive && p.years > 3))));
+  // pertemanan yang memudar tidak dihapus: orangnya pindah menjadi kenalan lama, dan kabarnya masih bisa datang
+  const jauh: Person[] = []; for (const p of s.people) if (p.alive && ['teman', 'mantan', 'kerabat', 'kenalan'].includes(p.kind) && p.close < 3) { p.close = 3; if (p.kind === 'teman') { p.kind = 'kenalan'; jauh.push(p); } }
+  if (jauh.length) log(s, 'relasi', `Kamu dan ${jauh.map(first).join(', ')} sudah lama tidak saling berkabar.`);
   s.suitors = [];
 }
 /** Catat adat setempat, tanpa mengulang kalimat yang sama berdekatan. */
-const adat = (s: Life, t: string) => { if (!s.log.slice(-40).some(e => e.text === t)) log(s, 'relasi', t); };
-export function personDies(s: Life, p: Person) {
-  p.alive = false; p.pregnant = false; p.years = 0; if (p.tree) s.dynasty.tree[p.tree].died = s.year;
-  const near = ['ayah', 'ibu', 'saudara', 'anak', 'pasangan', 'tunangan', 'pacar'].includes(p.kind);
-  apply(s, { happiness: near ? -8 - p.close / 7 : -4, stress: near ? 8 : 2 });
-  let extra = '';
-  if ((p.kind === 'ayah' || p.kind === 'ibu') && p.money > 500 && s.age >= 18) {
-    const part = Math.round(p.money * 0.85 * (p.close / 100) / (1 + alive(s, 'saudara').length));
-    if (part > 100) { s.cash += part; extra = ` Kamu menerima warisan ${money(s, part)}.`; }
-  } else if (p.kind === 'pasangan' && p.money > 500) { s.cash += p.money * 0.8; extra = ` Warisannya untukmu ${money(s, p.money * 0.8)}.`; }
-  log(s, 'relasi', `${REL[p.kind]}mu, ${p.name}, meninggal di usia ${p.age} tahun.${extra}`.replace('Pasanganmu', p.gender === 'pria' ? 'Suamimu' : 'Istrimu'), 'bad');
-  if (near && !s.crime.prison) adat(s, lore(s).duka);
-}
+export const adat = (s: Life, t: string) => { if (!s.log.slice(-40).some(e => e.text === t)) log(s, 'relasi', t); };
 export const label = (s: Life, p: Person) => p.kind === 'pasangan' ? (p.gender === 'pria' ? 'Suami' : 'Istri')
-  : p.kind === 'saudara' ? `${p.age >= s.age ? 'Kakak' : 'Adik'} ${p.gender === 'pria' ? 'laki-laki' : 'perempuan'}` : REL[p.kind];
+  : p.kind === 'saudara' ? `${p.age + (p.alive || !p.wafat ? 0 : s.year - p.wafat.th) >= s.age ? 'Kakak' : 'Adik'} ${p.gender === 'pria' ? 'laki-laki' : 'perempuan'}` : REL[p.kind];

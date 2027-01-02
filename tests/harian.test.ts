@@ -1,13 +1,16 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { EVENTS } from '../src/data/events';
+import { DUKA } from '../src/data/events/duka';
 import { HARIAN } from '../src/data/events/harian';
 import { ageUp, eligible, ingat, segar } from '../src/core/engine';
 import { catatLihat, readProfile } from '../src/core/save';
 import { COUNTRIES } from '../src/data/world';
 import { drain, mk } from './bot';
 afterAll(() => ingat([]));
+/** Cerita duka mengikuti orang yang pergi, jadi memang boleh berulang. */
+const KISAH = new Set(DUKA.map(e => e.id));
 /** Main beberapa kehidupan berurutan; hasil: id event per kehidupan. */
-const main = (n: number, pakai: boolean, sampai: number, benih = 1) => { const p = { ...readProfile(), lihat: [] as string[] }; ingat([]); const out: string[][] = []; for (let i = 0; i < n; i++) { const s = mk(benih * 1000 + i * 37, 'id'); const ids: string[] = []; while (s.alive && s.age < sampai) { ageUp(s); const a = s.pending.map(x => x.id); ids.push(...a); if (pakai) { catatLihat(p, a); ingat(p.lihat); } drain(s); } out.push(ids); } return out; };
+const main = (n: number, pakai: boolean, sampai: number, benih = 1) => { const p = { ...readProfile(), lihat: [] as string[] }; ingat([]); const out: string[][] = []; for (let i = 0; i < n; i++) { const s = mk(benih * 1000 + i * 37, 'id'); const ids: string[] = []; while (s.alive && s.age < sampai) { ageUp(s); const a = s.pending.map(x => x.id).filter(x => !KISAH.has(x)); ids.push(...a); if (pakai) { catatLihat(p, a); ingat(p.lihat); } drain(s); } out.push(ids); } return out; };
 const ulang = (L: string[][], jendela = 3) => { let u = 0, t = 0; L.forEach((a, i) => a.forEach(x => { t++; if (L.slice(Math.max(0, i - jendela), i).some(b => b.includes(x))) u++; })); return u / t; };
 describe('event sehari-hari', () => {
   it('setiap usia punya banyak pilihan di setiap negara', () => {

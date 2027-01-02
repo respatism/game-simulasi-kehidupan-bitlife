@@ -72,3 +72,5 @@ input[type=range]{width:100%;height:32px;accent-color:var(--red2)}input[type=che
 .cip{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.cip li{background:var(--sunk);border-radius:12px;padding:8px 12px}.cip b,.cip small{display:block}.bintang{color:#b87800;letter-spacing:1px;white-space:nowrap}.bintang i{font-style:normal;opacity:.28}.ulas{font-style:normal;border-radius:10px;background:var(--sunk);padding:8px 12px}.card.sorot{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--card))}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bintang{color:var(--gold)}}:root[data-theme=dark] .bintang{color:var(--gold)}
 .card>.lipat:last-child:not([open]){margin-bottom:-10px}
+/* duka */
+.isi-hati{font-size:15px;color:var(--mute)}.lipat .people{margin:0}

@@ -9,6 +9,7 @@ import { WORKS, choosePath, doWork, jumpaFans, posting, practice, saingan, takeD
 import * as C from '../src/systems/career';
 import * as X from '../src/systems/crime';
 import * as F from '../src/systems/finance';
+import * as D from '../src/systems/duka';
 import * as P from '../src/systems/people';
 import { aksiUntuk, askMoney, gift, interaksi } from '../src/systems/reaksi';
 import { SELF, selfAct, treat } from '../src/systems/health';
@@ -68,6 +69,7 @@ export function play(s: Life) {
   if (s.age >= 14 && s.seed % 4 === 1) { if (!s.fame.path) choosePath(s, pick(r, ['aktor', 'musisi', 'kreator', 'komika', 'penulis'] as const)); practice(s); const w = WORKS[s.fame.path!].filter(w => w.min <= s.fame.fame && w.cost <= s.cash).at(-1); if (w) doWork(s, w, yes(0.5) ? { usaha: Math.floor(rnd(r) * 2), judul: yes(0.3) ? 'Judulku' : '' } : {}); if (yes(0.5)) posting(s); if (s.cash > 400 && yes(0.2)) jumpaFans(s); if (s.fame.saing && yes(0.6)) saingan(s, pick(r, ['sapa', 'sapa', 'kolab', 'sindir'] as const)); if (s.fame.offers[0]) takeDeal(s, s.fame.offers[0]); }
   if (s.age >= 5 && yes(0.12)) { const to = pick(r, Object.keys(COUNTRIES)); const js = (Object.keys(JALUR) as Jalur[]).filter(j => !halangan(s, to, j)); if (js.length) berangkat(s, to, pick(r, js), yes(0.5)); } if (!s.crime.prison && !halanganWarga(s) && s.paspor !== s.country && yes(0.3)) jadiWarga(s); if (belumWamil(s) && !s.crime.prison && !C.inSchool(s) && yes(0.2)) jalaniWamil(s);
   if (s.age >= 5 && yes(0.3)) jalani(s, yes(0.5) ? s.country : s.origin); if (s.age >= 5 && s.etnis && yes(0.2)) jalaniAkar(s); if (s.cash > 50 && yes(0.2)) kuliner(s);
+  for (const q of s.people) { if (!q.alive && yes(0.05)) D.kenang(s, q, pick(r, ['ziarah', 'surat', 'cerita'] as const)); if (q.alive && q.sakit && s.cash > 9000 && s.age >= 8 && yes(0.5)) D.rawatOrang(s, q); }
   for (const i of [...s.illness]) if (s.cash > 40000) treat(s, i.id);
   const a = pick(r, SELF.filter(a => s.age >= a.min && a.cost <= Math.max(0, s.cash))); if (a && usable(s, 'diri:' + a.id)) selfAct(s, a);
 }

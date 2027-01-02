@@ -4,6 +4,7 @@ import { KERJA, RELASI, SENJA, UMUM } from './dewasa';
 import { EV_LORE } from '../lore';
 import { EV_ETNIS } from '../etnis';
 import { HARIAN } from './harian';
+import { DUKA } from './duka';
 import { GENTING } from './situasi';
 import { HUKUM, SISTEM, TERKENAL } from './khusus';
 const ada = (...k: Person['kind'][]) => (s: Life) => s.people.some(p => p.alive && k.includes(p.kind));
@@ -18,5 +19,5 @@ export function sesuaikan(e: GameEvent): GameEvent {
   if (!cek.length && (e.max ?? 200) <= batas) return e; const lama = e.if;
   return { ...e, max: Math.max((e.min ?? 0) + 5, Math.min(e.max ?? 200, batas)), if: cek.length ? s => cek.every(f => f(s)) && (!lama || lama(s)) : lama };
 }
-export const EVENTS: GameEvent[] = [...MUDA, ...HARIAN, ...RELASI, ...KERJA, ...UMUM, ...SENJA, ...TERKENAL, ...HUKUM, ...SISTEM, ...EV_LORE, ...EV_ETNIS, ...GENTING].map(sesuaikan);
+export const EVENTS: GameEvent[] = [...MUDA, ...HARIAN, ...RELASI, ...KERJA, ...UMUM, ...SENJA, ...TERKENAL, ...HUKUM, ...SISTEM, ...DUKA, ...EV_LORE, ...EV_ETNIS, ...GENTING].map(sesuaikan);
 export const EVENT_MAP = new Map(EVENTS.map(x => [x.id, x]));
