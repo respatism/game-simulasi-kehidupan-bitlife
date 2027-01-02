@@ -1,3 +1,4 @@
+import { tutupKerja } from './riwayat';
 import type { Life } from '../core/types';
 import { COUNTRIES } from '../data/world';
 import { CRIMES, GOODS, HEISTS, RANKS, ROUTES } from '../data/crimes';
@@ -25,7 +26,7 @@ export function verdict(s: Life, mult: number) {
 export function acquit(s: Life) { const t = s.crime.trial; s.crime.trial = null; if (t) { log(s, 'hukum', `Hakim membebaskanmu dari tuduhan ${t.crime.toLowerCase()}.`, 'good'); apply(s, { heat: -20 }); } }
 export function imprison(s: Life, crime: string, years: number) {
   s.crime.record.push({ crime, year: s.year, sentence: years, result: `${years} tahun penjara` }); s.crime.prison = { crime, sentence: years, served: 0, behave: 50, respect: 10, gang: false, paroleTried: 0 }; s.crime.fugitive = false; s.crime.heat = 10; s.crime.heist = null;
-  if (s.job) { log(s, 'karier', `Kamu kehilangan pekerjaan di ${s.job.company}.`, 'bad'); s.job = null; } if (s.edu.stage !== 'none') { s.edu.stage = 'none'; s.edu.dropped = !s.edu.hasSma; }
+  if (s.job) { log(s, 'karier', `Kamu kehilangan pekerjaan di ${s.job.company}.`, 'bad'); tutupKerja(s, 'Dipenjara'); } if (s.edu.stage !== 'none') { s.edu.stage = 'none'; s.edu.dropped = !s.edu.hasSma; }
   bump(s, 'dipenjara'); apply(s, { happiness: -22, stress: 15, family: -10, image: -25 }); log(s, 'hukum', `Vonis: ${years} tahun ${s.age < 18 ? 'di lembaga pembinaan anak' : 'penjara'} untuk ${crime.toLowerCase()}.`, 'big');
 }
 export function release(s: Life, why: string) { const p = s.crime.prison; s.crime.prison = null; s.crime.heat = 0; apply(s, { happiness: 22, stress: -10 }); log(s, 'hukum', `${why} Kamu menghirup udara bebas setelah ${p?.served ?? 0} tahun.`, 'big'); if (s.age >= 6 && s.age < 18 && !s.edu.hasSma) { s.edu.stage = s.age < 12 ? 'sd' : s.age < 15 ? 'smp' : 'sma'; s.edu.yearsLeft = s.age < 12 ? 12 - s.age : s.age < 15 ? 15 - s.age : 18 - s.age; } }

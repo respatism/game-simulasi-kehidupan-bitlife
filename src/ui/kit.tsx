@@ -16,7 +16,7 @@ export function Bar({ v, max = 100, label, text, mark, tone }: { v: number; max?
   return <div class={`bar ${tone ?? ''}`}><span>{label}</span><b>{text ?? Math.round(v)}</b><i role="progressbar" aria-label={label} aria-valuenow={Math.round(p)}><em style={{ width: p + '%' }} />{mark !== undefined && <u style={{ left: mark + '%' }} />}</i></div>;
 }
 /** Elemen yang sudah memakai gerakan mendatar sendiri; geseran yang dimulai di sini tidak memindahkan tab. */
-const DIAM = 'input,select,textarea,.line,.tabs,.mz';
+const DIAM = 'input,select,textarea,.line,.tabs,.mz,.gulir';
 const bisaGeser = (e: Element | null, batas: Element) => { for (; e && e !== batas; e = e.parentElement) if (e.scrollWidth > e.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(e).overflowX)) return true; return false; };
 /** Geser kiri/kanan di `area` untuk pindah tab. Gerakan tegak tetap menggulir seperti biasa. */
 export function useGeser(area: () => HTMLElement | null | undefined, keys: string[], cur: string, set: (k: string) => void) {

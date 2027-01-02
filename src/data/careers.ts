@@ -11,6 +11,7 @@ export const MAJORS: Record<string, { name: string; min: number; cost: number }>
   hukum: { name: 'Hukum', min: 58, cost: 1.2 }, pendidikan: { name: 'Pendidikan', min: 40, cost: 0.7 },
   seni: { name: 'Seni dan Desain', min: 30, cost: 1 }, komunikasi: { name: 'Komunikasi', min: 38, cost: 0.9 },
   sains: { name: 'Sains Murni', min: 65, cost: 0.9 }, politik: { name: 'Ilmu Politik', min: 45, cost: 0.9 },
+  psikologi: { name: 'Psikologi', min: 52, cost: 1 }, pertanian: { name: 'Pertanian', min: 36, cost: 0.7 }, pariwisata: { name: 'Pariwisata dan Perhotelan', min: 32, cost: 0.8 },
 };
 export const TRACKS: Track[] = [
   { id: 'kurir', name: 'Kurir dan logistik', desc: 'Pintu masuk tanpa ijazah', companies: ['KilatJaya', 'Antar Kota', 'Paket Kita'], levels: [['Kurir', 9000], ['Kurir senior', 12500], ['Koordinator rute', 18000], ['Kepala gudang', 27000], ['Manajer logistik', 46000], ['Direktur operasional', 98000]], kpis: ['Tepat waktu', 'Paket utuh', 'Rating'], stress: 5, minAge: 16 },
@@ -31,6 +32,8 @@ export const TRACKS: Track[] = [
   { id: 'model', name: 'Model', desc: 'Penampilan adalah modal', companies: ['Rupa Management', 'Agensi Lentik'], levels: [['Model katalog', 15000], ['Model runway', 38000], ['Wajah merek', 110000], ['Supermodel', 480000]], kpis: ['Penampilan', 'Pose', 'Jaringan'], stress: 7, looks: 78, minAge: 18, maxAge: 30 },
   { id: 'politik', name: 'Politik', desc: 'Dari dewan kota ke kursi presiden', companies: ['Partai Maju Bersama', 'Partai Rakyat Daulat'], levels: [['Relawan partai', 9000], ['Anggota dewan kota', 32000], ['Wali kota', 60000], ['Gubernur', 95000], ['Menteri', 140000], ['Presiden', 260000]], kpis: ['Elektabilitas', 'Program', 'Koalisi'], stress: 10, minAge: 21, smarts: 45, karma: 35, clean: true, talent: 'bicara' },
   { id: 'pilot', name: 'Penerbangan', desc: 'Melihat matahari terbit dua kali', companies: ['Cendrawasih Air', 'Lintas Awan'], levels: [['Awak kabin', 17000], ['Kopilot', 58000], ['Kapten', 135000], ['Kapten pelatih', 185000]], kpis: ['Keselamatan', 'Ketepatan', 'Layanan'], stress: 7, edu: 'd3', smarts: 50, health: 65, clean: true },
+  { id: 'wisata', name: 'Pariwisata', desc: 'Tersenyum di empat zona waktu', companies: ['Langkah Tamasya', 'Hotel Arunika', 'Jelajah Timur'], levels: [['Pemandu magang', 9500], ['Pemandu wisata', 16000], ['Kepala tur', 27000], ['Manajer hotel', 58000], ['Direktur jaringan hotel', 160000]], kpis: ['Cerita', 'Promosi', 'Kerapian'], stress: 5, edu: 'sma', minAge: 17 },
+  { id: 'teknisi', name: 'Teknisi', desc: 'Dunia berjalan karena kamu memperbaikinya', companies: ['Listrik Kota', 'Karya Mesin', 'Surya Terang'], levels: [['Magang bengkel', 10000], ['Teknisi', 19000], ['Teknisi ahli', 32000], ['Kepala teknik', 54000], ['Direktur teknik', 120000]], kpis: ['Ketepatan', 'Keselamatan', 'Kecepatan'], stress: 6, edu: 'sma', minAge: 17, health: 45 },
 ];
 export const track = (id: string) => TRACKS.find(t => t.id === id)!;
 
@@ -60,10 +63,16 @@ export const FREELANCE: Record<string, { name: string; base: number; stat: 'smar
   foto: { name: 'Fotografi', base: 1000, stat: 'looks', clients: ['pasangan pengantin', 'restoran seafood', 'klub sepeda'] },
   les: { name: 'Les privat', base: 600, stat: 'smarts', clients: ['murid yang panik', 'keluarga ekspatriat', 'calon mahasiswa'] },
   ojek: { name: 'Pengemudi daring', base: 650, stat: 'health', clients: ['penumpang subuh', 'pelanggan katering', 'turis tersesat'] },
+  video: { name: 'Penyuntingan video', base: 1200, stat: 'smarts', clients: ['band indie', 'kantor pariwisata', 'keluarga besar'] },
+  ilustrasi: { name: 'Ilustrasi', base: 950, stat: 'smarts', clients: ['penerbit buku anak', 'kafe di sudut jalan', 'perancang permainan'] },
+  terjemah: { name: 'Penerjemahan', base: 850, stat: 'smarts', clients: ['penerbit novel', 'kantor notaris', 'rumah produksi'] },
+  tukang: { name: 'Pertukangan', base: 900, stat: 'health', clients: ['tetangga lantai bawah', 'pemilik kos', 'sekolah dekat rumah'] },
+  rias: { name: 'Tata rias', base: 850, stat: 'looks', clients: ['calon pengantin', 'rombongan wisuda', 'kelompok teater'] },
+  musik: { name: 'Komposisi musik', base: 1000, stat: 'smarts', clients: ['studio gim kecil', 'sutradara muda', 'pasangan pengantin'] },
 };
 export const TIERS = [['Pemula', 0], ['Menengah', 20], ['Ahli', 55], ['Pakar', 110], ['Legenda', 200]] as const;
 
-export const BUSINESSES: Record<string, { name: string; cost: number; margin: number; vol: number; major?: string; names: string[] }> = {
+export const BUSINESSES: Record<string, { name: string; cost: number; margin: number; vol: number; major?: string; /** tidak dijual bebas; dibuka lewat jalur lain */ khusus?: boolean; names: string[] }> = {
   warung: { name: 'Warung makan', cost: 8000, margin: 0.42, vol: 0.25, names: ['Warung Bu Tini', 'Pojok Rasa', 'Dapur Kampung'] },
   kopi: { name: 'Kedai kopi', cost: 25000, margin: 0.34, vol: 0.35, names: ['Kopi Teduh', 'Seduh Pagi', 'Titik Didih'] },
   fashion: { name: 'Merek pakaian', cost: 40000, margin: 0.36, vol: 0.5, names: ['Benang Kota', 'Lurik & Co', 'Kala Senja'] },
@@ -71,5 +80,13 @@ export const BUSINESSES: Record<string, { name: string; cost: number; margin: nu
   game: { name: 'Studio game', cost: 90000, margin: 0.38, vol: 0.85, major: 'informatika', names: ['Naga Kecil Games', 'Piksel Purba'] },
   startup: { name: 'Startup teknologi', cost: 150000, margin: 0.4, vol: 1, major: 'informatika', names: ['Gerakin', 'Titipin', 'Langkah AI'] },
   hotel: { name: 'Hotel butik', cost: 600000, margin: 0.24, vol: 0.35, names: ['Hotel Senandika', 'Griya Cempaka'] },
+  laundry: { name: 'Binatu', cost: 15000, margin: 0.36, vol: 0.15, names: ['Cuci Bersih Jaya', 'Wangi Kilat'] },
+  salon: { name: 'Salon', cost: 22000, margin: 0.36, vol: 0.28, names: ['Salon Melati', 'Gunting Emas'] },
+  tani: { name: 'Kebun modern', cost: 30000, margin: 0.33, vol: 0.45, major: 'pertanian', names: ['Kebun Daun Muda', 'Tani Makmur'] },
+  toko: { name: 'Toko daring', cost: 12000, margin: 0.38, vol: 0.6, names: ['Lapak Kilat', 'Kotak Coklat'] },
+  bimbel: { name: 'Bimbingan belajar', cost: 28000, margin: 0.35, vol: 0.22, major: 'pendidikan', names: ['Bimbel Cerdas Ceria', 'Rumah Paham'] },
+  klinik: { name: 'Klinik', cost: 220000, margin: 0.3, vol: 0.2, major: 'kedokteran', names: ['Klinik Sehat Selalu', 'Klinik Harapan'] },
+  film: { name: 'Rumah produksi', cost: 130000, margin: 0.38, vol: 0.9, major: 'seni', names: ['Layar Ketiga', 'Gulung Film'] },
+  agensi: { name: 'Agensi kreatif', cost: 30000, margin: 0.4, vol: 0.4, khusus: true, names: ['Agensi Meja Panjang', 'Kolektif Siang'] },
   pabrik: { name: 'Pabrik', cost: 1500000, margin: 0.22, vol: 0.3, names: ['Pabrik Karya Baja', 'Tenun Sentosa'] },
 };

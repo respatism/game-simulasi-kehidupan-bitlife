@@ -15,7 +15,7 @@
 | `src/core/save.ts` | Slot, ekspor/impor tervalidasi, snapshot, mundur |
 | `src/data/events/*` | Event pool: `muda`, `dewasa`, `khusus` (fame, hukum, penjara, sistem) |
 | `src/data/{careers,assets,crimes,challenges,world}.ts` | Definisi karier, usaha, aset, kejahatan, misi, negara, sifat |
-| `src/systems/*` | Aturan tiap modul: `career`, `finance`, `keluarga`, `crime`, `fame`, `people`, `reaksi`, `imigrasi`, `health`, `god` |
+| `src/systems/*` | Aturan tiap modul: `career` (gabungan `sekolah`, `kantor`, `usaha`, `lepas`, `riwayat`), `finance`, `keluarga`, `crime`, `fame`, `people`, `reaksi`, `imigrasi`, `health`, `god` |
 | `src/minigame/maze.ts` | Labirin kabur; BFS menjamin selalu ada jalan keluar |
 | `src/ui/*` | Preact: store, kartu, panel, avatar SVG, efek suara |
 
@@ -106,3 +106,15 @@ Sumber: upah OECD 2025, BPS Agustus 2025 untuk Indonesia, faktor PPP dan Gini Ba
 ## Reaksi orang lain
 
 `src/data/reaksi.ts` berisi 12 aksi, 18 perasaan, dan kalimatnya. `src/systems/reaksi.ts` memilih perasaan memakai bobot dari watak, hubungan, kedekatan, suasana hati terakhir (`Person.rasa`), pengulangan, dan keadaan pemain, lalu kadang menambah buntut. Kalimat yang baru muncul di catatan dihindari. Kalimat baru cukup ditambah sebagai `aksi.rasa|teks~teks`, `watak.rasa|…`, atau `hubungan.rasa|…`.
+
+## Karier
+
+Data ada di `src/data/karier.ts`, tampilan di `src/ui/panels/karier/` (satu berkas per tab).
+
+- **Sekolah**: semua kegiatan berbagi `used.waktu` (maksimal `WAKTU` per tahun). Empat mata pelajaran memengaruhi seleksi jurusan. S1 dan S2 butuh tugas akhir 100%. Kuis adalah event manual `kuis`; urutan jawaban benar dikirim lewat `vars.bonus`.
+- **Kerja**: `kantorBaru` membuat atasan, tiga rekan, dan kondisi perusahaan. Setiap jalur wajib punya empat proyek di `PROYEK`. Akhiri pekerjaan hanya lewat `tutupKerja` agar tercatat di CV.
+- **Bisnis**: laba dihitung dari `faktorUsaha`, yang juga ditampilkan kepada pemain. Nilai milik pemain adalah `value * saham / 100`. Buat usaha hanya lewat `usahaBaru`.
+- **Freelance**: `isiPapan` mengisi pesanan tiap tahun. Kerja cepat memakai satu tenaga, kerja teliti dua.
+- **Panggung**: `doWork` menerima genre, usaha, dan judul. Piala dinilai setahun setelah karya terbit.
+- **Tren**: `arus` dihitung dari benih dan tahun, jadi tidak menggeser undian utama.
+- **Simpanan lama**: `lengkapiKarier` mengisi kolom yang belum ada dan mengembalikan `rng` seperti semula.

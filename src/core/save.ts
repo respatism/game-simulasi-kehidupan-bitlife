@@ -5,6 +5,7 @@ import { etnisDari } from '../data/etnis';
 import { rapikanRupa } from '../data/rupa';
 import { TICKERS } from '../data/assets';
 import { initMarket } from '../systems/finance';
+import { lengkapiKarier } from '../systems/career';
 
 /** Snapshot otomatis berbagi log dengan garis waktu aktif (hanya menyimpan panjangnya) agar hemat ruang. */
 export interface Snap { age: number; year: number; label: string; manual: boolean; life: Life; logLen: number }
@@ -58,6 +59,7 @@ export function conformLife(x: unknown): Life {
   l.rupa = rapikanRupa(x.rupa) ?? {}; for (const p of [...l.people, ...l.suitors, ...Object.values(l.dynasty.tree)]) if (isObj(p)) { const r = rapikanRupa(p.rupa); if (r) p.rupa = r; else delete p.rupa; } // simpanan lama: wajah dari seed
   if (!l.dynasty.tree[l.treeId]) throw new Error('Data keluarga di berkas ini rusak.');
   if (TICKERS.some(t => !Array.isArray(l.market.prices[t.id]))) initMarket(l);
+  lengkapiKarier(l);
   l.log = l.log.filter((e): e is LogEntry => isObj(e) && typeof e.text === 'string');
   return l;
 }

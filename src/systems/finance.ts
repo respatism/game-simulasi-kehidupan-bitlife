@@ -13,7 +13,7 @@ export const holdingsValue = (s: Life) => Object.entries(s.holdings).reduce((a, 
 export const propValue = (p: Property) => p.value * (0.7 + p.condition / 330);
 export const breakdown = (s: Life) => ({
   tunai: s.cash, investasi: holdingsValue(s), properti: s.props.reduce((a, p) => a + propValue(p), 0),
-  koleksi: s.items.reduce((a, i) => a + (i.checked && !i.real ? i.value * 0.05 : i.value), 0), bisnis: s.businesses.reduce((a, b) => a + b.value, 0),
+  koleksi: s.items.reduce((a, i) => a + (i.checked && !i.real ? i.value * 0.05 : i.value), 0), bisnis: s.businesses.reduce((a, b) => a + b.value * b.saham / 100, 0),
   utang: -(s.loan + s.studentLoan + s.props.reduce((a, p) => a + p.mortgage, 0) + s.businesses.reduce((a, b) => a + b.debt, 0)),
 });
 export const netWorth = (s: Life) => Object.values(breakdown(s)).reduce((a, b) => a + b, 0);
@@ -174,6 +174,6 @@ export function tukarHarta(s: Life, dari: string, ke: string) {
   const r = tukarUang(dari, ke), x = (o: object, ...ks: string[]) => { const q = o as Record<string, number>; for (const k of ks) if (q[k]) q[k] *= r; };
   x(s, 'cash', 'loan', 'studentLoan', 'pension'); x(s.count, 'cuan', 'hasilGelap');
   for (const h of Object.values(s.holdings)) h.qty *= r; for (const p of s.props) x(p, 'value', 'mortgage', 'rent'); for (const i of s.items) x(i, 'value', 'bought');
-  for (const b of s.businesses) x(b, 'value', 'debt', 'lastProfit'); for (const p of [...s.people, ...s.suitors]) x(p, 'money'); for (const d of [...s.fame.deals, ...s.fame.offers]) x(d, 'pay'); for (const w of s.fame.works) x(w, 'income');
+  for (const b of s.businesses) { x(b, 'value', 'debt', 'lastProfit'); b.laba = b.laba.map(v => v * r); } for (const g of s.freelance?.papan ?? []) x(g, 'bayar'); for (const p of [...s.people, ...s.suitors]) x(p, 'money'); for (const d of [...s.fame.deals, ...s.fame.offers]) x(d, 'pay'); for (const w of s.fame.works) x(w, 'income');
   s.worth = s.worth.map(w => Math.round(w * r)); for (const g of s.dynasty.past) x(g, 'worth'); for (const l of s.ledger) x(l, 'v'); refreshListings(s); refreshAuction(s);
 }

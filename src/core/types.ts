@@ -23,24 +23,35 @@ export interface LogEntry { age: number; year: number; cat: Cat; tone: Tone; tex
 
 export interface PendingEvent { id: string; person?: string; vars: Record<string, number | string> }
 
+/** Orang di luar lingkaran keluarga: cukup nama dan wajah. */
+export interface Tokoh { name: string; gender: Gender; seed: number; age: number }
 export interface Education {
   stage: 'none' | 'sd' | 'smp' | 'sma' | 'kuliah' | 's2' | 'vokasi' | 'paketc';
   yearsLeft: number; grades: number; popular: number; major?: string; club?: string;
   pay?: 'self' | 'loan' | 'parents' | 'scholar';
-  hasSma: boolean; dropped: boolean; degrees: { level: 'd3' | 's1' | 's2'; major: string }[];
+  hasSma: boolean; dropped: boolean; degrees: { level: 'd3' | 's1' | 's2'; major: string; pujian?: boolean }[];
+  /** nilai tiap mata pelajaran, urutan MAPEL */ mapel: number[]; guru: (Tokoh & { dekat: number; mapel: number; sifat: number }) | null;
+  sekolah: 'negeri' | 'unggulan' | 'swasta' | 'alam'; /** kedudukan di ekskul 0–100 */ klubLv: number; skripsi: number; magang: number; organ: number;
+  prestasi: { t: string; year: number }[]; sertifikat: Record<string, number>;
 }
 
 export interface Job {
   track: string; level: number; years: number; atLevel: number; salary: number;
   kpi: [number, number, number]; boss: number; bossName: string; company: string; warned: boolean; focus: number;
+  gaya: 'mentor' | 'perfeksionis' | 'santai' | 'ambisius' | 'pilihkasih'; bos: Tokoh; rekan: (Tokoh & { dekat: number; sifat: string; teman?: boolean })[];
+  ritme: number; /** kesehatan perusahaan */ sehat: number; mulai: number; proyek: { ok: number; gagal: number; terakhir: string }; tawaran: { company: string; salary: number } | null;
 }
+export interface Riwayat { t: string; c: string; a: number; b: number; k: string }
 
 export interface Business {
   id: string; type: string; name: string; value: number; quality: number; market: number;
   staff: number; age: number; lastProfit: number; manager: boolean; debt: number;
+  harga: number; upah: number; moral: number; cabang: number; /** bagian pemilik, persen */ saham: number; ipo: boolean; laba: number[]; produk: string[];
+  pesaing: { name: string; kuat: number }; mj: (Tokoh & { cakap: number; jujur: number }) | null; kabar: string;
 }
+export interface Pesanan { id: string; klien: string; t: string; bayar: number; sulit: number; langganan?: boolean }
 
-export interface Freelance { skill: string; xp: number; rating: number; jobs: number }
+export interface Freelance { skill: string; xp: number; rating: number; jobs: number; tarif: number; alat: number; papan: Pesanan[]; langganan: string[]; porto: { t: string; klien: string; bintang: number; year: number; u: string }[] }
 
 export interface Property {
   id: string; type: string; name: string; value: number; condition: number; mortgage: number;
@@ -67,9 +78,11 @@ export interface CrimeState {
 }
 
 export interface Endorsement { brand: string; pay: number; years: number; risky: boolean }
+export type JalurPanggung = 'aktor' | 'musisi' | 'kreator' | 'komika' | 'penulis';
 export interface FameState {
-  path: null | 'aktor' | 'musisi' | 'kreator'; fame: number; fans: number; skill: number; image: number;
-  works: { title: string; kind: string; year: number; quality: number; income: number }[];
+  path: null | JalurPanggung; fame: number; fans: number; skill: number; image: number;
+  works: { title: string; kind: string; year: number; quality: number; income: number; genre?: string; ulas?: string[] }[];
+  saing: (Tokoh & { fame: number; dekat: number }) | null; piala: { t: string; judul: string; year: number }[]; /** jumlah penggemar tiap tahun */ tren: number[]; genre: Record<string, number>;
   deals: Endorsement[]; offers: Endorsement[]; scandals: number; manager: boolean;
 }
 
@@ -90,7 +103,7 @@ export interface Life {
   stats: Record<StatKey, number>;
   stress: number; traits: string[]; talent: string;
   cash: number; loan: number; studentLoan: number; lifestyle: 0 | 1 | 2 | 3;
-  edu: Education; job: Job | null; jobYears: number; retired: boolean; pension: number;
+  edu: Education; job: Job | null; jobYears: number; /** keunggulan kerja yang dipilih */ perk: string[]; riwayat: Riwayat[]; retired: boolean; pension: number;
   freelance: Freelance | null; businesses: Business[];
   market: Market; holdings: Record<string, Holding>;
   props: Property[]; listings: Property[]; items: Item[]; auction: Item[];

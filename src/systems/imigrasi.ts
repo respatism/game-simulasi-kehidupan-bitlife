@@ -1,3 +1,4 @@
+import { tutupKerja } from './riwayat';
 import type { Life, Person, Tone } from '../core/types';
 import { BATAS, seblok } from '../data/perbatasan';
 import { negeriEtnis } from '../data/etnis';
@@ -93,7 +94,7 @@ export const terbaik = (s: Life, to: string) => Math.max(0, ...(Object.keys(JALU
 
 /** Pindah begitu saja; aturan perbatasan sudah diperiksa pemanggilnya. */
 export function pindahKe(s: Life, to: string, x: { bawa?: boolean; gelap?: boolean } = {}) {
-  const anak = s.age < 18, ikut = x.bawa ? rombongan(s) : [], dari = s.country; s.country = to; tukarHarta(s, dari, to); s.city = pick(s, COUNTRIES[to].cities); s.job = null; s.situasi = null; s.tiba = s.age; delete s.cooldown.rayakan;
+  const anak = s.age < 18, ikut = x.bawa ? rombongan(s) : [], dari = s.country; s.country = to; tukarHarta(s, dari, to); s.city = pick(s, COUNTRIES[to].cities); tutupKerja(s, 'Pindah negara'); s.situasi = null; s.tiba = s.age; delete s.cooldown.rayakan;
   if (!anak) s.edu.stage = 'none'; if (to === s.paspor || !x.gelap) delete s.flags.tanpaDokumen; else s.flags.tanpaDokumen = s.age;
   if (s.crime.fugitive) s.crime.heat = clamp(s.crime.heat - 45);
   for (const p of s.people) if (p.alive && !ikut.includes(p) && !(anak && ['ayah', 'ibu', 'saudara'].includes(p.kind))) p.close = clamp(p.close - (['pasangan', 'tunangan', 'anak'].includes(p.kind) ? 14 : 8));
@@ -124,7 +125,7 @@ export function jadiWarga(s: Life) {
   use(s, 'warga'); return act(s, 'umum', undefined, () => { s.cash -= 800; if (!chance(s, peluangWarga(s))) { apply(s, { happiness: -4, stress: 4 }); return { t: 'Permohonan kewarganegaraanmu belum dikabulkan.', tone: 'bad' as const }; } s.paspor = s.country; delete s.flags.tanpaDokumen; bump(s, 'warga'); apply(s, { happiness: 12, stress: -8 }); return { t: `Kamu mengucap sumpah dan resmi menjadi warga ${COUNTRIES[s.country].name}. Paspor barumu masih berbau tinta.`, tone: 'big' as const }; });
 }
 export function jalaniWamil(s: Life) {
-  use(s, 'wamil'); return act(s, 'umum', undefined, () => { s.flags.wamil = s.age; s.job = null; apply(s, { health: 6, stress: 9, happiness: -4 }); return { t: 'Rambutmu dicukur habis, sepatumu kebesaran, dan kamu hafal suara peluit pagi. Surat tanda selesai dinas kini di tanganmu.', tone: 'big' as const }; });
+  use(s, 'wamil'); return act(s, 'umum', undefined, () => { s.flags.wamil = s.age; tutupKerja(s, 'Wajib militer'); apply(s, { health: 6, stress: 9, happiness: -4 }); return { t: 'Rambutmu dicukur habis, sepatumu kebesaran, dan kamu hafal suara peluit pagi. Surat tanda selesai dinas kini di tanganmu.', tone: 'big' as const }; });
 }
 /** Keadaan negara dan status pendatang berubah tiap tahun. */
 export function imigrasiYear(s: Life) {

@@ -3,7 +3,7 @@ import { EVENTS, EVENT_MAP } from '../data/events';
 import { apply, bump, log, rollOutcome, track } from './effects';
 import { cap, chance, clamp, money, sample, weighted } from './util';
 import { label, partner, peopleYear } from '../systems/people';
-import { bizYear, careerYear, eduYear, jobTitle } from '../systems/career';
+import { bizYear, lepasYear, careerYear, eduYear, jobTitle } from '../systems/career';
 import { fameYear } from '../systems/fame';
 import { crimeYear } from '../systems/crime';
 import { healthYear } from '../systems/health';
@@ -116,7 +116,7 @@ export function ageUp(s: Life): boolean {
   peopleYear(s);
   keluargaYear(s); relasiYear(s);
   const L = [...eduYear(s), ...careerYear(s), ...bizYear(s), ...fameYear(s), ...crimeYear(s)];
-  financeYear(s, L);
+  lepasYear(s); financeYear(s, L);
   budayaYear(s);
   imigrasiYear(s);
   const cause = healthYear(s);

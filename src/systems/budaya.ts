@@ -35,7 +35,7 @@ export function kuliner(s: Life) {
   use(s, 'kuliner'); const l = lore(s);
   return act(s, null, undefined, () => { apply(s, { cash: -15, happiness: 4, stress: -3, family: 1 }); return pick(s, [`Sepiring ${l.makan} dan segelas ${l.minum}. Hari ini selesai dengan baik.`, `Kamu membawa pulang ${l.jajan} untuk seisi rumah.`, `${l.makan[0].toUpperCase() + l.makan.slice(1)} langganan keluargamu masih seenak dulu.`]); });
 }
-const POLA: Record<string, string> = { kurir: '# Ekspres', ritel: 'Toko #', kuliner: 'Restoran #', kantor: '# Group', tech: '# Digital', medis: 'RS #', hukum: 'Firma Hukum #', guru: 'Sekolah #', riset: 'Institut #', media: 'Harian #', desain: 'Studio #', keuangan: 'Bank #', atlet: '# FC', model: 'Agensi #', politik: 'Partai #', pilot: '# Air' };
+const POLA: Record<string, string> = { kurir: '# Ekspres', ritel: 'Toko #', kuliner: 'Restoran #', kantor: '# Group', tech: '# Digital', medis: 'RS #', hukum: 'Firma Hukum #', guru: 'Sekolah #', riset: 'Institut #', media: 'Harian #', desain: 'Studio #', keuangan: 'Bank #', atlet: '# FC', model: 'Agensi #', politik: 'Partai #', pilot: '# Air', wisata: '# Tours', teknisi: 'Teknik #' };
 /** Nama kantor, usaha, properti, dan merek mengikuti negara tempat tinggal. */
 export const firma = (s: Life) => pick(s, lore(s).firma);
 export const kantorLokal = (s: Life, id: string, asli: string[]) => s.country === 'id' || !POLA[id] ? pick(s, asli) : POLA[id].replace('#', firma(s));
