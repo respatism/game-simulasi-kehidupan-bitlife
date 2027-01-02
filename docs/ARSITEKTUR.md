@@ -128,3 +128,22 @@ Data ada di `src/data/duka.ts`, aturan di `src/systems/duka.ts`, cerita di `src/
 - **Reaksi**: `bobotDuka` memilih satu dari 12 reaksi. Setiap reaksi punya event `duka_<reaksi>` dengan `wafat: true`, agar tidak dibuang karena orangnya sudah tiada.
 - **Duka yang menetap**: `s.duka` memudar tiap tahun. Mati rasa tidak memudar, tetapi pecah belakangan lewat `duka_tunda`.
 - **Tidak ada yang dihapus**: teman yang renggang menjadi `kenalan`, dan yang meninggal tetap ada di `s.people` dengan `wafat`.
+
+## Bahasa
+Ada 12 bahasa: Indonesia (asli), Inggris, Mandarin, Hindi, Spanyol, Arab, Prancis, Portugis, Rusia, Jepang, Jerman, dan Korea. Judulnya disesuaikan per bahasa di `BAHASA` (`src/i18n/index.ts`), dan ikut dipakai di judul tab serta manifes (nama ikon di layar utama).
+
+**Diterjemahkan saat tampil.** State, simpanan, catatan hidup, dan tes tetap berbahasa Indonesia. Teks baru diterjemahkan ketika Preact membuat elemennya (`options.vnode`), jadi bahasa bisa diganti kapan saja dan catatan lama ikut berubah. Kode permainan cukup menulis bahasa Indonesia seperti biasa; elemen yang tidak boleh disentuh diberi `translate={false}`.
+
+`mesin.ts` mencari dengan urutan: sama persis, pola berlubang (`Usia {1}`; isi lubang diterjemahkan lagi), gabungan kalimat, lalu potongan di sekitar tanda baca. Hasil dengan huruf dikenali terbanyak yang menang. Yang tidak dikenali (nama orang) dibiarkan. Angka dan satuan (`Rp15,6 juta`) ditulis ulang dengan `Intl`.
+
+**Kamus** ada di `src/i18n/kamus/`: `kunci.json` (kalimat Indonesia) dan satu berkas sejajar per bahasa. Hanya kamus yang dipakai yang diunduh; service worker menyimpannya untuk main luring dan membawanya ke versi berikutnya.
+
+**Asal terjemahan.** Inggris ditulis tangan (`scripts/i18n/en/`). Label yang sering terlihat ditulis tangan untuk semua bahasa (`scripts/i18n/label.tsv`). Sisanya, terutama teks cerita, adalah terjemahan mesin dari naskah Inggris dengan model Firefox Translations, jadi koreksi penutur asli sangat membantu: tambahkan barisnya di `label.tsv`.
+
+**Menambah teks baru:**
+1. Tulis teksnya di kode seperti biasa. `node scripts/i18n/kumpul.mjs keluar.json` mendaftar semua teks.
+2. Tambahkan kalimatnya ke akhir kelompok `U` di `scripts/i18n/kerja.json`, dan Inggrisnya di baris yang sama di `scripts/i18n/en/U0.txt`.
+3. `node scripts/i18n/periksa.mjs scripts/i18n/kerja.json` memeriksa kesejajaran dan lubang.
+4. `node scripts/i18n/terjemah.mjs <bahasa> <folder model> <hasil.json>` untuk tiap bahasa, lalu `node scripts/i18n/rakit.mjs <folder hasil>`. Kalimat yang sudah ada di kamus tidak diterjemahkan ulang; untuk memaksanya, hapus dulu barisnya dari hasil.
+
+Teks yang belum diterjemahkan tampil dalam bahasa Indonesia, bukan galat.

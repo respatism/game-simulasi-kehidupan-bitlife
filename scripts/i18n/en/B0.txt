@@ -1,0 +1,1785 @@
+#0
+Business and Management
+Computer Science
+Engineering
+Medicine
+Law
+Education
+Art and Design
+Communication
+Pure Science
+Political Science
+Psychology
+Agriculture
+Tourism and Hospitality
+Courier and logistics
+An entry without a diploma
+KilatJaya
+Antar Kota
+Paket Kita
+Courier
+Senior courier
+#20
+Route coordinator
+Warehouse chief
+Logistics manager
+Director of operations
+On time
+Intact packages
+Rating
+Retail
+From cashier to regional head
+Sinar Store
+MartKita
+Serba Ada
+Cashier
+Senior shop assistant
+Store supervisor
+Store manager
+Regional manager
+Retail director
+Sales
+Service
+#40
+Stock
+Professional kitchen
+Hot, fast, and full of shouting
+Mbak Rum's Kitchen
+Pelataran Restaurant
+Hotel Arunika
+Dishwasher
+Cook
+Line cook
+Sous chef
+Head chef
+Starred chef
+Taste
+Speed
+Cleanliness
+Police
+Clean record required
+City Police
+Patrol officer
+Junior detective
+#60
+Detective
+Unit chief
+Chief of police
+Cases solved
+Discipline
+Public trust
+Military
+Iron discipline, real risk
+Army
+Navy
+Air Force
+Private
+Sergeant
+Lieutenant
+Major
+Colonel
+General
+Physique
+Leadership
+Corporate
+#80
+From staff to the CEO's chair
+Nusantara Group
+Cakra Holdings
+Bumi Raya
+Administrative staff
+Analyst
+Assistant manager
+Manager
+Vice president
+CEO
+Targets
+Reports
+Teamwork
+Technology
+Big salary, releases on Friday night
+Kodekita
+Piksel Labs
+Junior programmer
+Programmer
+Senior programmer
+#100
+Tech lead
+VP of Engineering
+CTO
+Releases
+Code quality
+Collaboration
+Doctor
+Requires a degree in Medicine
+Harapan Hospital
+Kasih Bunda Hospital
+City General Hospital
+Intern doctor
+General practitioner
+Specialist doctor
+Head of department
+Hospital director
+Safety
+Patient satisfaction
+Duty hours
+Requires a degree in Law
+#120
+Adil & Partners
+Sabda Law Office
+Paralegal
+Junior lawyer
+Lawyer
+Law partner
+Senior law partner
+Cases won
+Billable hours
+Clients
+Calm salary, karma goes up
+Tunas Bangsa Elementary School
+State High School 5
+City University
+Temporary teacher
+Permanent teacher
+Vice principal
+Principal
+Head of the education office
+Student grades
+#140
+Preparation
+Patience
+Research and academia
+Requires a master's degree
+Nalar Institute
+Cakrawala Lab
+Research assistant
+Researcher
+Lead researcher
+Professor
+World award winner
+Publications
+Grants
+Methods
+Journalism
+Close to the spotlight
+Fajar Daily
+Kabar Kini
+Lensa TV
+Intern reporter
+#160
+Reporter
+Editor
+News anchor
+Editor in chief
+Exclusives
+Accuracy
+Deadlines
+Design and architecture
+The portfolio speaks
+Garis Studio
+Ruang Bureau
+Junior designer
+Designer
+Senior designer
+Creative director
+Owner of a famous studio
+Portfolio
+Originality
+Banking and investment
+High bonus, little sleep
+#180
+Tiga Roda Securities
+Bank teller
+Credit analyst
+Investment manager
+Branch director
+Managing partner
+Returns
+Risk
+Customers
+Professional athlete
+Early retirement, high peak
+Garuda FC
+Samudra Club
+National Training Center
+Academy player
+Substitute player
+Starting player
+Club star
+Legend
+Mentality
+#200
+Model
+Your looks are your capital
+Rupa Management
+Lentik Agency
+Catalog model
+Runway model
+Face of the brand
+Supermodel
+Looks
+Pose
+Network
+Politics
+From the city council to the presidency
+Forward Together Party
+People's Sovereignty Party
+Party volunteer
+City council member
+Mayor
+Governor
+Minister
+#220
+President
+Electability
+Programs
+Coalition
+Aviation
+See the sunrise twice
+Cendrawasih Air
+Lintas Awan
+Cabin crew
+Co-pilot
+Captain
+Training captain
+Precision
+Tourism
+Smiling in four time zones
+Langkah Tours
+Jelajah Timur
+Trainee guide
+Tour guide
+Head of tours
+#240
+Hotel manager
+Hotel chain director
+Storytelling
+Promotion
+Neatness
+Technician
+The world runs because you fix it
+City Electric
+Karya Machines
+Surya Terang
+Workshop trainee
+Expert technician
+Chief engineer
+Technical director
+Age {1}+
+Maximum age {1}
+High school diploma
+High school diploma
+Vocational diploma
+Bachelor's degree
+#260
+Master's degree
+Major in {1}
+Major
+Smarts {1}+
+Looks {1}+
+Health {1}+
+Karma {1}+
+Clean record
+Graphic design
+a new coffee shop
+a festival committee
+a local shoe brand
+Writing
+a travel magazine
+a finance startup
+a public figure who wants a memoir
+Programming
+an online store
+a dental clinic
+a logistics company
+#280
+Photography
+a bride and groom
+a seafood restaurant
+a bicycle club
+Private tutoring
+a panicking student
+an expat family
+a future university student
+Ride-hailing driver
+early morning passengers
+catering customers
+lost tourists
+Video editing
+an indie band
+a tourism office
+a big family
+Illustration
+a children's book publisher
+a café on the corner
+a game designer
+#300
+Translation
+a novel publisher
+a notary's office
+a production house
+Carpentry
+the neighbor downstairs
+a boarding house owner
+a school near home
+Makeup
+a bride-to-be
+a graduation group
+a theater group
+Music composition
+a small game studio
+a young film director
+Beginner
+Intermediate
+Expert
+Master
+Small eatery
+#320
+Bu Tini's Eatery
+Pojok Rasa
+Village Kitchen
+Coffee shop
+Kopi Teduh
+Seduh Pagi
+Titik Didih
+Clothing brand
+Benang Kota
+Lurik & Co
+Kala Senja
+Auto repair shop
+Roda Jaya Garage
+Mesin Prima
+Game studio
+Naga Kecil Games
+Piksel Purba
+Tech startup
+Gerakin
+Titipin
+#340
+Langkah AI
+Boutique hotel
+Hotel Senandika
+Griya Cempaka
+Laundry
+Cuci Bersih Jaya
+Wangi Kilat
+Salon
+Salon Melati
+Gunting Emas
+Modern farm
+Young Leaf Farm
+Tani Makmur
+Online store
+Lapak Kilat
+Kotak Coklat
+Tutoring center
+Cerdas Ceria Tutoring
+Rumah Paham
+Clinic
+#360
+Always Healthy Clinic
+Harapan Clinic
+Production house
+Layar Ketiga
+Gulung Film
+Creative agency
+Meja Panjang Agency
+Kolektif Siang
+Factory
+Karya Baja Factory
+Tenun Sentosa
+heart disease
+{n} has to stop on every third step of the stairs.
+{n} says it while pouring a drink, as if talking about the weather.
+{n} now counts the sugar in every spoon.
+kidney failure
+The schedule of {n} is now set by a dialysis machine.
+lung disease
+The cough of {n} can be heard from the house next door.
+Yesterday {n} called you by someone else's name, then smiled as if nothing had happened.
+#380
+The hands of {n} shake while holding a cup. {n} calls it "dancing".
+{n} is tired all the time, and tired of explaining it.
+a severe infection
+The fever of {n} does not go down for nine days.
+a motorcycle accident on a slippery road
+a car accident on the highway
+being hit by a car while crossing the street
+a bus accident on the way home
+a slip in the bathroom
+a fall from a ladder while changing a light bulb
+a fall from the roof while fixing an antenna
+an electric shock while taking a television apart
+a lightning strike while rescuing the laundry
+being swept away by the current while swimming
+a fall while climbing a mountain
+a house fire
+a billboard knocked down by the wind
+saving a child from drowning in the river
+running into the street to save a cat
+a ship sinking in the middle of a storm
+#400
+an allergic reaction that came too fast
+a work accident
+a landslide in the mine
+a storm at sea
+a mission on the front line that never ended
+an accident on a road taken every day
+an attack that hit the city
+the epidemic that swept the country
+a heart attack
+a burst blood vessel in the brain
+cardiac arrest during sleep
+{n} fell asleep in the porch chair with the radio still on, and never woke up.
+{n} passed away during sleep. The glasses were still neatly folded on top of a book.
+{n} finished dinner, praised the cooking, and passed away just before dawn.
+The bedroom light of {n} stayed on until noon. That is how people knew.
+{n} left peacefully, like someone who had finished packing.
+After a long fight against {sakit}, {n} let go just before morning.
+The machine beside the bed of {n} finally went silent. A nurse opened the window.
+{n} lost to {sakit}, but never once looked defeated.
+The hospital called at three in the morning. You knew before you answered.
+#420
+The call is short. {n} died from {sebab}.
+An unknown number calls three times. You answer the fourth call: {n} died from {sebab}.
+That morning {n} said goodbye as usual. In the evening an officer stood at the door. The cause: {sebab}.
+It all happened in seconds. {n} died from {sebab}.
+Yesterday {n} was still joking. Today {n} is gone. The cause: {sebab}.
+{n} was telling a story, stopped in the middle of a sentence, and never finished it. The doctor calls it {sebab}.
+There were no signs at all. {n} died from {sebab}.
+You find out from someone else's post: {n} died from {sebab}.
+Someone at {warung} mentions it in passing. "{n}? Oh, you haven't heard?" The cause: {sebab}.
+The news comes two weeks late: {n} died from {sebab}.
+The guard calls you into a small room and closes the door gently. {n} died from {sebab}.
+The news comes in a letter already opened by the guards. {n} died from {sebab}.
+A call from your home country comes at the wrong hour. {n} died from {sebab}, thousands of kilometers from where you stand.
+Your phone screen is full of crying faces in front of the old house. {n} died from {sebab}.
+This house is still full of {n}'s things. A jacket on the hook, a voice in the voicemail. Now it is your turn to carry on.
+Everyone shakes your hand and says you look like {n}. You don't know what to answer.
+Shattered
+Sad
+At peace
+Crushed by regret
+#440
+Numb
+Angry
+Relieved, and guilty about it
+Feeling nothing
+Satisfied
+Smiling through tears
+Missing a rival
+Doesn't understand yet
+The floor feels far away. Someone calls your name again and again.
+You keep holding the phone long after the call has ended.
+The world keeps going, and it feels like an insult.
+Nobody will ask whether you have eaten anymore.
+All your life you were someone's child. This morning it feels as if the ground was pulled away from under your feet.
+You look for the number to ask what to do. Then you remember.
+You always heard the footsteps before the voice. Now the hallway is silent.
+There is no word for a parent who loses a child. You have looked for it.
+You leave the bedroom exactly as it was that morning.
+You wake up and leave room on the other side of the bed.
+Two toothbrushes in the same glass. You can't bring yourself to move them.
+Nobody else remembered your childhood from the same side.
+#460
+All your shared jokes now have only one person who understands them.
+You cry for a moment in the bathroom, wash your face, and come back out.
+There is an empty space where there used to be someone.
+You read your last conversation again. It was about getting a ride.
+You smell home cooking in a kitchen where nothing is on the stove.
+The old wristwatch is still ticking on your desk.
+It ended long ago, but part of your youth is gone too.
+You had already said everything that needed to be said. Your tears fall, but your breathing is calm.
+It was a full life and a painless end. You hope to be that lucky.
+You have been grieving little by little for a long time. Today you only have to let go.
+You were sure you would not care. Then your knees give way.
+It turns out you were always waiting for one of you to apologize first. Now there is nothing left to wait for.
+Every cruel word you ever said comes back to you tonight, one by one.
+For years you called her your enemy. Tonight you call her Mom, out loud, in an empty room.
+You were angry at her all your life, and only tonight do you learn that anger was another form of longing.
+You always said you didn't need a father. Then you smell his jacket and can't stand up.
+You were both stubborn. Now there is only one of you left.
+You fought about something you don't even remember.
+You always thought there was still time to fix it.
+The photo is still in the bottom drawer. You always said you forgot to throw it away.
+#480
+You hated with such dedication. It turns out only love can be that dedicated.
+You always said "let's have coffee sometime". There is no more sometime.
+You nod, say thank you, and wash the dishes. You wait for the sadness to come. It doesn't.
+You take care of everything neatly. People praise your strength. You feel nothing at all, and that is frightening.
+Everything feels like watching a movie about someone else.
+You are angry at the road, at the weather, at fate, and most of all at being left behind.
+You throw a glass. It doesn't help. You throw another one.
+Everyone says this is fate. You want to slam the door in their faces.
+Why was nothing said from the beginning? Why did nobody see it?
+The first thing you feel is relief. The second is shame about it.
+For the first time in years, there is no phone call to be afraid of.
+The pain is over. And you no longer have to pretend to be strong in the hospital corridor.
+You wait for something to appear in your chest. The only thing that appears is hunger.
+You read the news twice, lock your phone, and go back to work.
+People with red eyes shake your hand. You try to look appropriate.
+She gave birth to you, and that is all you had. You search for a feeling of loss, and find a room that has been empty for a long time.
+People call him your father. To you he is a name on a form.
+You had almost forgotten your old hatred.
+You won't say it out loud, but you buy ice cream that day.
+You smile before you can stop yourself.
+#500
+You remember the worst joke of them all, and laugh in the middle of your tears.
+The instructions were clear: nobody wears black at the funeral. Of course.
+Everyone cries until someone tells the story about the goat.
+Without a rival, your victories have lost their audience.
+For years you woke up early to win this rivalry. What will you wake up for tomorrow?
+Everyone wears dark clothes and speaks softly. You ask when {n} is coming home.
+You save half of your cookie for {n}. Nobody has the heart to explain.
+You think {n} is playing hide and seek, and is very good at hiding.
+a box with every photo and newspaper clipping about you, sorted by year
+a letter that starts with "Sorry" and was never sent
+a small savings book in your name, filled a little every month for years
+a phone with twelve messages for you that were never sent
+your birthday presents, neatly wrapped, one for every year you did not speak
+a recipe book with one ingredient crossed out and a note: "don't trust the measurements"
+a sewing box with buttons from all your childhood clothes
+a shawl that still smells like home
+a watch that always runs four minutes late
+a toolbox with a handwritten label on every drawer
+an old radio that only picks up one station
+the marbles you used to fight over
+#520
+a photo of the two of you with the same missing teeth
+a crayon drawing titled "my family"
+a pair of small shoes with laces that were never tied right
+a ring in a small bowl near the sink
+the last shopping list, with your favorite food at the top
+the jacket you always fought over when it was cold
+a tape of the two of you singing out of tune
+a written bet that you have now officially won
+a book you once lent, with a bookmark on the last page
+an old photo of the two of you, with your face circled in red marker
+a fake will that leaves you "all my debts"
+a list of jokes to be read at the funeral
+a notebook with the names of people who received help, without any amounts
+a scrap of paper: "You will be fine. I checked."
+a diary. There was so much left to say
+a safe that, once opened, contains the key to another safe
+Your mother still prepares two cups every morning.
+Your mother now sleeps with the light on.
+Your mother talks to the empty chair at the dinner table.
+Your father learns to cook rice at his age, and cries when he succeeds.
+#540
+Your father sits in the parked car for an hour.
+Your father still buys flowers every Friday.
+The two of you grieve in different ways, in the same house.
+This year you can say {n}'s name without your voice shaking.
+You laugh while remembering {n}, and only notice it later.
+You dream about {n}. You talk about little things, and you wake up calm.
+{n}'s favorite song plays on the radio. This time you don't turn it off.
+{N} is declared cured and celebrates by eating everything the doctor has forbidden.
+{n}'s latest test results are clear. You read them three times together.
+{N} walks home from the hospital, just to prove it is possible.
+Everything was decided in the living room while you slept: from now on you live with {n}.
+{N} arrives with an empty suitcase. "This is for your things," says a soft voice.
+Visit the grave
+You pull the weeds and tell {n} about your year.
+You bring {n}'s favorite, {jajan}, and eat half of it.
+It starts to rain when you arrive. You hold the umbrella over the headstone, not over yourself.
+There are fresh flowers that are not from you. You are glad that someone else remembers {n}.
+You stand there for five minutes, read the dates, and go home.
+You come because you feel you have to. The wind is cold.
+Write a letter
+#560
+You write three pages to {n}, then keep them inside a favorite book.
+Your letter is only one line, but it takes you all night to write.
+You write down all the family news. {N} would want to know.
+You write "Hello", then stare at the paper until your coffee is cold.
+Tell the story
+You tell the family about {n}'s most embarrassing moment. Everyone laughs until they cry.
+You imitate the way {n} used to sneeze. For one second, {n} is in the room.
+You learn from someone else that {n} once won a dance competition.
+Someone asks what {n} was like. You make up the answer.
+The cemetery keeper asks your name, then nods. "I heard about you often," says the keeper.
+An old neighbor comes up to you. "Your photo stayed in that wallet until the end."
+Strangely, your day feels incomplete without bad news about this person.
+You say you don't care anymore, but you still know that daily schedule by heart.
+You are still angry. Nobody stays angry this long at someone who means nothing.
+That name always makes you go quiet for one second longer.
+With a goodbye tomorrow, you might only notice the day after.
+To you, this is more of a name than a person.
+It is hard to imagine life without this person.
+There are many things that only the two of you understand.
+You are close, but your story is still new.
+#580
+There is affection there, even if it is rarely spoken.
+Your relationship is ordinary, and sometimes that is enough.
+home cooking
+their family's cooking
+family traditions
+Honest and hardworking
+That is enough.
+Your kitchen smells of {1} all afternoon.
+"{1}," your parents say. {2}
+You cook {1} and the house feels full again.
+You hear yourself say, "{1}." Exactly like your parents used to.
+A recipe without measurements
+{n} finally teaches you how to cook {akar_makan}. "The measurements? Just enough."
+Take notes secretly
+"Just enough" turns out to be three spoons and one prayer.
+Use your feelings
+The first attempt is too salty. It gets eaten to the last bite anyway.
+Add your own idea
+A moment of silence. Then the plate comes back for more.
+Culture day
+#600
+Every student is asked to bring something from home. You choose a story about your {etnis} family.
+Demonstrate: {akar_tradisi}
+Two nervous minutes, then the whole class joins in.
+Bring {akar_makan}
+It is gone before the bell. Your teacher asks for the recipe.
+Trade stories with your deskmate
+Your families are very different, and equally talkative.
+The lost word
+{n} uses an old word you don't understand. "There is no translation," says {n}.
+Ask to be taught
+You make a list together: one word every Sunday.
+Record the voice
+Years from now, that recording will be priceless.
+Make up your own meaning
+There is laughter, then coughing, then agreement with your meaning.
+The album in the bottom drawer
+You find a photo of your great-grandparent. The eyes are exactly yours.
+Find out the name
+The name has a meaning: {pegangan}. At least that is how this life is remembered.
+Display it in the living room
+#620
+Every guest asks, and every time the story gets longer.
+Copy the pose
+Two photos side by side, a century apart.
+Two kitchens
+Your family is {etnis}, the family of {n} is {etnis_n}. This holiday you have to choose where to eat.
+Cook {akar_makan} and {akar_makan_n}
+The table is packed. Both mothers exchange recipes.
+Visit the other family first
+You are welcomed like their own child, scolding included.
+Create your own tradition
+Pajamas, leftover cake, and old movies. Perfect.
+Where do we come from?
+{n} comes home with a school assignment: draw your family tree.
+Tell everything
+There isn't enough paper. You tape on three more sheets.
+Do it together: {akar_tradisi}
+Now your child knows it, by hand.
+Call the grandparents
+The three-minute call turns into two hours.
+Almost lost
+#640
+In {kota}, only a few people still keep your family's tradition: {akar_tradisi}.
+Open a class for children
+Two children in the first week. Twenty by the third month.
+Write the story and post it
+Someone on another continent replies: "My grandmother did that too."
+Just keep doing it at home
+"{pegangan}." You teach it without many words.
+Science
+Language
+Art
+Sports
+Choir festival
+Student futsal league
+Interschool basketball tournament
+Student drama festival
+Science olympiad
+Robot contest
+Jamboree
+Writing contest
+Debate championship
+#660
+Band festival
+Core member
+Board member
+President
+Public school
+Balanced and affordable
+Top school
+Grades and smarts rise fast, and so does the pressure
+Elite private school
+Full facilities and a wide social circle, at a high cost
+Nature school
+Happy, healthy, and little homework
+strict but fair
+likes to joke
+knows every student by name
+always carries a coffee flask
+never late
+The largest planet in the solar system?
+Jupiter
+Saturn
+#680
+Earth
+What is 7 × 8?
+Which animal breathes with gills?
+Fish
+Whale
+Adult frog
+How many sides does a hexagon have?
+Six
+Five
+Eight
+The capital of Japan?
+Tokyo
+Osaka
+Kyoto
+By what process do plants make food?
+Photosynthesis
+Fermentation
+Evaporation
+The largest continent?
+Asia
+#700
+Africa
+America
+How many minutes are in two and a half hours?
+At what temperature does water boil at sea level?
+The fastest land animal?
+Cheetah
+Lion
+Horse
+What is half of a half?
+A quarter
+One
+An eighth
+How many legs does an insect have?
+Four
+The chemical symbol for gold?
+Au
+Ag
+Fe
+The square root of 144?
+The most common gas in the air?
+#720
+Nitrogen
+Oxygen
+Carbon dioxide
+Which organ pumps blood?
+Heart
+Lungs
+Liver
+The sum of the angles in a triangle?
+The longest river in Africa?
+Nile
+Congo
+Niger
+Which part of the cell stores DNA?
+Nucleus
+Membrane
+Vacuole
+What percentage of 120 is 30?
+In which layer of the atmosphere does weather happen?
+Troposphere
+Stratosphere
+#740
+Mesosphere
+The largest ocean in the world?
+Pacific
+Atlantic
+Indian
+The prime number after 13?
+Where is the longest human bone?
+Thigh
+Arm
+Calf
+The derivative of x²?
+The pH of a neutral solution?
+The SI unit of force?
+Newton
+Joule
+Watt
+Who wrote "Romeo and Juliet"?
+Shakespeare
+Dickens
+Tolstoy
+#760
+The value of sin 30°?
+In what year did the French Revolution begin?
+Which organelle produces the cell's energy?
+Mitochondria
+Ribosome
+Lysosome
+Demand rises, supply stays the same. What does the price tend to do?
+Go up
+Go down
+Stay the same
+Which particle has a negative charge?
+Electron
+Proton
+Neutron
+The base-10 logarithm of 1000?
+Who formulated the theory of evolution by natural selection?
+Darwin
+Mendel
+Pasteur
+The universal donor blood type?
+#780
+AB
+What does a high correlation mean?
+Not necessarily cause and effect
+Definitely cause and effect
+The data is wrong
+The notation for binary search?
+O(log n)
+What is the cost of the option you gave up called?
+Opportunity cost
+Fixed cost
+Sunk cost
+A p-value of 0.03 with a threshold of 0.05 means?
+Significant
+Not significant
+A miscalculation
+What is the second law of thermodynamics about?
+Entropy
+Gravity
+Momentum
+What does inflation mean?
+#800
+General prices rise
+Wages fall
+Taxes rise
+Which philosopher said "I think, therefore I am"?
+Descartes
+Plato
+Kant
+The integral of 2x?
+What is quoting without naming the source called?
+Plagiarism
+Paraphrase
+Annotation
+The business model "free first, pay for more"?
+Freemium
+Franchise
+Monopoly
+Foreign language
+Public speaking
+Bookkeeping and taxes
+Applied programming
+#820
+Camera and editing
+Product design
+Cook's certificate
+First aid
+Welding, electricity, and machines
+Tidy up the daily route
+Your route saves forty minutes a day.
+Your new route goes through the market. Every day.
+Deliver antiques
+The vase arrives in one piece, and only then do you dare to breathe.
+The vase is now a puzzle.
+The year-end shopping season
+Two thousand packages, zero complaints.
+The warehouse is full, and your phone even more so.
+Open a route to a remote island
+The islanders name their dock after you.
+The waves beat your schedule by a wide margin.
+Rearrange the front shelf
+The chocolate near the cashier sells like crazy.
+Nobody can find the soap for a week.
+#840
+Loyalty program
+Grandmothers now compete to collect stamps.
+The cards are always left at home.
+Midnight sale
+The line is endless, and the cashiers smile tiredly.
+Two people fight over a rice cooker.
+Open a flagship store
+Your flagship store is copied across the whole region.
+The store is grand, quiet, and expensive.
+A new breakfast menu
+Your porridge sells out before nine o'clock.
+Only the kitchen cat likes it.
+Cater a wedding party
+Three hundred plates go out on time.
+The soup spills right next to the wedding cake.
+Surprise hygiene inspection
+The inspector photographs your kitchen as a good example.
+The inspector finds something behind the fridge.
+Invite a food critic
+"I cried at the third bite," says the review.
+#860
+The review is one word: "Salty."
+Patrol a rough neighborhood
+People start to dare to leave their porch lights on.
+The residents think you are lost.
+Stop illegal street racing
+The streets are quiet again by eleven at night.
+They are faster. Much faster.
+A string of thefts
+The clue turns out to be cookie crumbs.
+You catch the wrong person and apologize.
+Break up a fraud network
+Thirty victims get their money back.
+They moved out the day before the raid.
+Joint physical training
+Your platoon finishes first, singing.
+Your platoon takes the wrong road and finds a food stall.
+Train new recruits
+Those kids now march like one person.
+They are more afraid of the mud than of you.
+Flood evacuation
+#880
+A hundred residents are saved, including a goat.
+Your rubber boat springs a leak halfway.
+Peace mission
+Two villages shake hands in front of you.
+You come home with wounds and many questions.
+Tidy up the monthly report
+For the first time, people read it to the end.
+The numbers are right, the columns are swapped.
+Cut office costs
+You find a subscription nobody ever used.
+You cut the coffee budget. The office is in mourning.
+Merge two divisions
+They stop copying the boss on every email to each other.
+Now there are three divisions.
+Win a giant client
+That signature makes it into the business magazines.
+They choose the competitor, then send flowers.
+Fix old bugs
+That six-year-old bug is finally gone.
+You fix one, three more are born.
+#900
+A new search feature
+People finally find what they are looking for.
+Every search ends on the help page.
+Move the servers without downtime
+Nobody notices anything. That is the victory.
+Down for three hours, right during the sale.
+Build a product from zero
+The launch passes one million users.
+The launch is attended by your own team.
+Free health post
+The line is long, the thank-yous are longer.
+Heavy rain, and the wrong medicine was delivered.
+Cut the emergency room waiting time
+The waiting time drops by half.
+The queue display breaks on the first day.
+A rare operation
+Nine hours, then the line on the monitor is steady.
+The patient survives, but needs another operation.
+Test a new therapy
+The results are published in an international journal.
+#920
+The results are the same as the placebo.
+Free legal aid
+A grandmother keeps her house.
+The file is missing one stamp.
+Draft a complicated contract
+Not a single loophole is left.
+There is one loophole. They find it.
+Class action lawsuit
+Four hundred residents win with you.
+The hearing is postponed for the seventh time.
+Defend the most watched case
+The gavel falls, and the courtroom roars.
+The media cuts your sentence into a bad headline.
+Classroom reading corner
+The books are worn out from being borrowed so often.
+The reading corner becomes a sleeping corner.
+Extra classes
+The child who was always silent now raises a hand.
+Only you and the fan show up.
+Prepare the olympiad team
+#940
+Two medals come home on the school bus.
+They lose, then ask to practice again.
+Turn around a struggling school
+This year, every student graduates.
+The roof leaks faster than your plan.
+Repeat an old experiment
+The result is the same. Science is relieved.
+The result is different, and nobody knows why.
+Write a grant proposal
+The money comes through, handshake included.
+Rejected because of the wrong margin size.
+Publish in a major journal
+Your paper is cited hundreds of times.
+Reviewer number two hates it.
+Chase a breakthrough
+Your name is now the name of an effect.
+The equipment has a small explosion. Very small.
+Report from the morning market
+That chili seller is now your favorite source.
+The recording is drowned out by chickens.
+#960
+Fact-check the election
+Three hoaxes fall before lunch.
+Your correction needs a correction.
+Live broadcast from a storm
+You report while leaning at 45 degrees, and everyone watches.
+Your umbrella flies away with the microphone.
+A major investigation
+Two officials resign after your report.
+Your source disappears, the lawyers don't.
+Refresh an old logo
+The client is moved to tears.
+The client asks for a bigger logo.
+Design a small park
+The children know right away where to run.
+The bench faces a wall.
+Exhibit your work
+Your work is photographed more than the food.
+The lights go out on opening night.
+Win a building design contest
+The city skyline now has your signature.
+#980
+The jury picks the egg-shaped one.
+Educate new customers
+The line for questions is now longer than the line for cash.
+They only came for the calendar.
+Clean up bad loans
+You find a peaceful solution for everyone.
+Everyone blocks your number.
+Manage a pension fund
+Thousands of teachers sleep better.
+The market falls on your first day.
+Bet against the market
+Everyone laughs at you, then calls to ask for advice.
+The market doesn't care about your beliefs.
+Extra morning training
+Your breath now lasts longer than the whistle.
+Your hamstring protests loudly.
+A friendly match
+Your beautiful goal is replayed all night.
+Your beautiful goal goes into your own net.
+Qualifying round
+#1000
+You win in the last minute.
+You go home earlier than planned.
+Championship final
+The trophy is heavier than you expected.
+You watch someone else lift it.
+Catalog photo shoot
+Every photo is used, including the one where you sneeze.
+The light catches the wrong side.
+Walk at fashion week
+Your walk becomes the talk of the town.
+Your heel gives up first.
+A global brand campaign
+Your face is twelve stories tall.
+They replace your face with a dog.
+Special edition magazine cover
+The issue sells out in a day.
+The headline covers your face.
+Listen to residents' complaints
+That pothole is finally filled.
+The complaints are long, and your pen runs out.
+#1020
+Open debate
+One of your sentences becomes a sticker everywhere.
+Your microphone is still on while you complain.
+Build a coalition
+Two rival camps sit at the same table.
+They unite, against you.
+A major reform
+The law passes by one vote.
+The law fails by one vote.
+Morning tourist route
+The passengers applaud when you land.
+The passengers' coffee lands first.
+Emergency simulator
+You pass without a single mistake.
+You hit the tower. Virtually, luckily.
+Fly through a storm
+Two hundred people hug you on the way out.
+You turn back and arrive six hours late.
+Open an intercontinental route
+The first flight arrives two minutes early.
+#1040
+Everyone's suitcases go on holiday in another country.
+Old town walking tour
+They forget lunch because of your stories.
+Half the group disappears into a souvenir shop.
+A group of seventy people
+Your count is right from beginning to end.
+Your count is one short. Someone is asleep on the bus.
+Regional culture festival
+Those village dancers are now invited abroad.
+The stage collapses, slowly.
+Bring a tourist village to life
+The homestays are full until next year.
+The first visitor complains about the crickets.
+Routine machine maintenance
+The machine now purrs like a cat.
+There is one bolt left over. Where is it from?
+Fix a stuck elevator
+The residents of the twentieth floor cheer.
+The elevator now stops between floors.
+Install solar panels in a village
+#1060
+That night, a whole village lights up.
+The clouds come and stay for two weeks.
+Save the power plant
+The city never knows how close it came to total darkness.
+The city knows. It is dark for five hours.
+Mentor
+Loves to guide people. KPI focus rises faster.
+Perfectionist
+Successful projects are highly valued, failures are well remembered.
+Relaxed
+Less stress, but promotions are often forgotten.
+Ambitious
+Demands more, promotes faster.
+Plays favorites
+Closeness matters more than numbers.
+Friendly
+Gossip
+Quiet
+Senior
+Genius
+#1080
+Just enough
+Low stress, slow KPI
+Normal
+Balanced
+Overtime
+Fast KPI, heavy stress, the family is waiting
+Efficient
+KPI focus is 20% stronger
+Extra energy
++1 focus point every year
+Nerves of steel
+Work stress drops by 30%
+Negotiator
+Raises are easier to get and bigger
+Wide network
+Applications +10%, more offers from other companies
+Strategist
+Project chance +12%
+Natural leader
+Promotion chance +10%
+#1100
+Team builder
+Coworkers become friends faster
+Cheap
+Crowded, thin profit
+Fair
+Premium
+Big profit if quality is above 60
+Thrifty
+Profit rises, morale falls
+Standard
+Morale stays stable
+Generous
+Profit falls, morale and quality hold
+Smoky grilled rice
+Seven-level chili sauce
+Meal set for two
+Burnt sugar milk coffee
+Orange cold brew
+Coffee brewing class
+Recycled jackets
+#1120
+Vintage fabric collection
+Everyday sandals
+Home repair service
+Electric conversion
+Steam car wash
+Space farming game
+Night market horror game
+Cooperative cooking game
+Scheduling assistant
+Shared wallet
+Parking map
+Rooftop room
+Breakfast in the garden
+Honeymoon package
+Eco-friendly line
+Automatic machines
+Refill packaging
+Two-hour express wash
+Shoe specialist
+Pickup and delivery
+#1140
+Natural hair care
+Signature haircut
+Bridal package
+Hydroponic vegetables
+Fruit-picking tours
+Farm honey
+Monthly subscription
+Live-stream sales
+Fast warehouse
+Entrance exam class
+Evening class
+Video lessons
+Mobile checkups
+Dental clinic
+Remote consultation
+Short series
+Ocean documentary
+Children's animation
+Complete branding package
+Video division
+#1160
+Partner training
+In high demand
+Rising
+Stable
+Falling
+Little interest
+Sale
+Market price
+Expensive
+Basic
+Decent
+Professional
+World-class
+New logo
+Holiday edition packaging
+Event poster
+Brand guidelines
+Long article
+Speech script
+Family memoir
+#1180
+Website content
+Store website
+Queue app
+Old system repair
+Sales dashboard
+Wedding photos
+Menu photos
+Family portrait
+Event documentation
+Exam preparation
+Math tutoring
+Language tutoring
+Holiday class
+Ride to the airport
+Catering delivery
+School run
+All-day city tour
+Profile video
+Music video
+Short ad
+#1200
+Family film
+Children's book
+Mascot
+Wall mural
+Card game
+Novel translation
+Film subtitles
+Official documents
+Event interpreting
+Leaking roof
+New kitchen
+Iron fence
+Extra room
+Bridal makeup
+Graduation makeup
+Stage makeup
+Makeup class
+Background music
+Theme song
+Wedding arrangement
+#1220
+Game sound effects
+"I thought this was a sample. It was the final result."
+"Even my dog is disappointed."
+"Finished. That's all I can say."
+"Slow to reply, quick to bill."
+"Not bad. Worth the price."
+"There is a typo in a very visible place."
+"Neat and on time."
+"Easy to talk to. I will call again."
+"Beyond what I imagined. My mother cried."
+"I saved this contact with three stars."
+Drama
+Comedy
+Action
+Horror
+Romance
+Pop
+Dangdut
+Rock
+Jazz
+#1240
+Electronic
+Cooking
+Gaming
+Travel
+Education
+City worries
+Absurd
+Love life
+Mystery
+Fantasy
+History
+Low stress, lower quality
+Serious
+All in
+Quality rises, stress and costs swell
+Best Actor
+Favorite Actor
+Best Song
+Musician of Choice
+Best Creator
+#1260
+Favorite Video
+Funniest Material
+Comedian of Choice
+Best Book
+Writer of Choice
+Morning Daily
+Spotlight Magazine
+Sunday Critic's Column
+Back Seat Podcast
+Anonymous Blog 77
+I went home in the fifth minute and have no regrets.
+The bravest thing here is releasing it.
+The exit sign was the most interesting part.
+There are good intentions in there somewhere.
+Good company while ironing.
+I had already forgotten it while writing this.
+Warm, honest, and easy to follow.
+Not perfect, but I smiled.
+There is one part I keep remembering.
+I enjoyed it twice, then called my mother.
+#1280
+A new standard is born.
+My criticism has run out of material.
+You post your breakfast. It turns out a heart-shaped egg attracts a lot of people.
+An old photo of you with slanted bangs resurfaces. Everyone laughs along.
+You answer fans' comments until dawn.
+Your post drowns under cat videos.
+You mistype one letter, and the meaning changes completely.
+You share a bit of your creative process. People are impressed.
+Your account accidentally follows a strange account for four minutes. Someone takes a screenshot.
+You dance with your grandfather. Your grandfather is now more famous.
+Happy
+Touched
+Laughing out loud
+Warm
+Impressed
+Blushing
+Relieved
+Forgiving
+Nothing special
+Awkward
+#1300
+Bored
+Cold
+Suspicious
+Jealous
+Disappointed
+Furious
+Spend time together
+You invite {n} for an evening walk with no destination.
+You and {n} cook {makan} together.
+You invite {n} to watch a movie.
+You sit on the porch with {n} until the street lights come on.
+You go shopping at the market with {n}.
+You and {n} go through a box of old photos.
+You invite {n} to play cards.
+Talk from the heart
+You tell {n} about something that has been bothering you lately.
+You ask {n} about the deepest fear of all.
+You admit to {n} that this year has been hard.
+You and {n} talk until the {minum} is cold.
+You bring up a memory that you and {n} haven't talked about in a long time.
+#1320
+Give a compliment
+You praise the way {n} handles problems.
+You tell {n}: "You look charming today."
+You praise the {makan} made by {n}.
+You praise {n} in front of many people.
+You write a short message praising {n}.
+You praise {n}'s sense of humor.
+Joke around
+You tell {n} a joke in three acts.
+You imitate the way {n} walks.
+You send {n} a silly picture.
+You joke about {n}'s haircut.
+You make a pun out of {n}'s name.
+You do a news anchor's voice for {n}.
+Ask for advice
+You ask {n}'s opinion about a big decision.
+You ask {n}: "What would you do in my place?"
+You ask {n} to judge your plan honestly.
+You ask {n} about surviving hard times.
+Offer help
+#1340
+You help {n} move a wardrobe.
+You stand in line to get some paperwork done for {n}.
+You fix a leaking tap at {n}'s house.
+You offer to take care of {n}'s pile of work.
+You take {n} to the doctor.
+Treat to a meal
+You treat {n} to {makan}.
+You take {n} to a restaurant everyone is talking about.
+You pay for everything {n} orders, including the third {jajan}.
+You take {n} to your favorite {warung}.
+Play a prank
+You replace {n}'s sugar with salt.
+You hide behind a door and startle {n}.
+You swap {n}'s left and right shoes.
+You stick a funny note on {n}'s back.
+You set all of {n}'s clocks one hour ahead.
+You call {n} with the voice of a tax officer.
+Flirt
+You whisper to {n}: "You still make me nervous."
+You write a four-line poem for {n}.
+#1360
+You invite {n} to dance in the kitchen to {musik}.
+You slip a flower into {n}'s bag.
+You look at {n} a little longer than usual.
+Criticize a habit
+You confront {n} about always being late.
+You tell {n} plainly that yesterday's words hurt.
+You remind {n} about an unkept promise.
+You confront {n} about treating other people badly.
+Pick a fight
+You bring up {n}'s old mistake in the middle of dinner.
+You tell {n}: "You can't do anything right."
+You slam the door in front of {n}.
+You call {n} a burden to everyone.
+You mock {n}'s dreams.
+Apologize
+You apologize to {n} without the word "but".
+You go to {n}'s house with {jajan} and an apology.
+You write {n} a two-page letter of apology.
+You apologize to {n} in a voice that can barely be heard.
+{n} hums all the way home.
+#1380
+"Why don't we do this more often?" asks {n}.
+{n} is already planning next week, and the week after.
+You don't talk much, and it feels right.
+{n} leans on you for a moment, then pretends it didn't happen.
+Nothing special happens that day. That is exactly what {n} likes.
+You take the wrong road twice, and {n} laughs until it hurts.
+{n} laughs so loudly that people turn around.
+{n} takes a photo of the sky, then secretly takes one of you.
+"Thank you for making time," says {n}, a little hoarse.
+{n} enjoys it, or at least doesn't complain.
+"Not bad," says {n}. From {n}, that is a lot.
+You run out of things to talk about in the tenth minute.
+You both check the time at the same moment.
+{n} yawns three times and counts the floor tiles.
+{n} falls asleep before the exciting part.
+A song comes on, and {n} suddenly goes quiet for a long time.
+"We used to come here often," says {n}, looking away.
+You look elsewhere too often. {n} notices.
+"Are you here or not?" asks {n}.
+You argue about directions, then about everything.
+#1400
+{n} goes home early without saying goodbye.
+"That's unusual. You want something, don't you?" asks {n}.
+{n} holds your hand until your story is finished.
+{n} tells you something nobody else has ever heard.
+{n}'s eyes fill with tears. "Why didn't you tell me sooner?"
+{n} doesn't offer a solution, only moves a little closer.
+"I've been there too," says {n}, and the world feels a little lighter.
+{n} lets out a long breath. This talk was overdue.
+You both sleep well that night.
+{n} cries, and you run out of words.
+It turns out {n}'s wound is deeper than you thought.
+{n} nods in all the right places.
+"It will pass," says {n}.
+{n} pats you on the shoulder three times, then talks about the weather.
+{n} laughs at the wrong moment, then apologizes.
+{n} says "oh" eleven times. You count.
+"Everyone has problems," says {n} flatly.
+"So you've been hiding this from me all along?"
+{n} is disappointed not to be the first to know.
+{n} suspects that part of your story is a hint.
+#1420
+Your honesty opens an old wound, and {n} explodes.
+{n} smiles for the rest of the day.
+{n} tells three people about your compliment.
+{n} looks away. "Oh, stop it."
+{n}'s ears turn red to the tips.
+{n} suddenly starts tidying something that is already tidy.
+"Nobody has ever said that to me," says {n} softly.
+{n} laughs. "All right, all right, what do you want to borrow?"
+{n} answers with a compliment that leaves you flustered.
+"Thanks," says {n}, like someone who already knew.
+{n} answers, "You too," even though it doesn't fit.
+{n} narrows both eyes. "What did you break?"
+"You want something," mumbles {n}.
+"TODAY? So usually not?" asks {n}.
+{n} thinks you are being sarcastic.
+{n} laughs until {minum} comes out the nose.
+Five minutes later {n} finally gets it, and laughs even louder.
+{n} answers with an even worse joke.
+"I needed that today," says {n}.
+The joke is bad. {n} still smiles for you.
+#1440
+{n} raises one eyebrow. The score is six out of ten.
+Silence. A cricket takes over the stage.
+{n} asks which part was funny. You explain it. That makes it worse.
+"I've heard that one," says {n}.
+{n} gives a thin smile, then changes seats.
+Your joke hits something that {n} has been hiding carefully.
+"That's not funny!" The whole room hears it.
+{n} laughs, and then the laughter slowly runs out.
+{n} feels needed, and walks proudly all afternoon.
+"It's brave of you to even consider it," says {n}.
+{n} thinks for a long time, then gives an answer you will keep for years.
+{n} draws the plan on the wrapper of a {jajan}.
+"You still want to listen to me," says {n}, half in disbelief.
+"Don't be like me, that's my advice!" {n} laughs.
+"Follow your heart," says {n}, like a wall calendar.
+{n} admits to not knowing either.
+{n} gives the same advice as last year.
+"You ask, but you never listen," says {n}.
+The advice turns into a lecture, and then into shouting.
+"Who told you to ask me this?" asks {n}.
+#1460
+{n} insists that you take home a box of {makan}.
+{n} stands at the door until you are out of sight.
+"I won't forget this," says {n}.
+{n} sits down for the first time that day.
+The burden {n} carried alone is now only half as heavy.
+You work without much talking, like an old team.
+"Just put it there," says {n}.
+You break two other things while helping. {n} says it's fine.
+{n} asks how much to pay you.
+"I can do it myself," says {n} through clenched teeth.
+{n} feels treated like a weak person.
+You throw away something that turns out to be {n}'s most precious memory.
+{n} finishes everything, then looks at your plate.
+{n} closes both eyes at the first bite.
+You sit there until the waiter starts stacking the chairs.
+{n} orders the wrong spice level. You both laugh and cry.
+"I could never afford to eat here before," says {n}.
+{n} eats quietly and says thank you.
+{n} insists on paying. You fight over the bill for five minutes.
+"Okay, now tell me the bad news," says {n}.
+#1480
+{n} is allergic to almost everything on the menu. You should have known.
+"You think I can't afford to pay?" asks {n}.
+{n} screams, then collapses with laughter.
+{n} secretly starts planning revenge. You can see it.
+"Nobody has pranked me in a long time," says {n} happily.
+{n} saw it coming and doesn't even blink.
+You got the wrong target: that wasn't {n}'s.
+{n} doesn't laugh. The people nearby do.
+"Grow up a little," says {n}.
+{n} chases you for two blocks. This is not a game.
+Because of you, {n} is late for an important event.
+Your prank breaks something expensive. {n} shouts until no sound comes out.
+{n} thought you were the one person who would never do that.
+{n} cleans everything up in silence. That is worse than being scolded.
+{n} completely forgets about work.
+{n} gently hits your arm, smiling in another direction.
+{n} reads it aloud twice, then keeps it in a wallet.
+{n} pulls you back for one more song.
+"Where did you learn that?" {n} laughs, blushing.
+"After all this time, you're still like this," whispers {n}.
+#1500
+{n}'s fingers find yours.
+You stumble over the last line. {n} pretends not to hear.
+"The laundry isn't hung up yet," answers {n}.
+"What have you done?" asks {n}.
+{n} sniffs your shirt, looking for clues.
+You get the date of your anniversary wrong.
+{n} slowly lets go of your hand.
+"Thank you for being honest," says {n}. "The others only whisper."
+{n} looks at you for a long time. "You have courage."
+{n} nods. A week later something really has changed a little.
+"Only people who care would say that," says {n}.
+"Yes, yes," says {n}. You know what it means: no.
+{n} chuckles and changes the subject to the price of rice.
+{n} answers with a single letter.
+{n} looks down. The same scolding had already happened in silence.
+"And what about you?" replies {n}.
+{n} makes a list of your mistakes. In alphabetical order.
+{n} answers every sentence of yours twice as loudly.
+{n} throws a plate. It misses, perhaps on purpose.
+"I thought you were on my side," says {n}.
+#1520
+You shout at each other until the neighbors come out.
+{n} strikes back with a secret you once shared in confidence.
+{n} tells you to get out and locks the door twice.
+{n} tears your photo right down the middle.
+{n} stands up, takes a jacket, and leaves without looking back.
+{n} doesn't answer, only trembles.
+Your words hit exactly where {n} is most afraid.
+"Are you done?" asks {n}, in a voice like a bathroom floor.
+"I don't know you anymore," says {n}.
+{n} thinks you are joking and bursts out laughing. You lose your anger.
+After all the shouting, you both admit the truth.
+{n} is silent for a long time, then opens the door wider.
+"I was wrong too," says {n}.
+{n} hugs you before you finish your sentence.
+{n} cries. "I thought you would never come."
+{n} returns the things that were held hostage all this time.
+You shake hands like two strangers. But you shake hands.
+"Okay," says {n}. That's all.
+{n} accepts the {jajan}, but not the apology.
+"Who sent you?" asks {n}.
+#1540
+"I want to forgive you," says {n}. "I can't yet."
+{n} closes the door before you finish talking.
+Your apology starts round two.
+"You said that last year too," says {n}.
+{n}'s face lights up like a porch lamp.
+{n} tells everyone about today.
+{n} waves until you turn the corner.
+{n} hugs you longer than usual.
+{n} wipes away a tear and blames the dust.
+{n} laughs until it hurts.
+The next day {n} is still acting out what happened.
+{n} smiles from ear to ear.
+Something softens between you.
+{n} looks at you as if you had just met.
+{n} smiles at the floor.
+{n}'s shoulders drop a few centimeters.
+You make peace, and {n} pours {minum} for two.
+{n} shrugs.
+{n} says "not bad".
+You are both looking for an excuse to go home.
+#1560
+{n} checks the time, then checks it again.
+{n} says only what is necessary.
+{n} smiles, but not with the eyes.
+{n} studies you like a contract.
+"You're happier with other people, aren't you?" asks {n}.
+{n} asks about everyone you met this week.
+{n} sighs deeply and doesn't explain.
+{n} answers with a smile that doesn't reach the eyes.
+{n}'s voice rises by an octave.
+{n} slams the door. A picture frame falls.
+{n} shouts: "I regret ever meeting you!"
+{n} jumps up and down until both socks come off.
+{n} draws you in crayon. Your head is enormous.
+{n} hugs you and won't let go.
+{n} gives you the best stone in the collection.
+{n} laughs until the hiccups start.
+"Again! Again!" shouts {n}.
+{n} falls asleep on your shoulder.
+{n} splits the {jajan} in two and gives you the bigger half.
+"You must be a superhero," whispers {n}.
+#1580
+{n} hides behind the curtain with both feet showing.
+{n} stops crying and asks for a drink.
+{n} offers a pinky finger. You are friends again.
+{n} goes back to playing with blocks.
+{n} stares at you without blinking for a full minute.
+{n} asks "are we there yet?" sixteen times.
+{n} turns away and hugs a pillow.
+{n}'s lips tremble, and then the rain begins.
+{n} checks whether you are hiding candy.
+{n} sits down right between you and everyone else.
+"You promised," says {n} softly.
+{n} folds both arms and pouts.
+{n} rolls on the floor screaming.
+{n} declares that you are no longer friends. For ten minutes.
+{n} throws a toy and hides in the bathroom.
+{n} hugs you, the neighbor, and the parking attendant.
+This is the first time you see {n} this angry, and it is frightening.
+{n} asks why you smiled at the cashier.
+{n} counts how often you mention someone else's name. Four times.
+{n} wants to know who taught you to be this sweet.
+#1600
+{n} turns everything into a ten-minute comedy routine.
+{n} gives this incident a title, then makes a sequel.
+{n} stops joking. That is how you know something is wrong.
+{n} says nothing, but saves you a seat.
+{n} is mostly silent, but doesn't leave.
+{n} writes everything down on a sheet of paper, and the paper is full.
+{n} insists that even the Earth would agree.
+{n} promises never to mention it again, then talks about it for two hours.
+{n} gives back twice as much, as usual.
+{n} says the money should go to someone in need, then cries anyway.
+{n} asks whether there is a more expensive version.
+{n} compares you with someone who owns a ship.
+"I'm not going anywhere," says {n}.
+"We've come too far to stop here," says {n}.
+{n} faints for a moment, then wakes up to faint again.
+{n} declares today a day of mourning.
+{n} stands in the rain, holding a closed umbrella.
+{n} answers a work email while nodding at you.
+{n} realizes that three months have passed without any rest.
+{n} agrees, as long as everything can be done lying down.
+#1620
+{n} gets up from the sofa. That is the highest honor.
+{n} says one sentence that you will quote all your life.
+{n} promises an answer after calming down.
+Your mother strokes your hair, no matter how old you are.
+Your mother immediately asks if you have eaten.
+Your mother calls you by your full name. Everyone in the house disappears.
+Your mother washes dishes that are already clean.
+Your father clears his throat three times and goes to check the fence.
+Your father pats you on the back. From him, that equals a speech.
+Your father slowly folds the newspaper. You know what it means.
+Your father tells everyone at {warung} about you.
+You laugh exactly like when you shared a bedroom.
+{n} brings up a toy you broke more than ten years ago.
+{n} says you are annoying. That means love.
+{n} writes about you in a school assignment.
+"All my friends' parents let them!" shouts {n}.
+{n} warms two cold feet on your legs.
+That night you sleep on the sofa.
+"It's nothing," says {n}. It is something.
+{n} finds a photo of you with someone from three years ago.
+#1640
+{n} marks this date on the calendar.
+You almost hug, then shake hands, then wave.
+{n} still knows your order by heart. You both pretend not to notice.
+For the first time you can talk about the past without counting who was wrong.
+{n} moves the chair to keep an eye on both your hands.
+{n} admits to being tired of hating you.
+{n} says: "I've been waiting for this moment."
+You now have a joke nobody else will understand.
+"You're more than family," says {n}.
+"What kind of friend are you," says {n}.
+a {jajan}-shaped keychain
+patterned socks
+a box of {jajan}
+a used book with notes in the margins
+a small potted plant
+a cup with a name on it
+a wristwatch
+a wool scarf
+long-admired shoes
+a kitchen knife set
+#1660
+a small guitar
+a weekend trip
+handmade furniture
+a luxury bicycle
+a coffee machine the size of a wardrobe
+{n} uses it right away, even while sleeping.
+{n} shows it off to everyone who passes by.
+{n} opens the wrapping like a little child.
+{n} holds it for a very long time. "You remembered."
+{n} keeps the wrapping paper too.
+{n} laughs. "This is so you."
+{n} puts it where it can be seen from every corner of the room.
+{n} can't believe it and checks the card twice.
+{n} says you shouldn't have, while hugging you tightly.
+"Oh, thanks," says {n}. Next month you see it again in someone else's gift.
+{n} puts it in a drawer with the other gifts.
+{n} already has exactly the same one. Two, in fact.
+{n} feels obliged to return the favor, and starts to sweat.
+"Is that all?" The words slip out before {n} can stop them.
+"What did you do wrong?" asks {n}.
+#1680
+{n} looks for bad news at the bottom of the box.
+{n} feels that you are trying to buy love.
+{n} accepts it without opening it.
+{n} asks who else got a gift from you this year.
+{n} sends it back by courier.
+{n} gives you more than you asked for and tells you to keep it secret.
+{n} slips a thick envelope into your pocket. "Let's not talk about it."
+{n} gives you money without asking.
+{n} counts the bills twice, then hands them over.
+"Pay me back when you can," says {n}. You both know what that means.
+{n} gives you money, after a forty-minute lecture about saving.
+{n} gives you money and a book about managing finances.
+{n} says this month is hard too. You see a few coins being counted.
+{n} gently refuses, then makes you {makan}.
+"So that's why you came," says {n}.
+{n} asks when you last came without wanting something.
+{n} brings up every loan since you were a child.
+"I'm not a money machine!" shouts {n}.
+You play hide and seek with {n}.
+You and {n} build a fort out of pillows.

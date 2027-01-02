@@ -1,0 +1,121 @@
+Takes effect immediately, including for old entries.
+That language can't be loaded yet. Check your internet connection, then try again.
+Language
+A life simulation from birth to death, across generations. Free, no ads, playable offline.
+year
+Older brother
+Older sister
+Younger brother
+Younger sister
+older brother
+older sister
+younger brother
+younger sister
+your father
+your mother
+your child
+your husband
+your wife
+your sweetheart
+your fiancé(e)
+#20
+your ex
+your friend
+your enemy
+your relative
+your old acquaintance
+your sibling
+your partner
+your older brother
+your older sister
+your younger brother
+your younger sister
+Your father is {1} ({2}). Job: {3}.
+Your mother is {1} ({2}). Job: {3}.
+Your father is {1} ({2}). Job: {3}.
+Your mother is {1} ({2}). Job: {3}.
+homemaker
+homemaker
+Your father's family is {1}, and your mother's family is {2}: you grow up with two traditions. They live by "{3}": {4}
+{1} at {2}: {3} out of 5 stars.
+stars
+#40
+You buy {1} for {2} in cash.
+You buy {1} for {2} with a mortgage.
+The buyer discovers that it is a fake.
+genuine
+fake
+not checked
+possible rent {1}/yr
+condition {1}
+yield {1}%
+adopted
+played
+guarded
+The border of {1} is guarded
+your portfolio
+experience {1}
+health
+intelligence
+looks
+better with a degree in {1}
+core of your major
+#60
+safe
+Debate club
+Science club
+Robotics club
+School magazine
+Theater
+Scouts
+Band
+Futsal
+Basketball
+Already natural
+Random look
+Restore natural look
+Part to change
+Preview at several ages
+Face at age {1}
+Now, {1} yrs
+until
+finished
+Graduation! You earn a degree with honors: {1} {2}.
+#80
+at
+and
+inheritance {1}
+Why is everyone so quiet?
+Grades +{1}
+Image
+Behavior
+Boss
+KPI
+{1} luxury apartment
+{1} auto repair shop
+{1} tutoring center
+{1} laundry
+{1} boutique hotel
+{1} studio apartment
+{1} modern farm
+{1} coffee shop
+{1} clinic
+{1} clothing brand
+{1} private island
+#100
+{1} shophouse
+{1} production house
+{1} house
+{1} salon
+{1} tech startup
+{1} game studio
+{1} empty land
+{1} online store
+{1} villa
+{1} small eatery
+donuts
+accordion
+The border of {1} is rather loose
+The border of {1} is tightly guarded
+tightly guarded
+konbini

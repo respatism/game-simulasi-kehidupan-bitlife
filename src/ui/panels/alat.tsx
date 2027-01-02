@@ -7,6 +7,7 @@ import { eligible, queueEvent } from '../../core/engine';
 import { god } from '../../systems/god';
 import { clearSlot, parseImport, persistent, readSlot, SLOTS, snapshot, writeSlot } from '../../core/save';
 import { money, num, pick } from '../../core/util';
+import { PilihBahasa } from '../bahasa';
 import { EditorRupa } from '../rupa';
 import { Acts, Bar, BarisEdit, Btn, Card, Empty, Tabs } from '../kit';
 import { bisaPenuh, pakaiPenuh, penuh } from '../layar';
@@ -53,6 +54,6 @@ export function Simpan() {
 }
 export function Setelan() {
   const p = ui.profile, s = ui.file?.life, besar = pakaiPenuh();
-  return <><Card title="Layar penuh" sub={bisaPenuh() ? 'Sembunyikan bilah peramban dan bilah status.' : 'Peramban ini tidak mengizinkannya. Pasang Lakon ke layar utama agar tampil tanpa bilah alamat.'} side={bisaPenuh() ? <Btn kind={besar ? 'main' : ''} on={penuh}>{besar ? 'Keluar' : 'Masuk'}</Btn> : undefined} /><Card title="Suara" side={<Btn kind={p.muted ? '' : 'main'} on={() => setPref({ muted: !p.muted })}>{p.muted ? 'Bisu' : 'Menyala'}</Btn>} /><Card title="Tampilan"><Acts>{([['auto', 'Ikuti perangkat'], ['light', 'Terang'], ['dark', 'Gelap']] as const).map(([k, l]) => <Btn key={k} kind={p.theme === k ? 'main' : ''} on={() => setPref({ theme: k })}>{l}</Btn>)}</Acts></Card>
+  return <><Card title="Layar penuh" sub={bisaPenuh() ? 'Sembunyikan bilah peramban dan bilah status.' : 'Peramban ini tidak mengizinkannya. Pasang Lakon ke layar utama agar tampil tanpa bilah alamat.'} side={bisaPenuh() ? <Btn kind={besar ? 'main' : ''} on={penuh}>{besar ? 'Keluar' : 'Masuk'}</Btn> : undefined} /><Card title="Bahasa" sub="Berlaku seketika, termasuk untuk catatan lama."><PilihBahasa /></Card><Card title="Suara" side={<Btn kind={p.muted ? '' : 'main'} on={() => setPref({ muted: !p.muted })}>{p.muted ? 'Bisu' : 'Menyala'}</Btn>} /><Card title="Tampilan"><Acts>{([['auto', 'Ikuti perangkat'], ['light', 'Terang'], ['dark', 'Gelap']] as const).map(([k, l]) => <Btn key={k} kind={p.theme === k ? 'main' : ''} on={() => setPref({ theme: k })}>{l}</Btn>)}</Acts></Card>
     {s && <><Card title="Mesin Waktu di kehidupan ini" sub="Matikan untuk run menantang tanpa jalan kembali." side={<Btn kind={s.settings.time ? 'main' : ''} on={() => { s.settings.time = !s.settings.time; if (!s.settings.time) ui.file!.snaps = []; commit(); }}>{s.settings.time ? 'Aktif' : 'Nonaktif'}</Btn>} /><Card title="Hapus slot ini"><Btn kind="danger" on={() => confirm('Hapus dinasti ini?', 'Slot ini akan kosong permanen.', 'Hapus', () => { const i = ui.slot; toMenu(); clearSlot(i); paint(); })}>Hapus</Btn></Card></>}</>;
 }

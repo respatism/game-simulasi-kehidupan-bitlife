@@ -1,0 +1,1380 @@
+#760
+You are not an adult yet, so your parents decide and pay.
+Illegal route
+No documents. You could be cheated, injured, caught, or deported.
+Armed conflict
+An armed conflict breaks out. The airport closes, and everyone calls their family.
+A ceasefire is signed. People come out of their homes and hug each other.
+Economic crisis
+The currency collapses. Long lines form at the banks, and embassies are flooded with visa applicants.
+Prices finally calm down. The food stalls open again.
+Epidemic
+An epidemic spreads. The borders close, and the streets suddenly fall silent.
+The epidemic fades. You had forgotten how warm a handshake is.
+You are in prison
+You are already here
+From age 18
+Only for children
+Does not accept newcomers
+Your country's borders are closed
+Your name is on the wanted list
+Not the country of your passport
+#780
+Your passport is from outside this region
+Borders closed because of the epidemic
+Embassies and airports closed because of the conflict
+Men of military age are not allowed to leave
+No degree or experience yet
+Maximum age 35
+Requires a high school diploma
+No partner from there
+Not valid in your country
+Requires a job, 75 smarts, 60 karma, and a clean record
+No danger that can be proven
+From age 5
+No parents
+Your parents can't afford it yet
+Requires {1} in cash
+Requires proof of {1} in savings
+Requires {1}
+The border is heavily guarded
+Must cross many countries first
+Strict surveillance at the border
+#800
+The border of {1} {2}
+fairly relaxed
+You are in top physical shape
+Your body is too weak for a hard journey
+Your face is too famous
+Contacts in the syndicate
+The roads are guarded by soldiers
+Bringing family
+Your intelligence stands out
+Your boss trusts you deeply
+Strong passport
+Fairly accepted passport
+Weak passport
+{1} is very selective
+{1} is fairly open
+Your country's exit permit is complicated
+Your intelligence is convincing
+Your test score is too low
+Your degree is recognized
+Long experience
+#820
+Over 50 years old
+Your savings are thin
+Your parents love you
+Distant relationship with your parents
+Has a criminal record
+The police are after you
+Your debt is large
+Serious illness
+Military service not finished
+Your danger is real and documented
+Exits cut off by the conflict
+The conflict complicates documents
+Crisis: too many visa applicants
+You are an undocumented immigrant
+Move to another country
+You hold your breath all night in a cold river, then hide for months.
+Your fake passport passes.
+After weeks in trucks and boats, you arrive.
+The officer reads your story twice, then stamps the file.
+The immigration officer smiles: "Welcome home."
+#840
+Your parents sell the furniture, and you choose one toy to bring.
+Your name is on the list. The whole office bows as you leave.
+Your visa is approved!
+{1}You now live in {2}, {3}. "{4}" is the first word that greets you.{5}
+After the exchange, your money becomes {1}.
+Your parents talk all night, then decide to stay this year.
+Someone else's name was chosen. You learn not to ask.
+{1} to {2} was rejected. You can try again next year.
+Your asylum application
+Your visa
+Crossing the border without permission
+The searchlight finds you before the border of {1}.
+The smuggler disappears with your money. The dock is empty.
+The boat capsizes. A fisherman pulls you from the water, and you are back where you started.
+Live here {1} more years
+Your criminal record is still recent
+Your citizenship application has not been granted yet.
+You take the oath and officially become a citizen of {1}. Your new passport still smells of ink.
+Military service
+Your head is shaved, your boots are too big, and you know the morning whistle by heart. The discharge certificate is now in your hands.
+#860
+An officer checks your documents. You are deported to {1}.
+Leaving the country without permission
+New perk: {1}.
+Inmate
+{1} participant
+University student
+{1} student
+Retiree
+Business owner
+Freelancer
+Baby
+Toddler
+Unemployed
+Intelligence
+Experience
+Talent
+Certificate
+Internships and organizations
+Graduated with honors
+Criminal record
+#880
+Recession
+Age
+Job change
+Hired as {1} at {2}, salary {3} per year.
+You focus on "{1}": +{2}.
+{1} is no longer just a coworker. You are now friends outside working hours.
+{1} talks about a cat for twenty minutes. You enjoy it.
+You and {1} agree that the meeting could have been an email.
+{1} knows who will be promoted. {1} always knows.
+{1} shares lunch with you.
+You cover for {1}'s late assignment. It will not be forgotten.
+{1} pretends to be on the phone as you approach.
+{1} steps in, and your work is done twice as fast.
+You outshine {1} in front of {2}. The elevator feels cold.
+{1} had the data ready first. You look careless.
+Work pace: {1}. Starts this year.
+You have lunch with {1}. The conversation flows.
+{1} thinks you are a flatterer.
+You do only what is needed and go home on time.
+You take a week off. By the third day, you forget what day it is.
+#900
+Your phone is off during the holiday. The office turns out to be fine.
+You sleep for ten hours and wake up as a new person.
+Your resume gets noticed. {1} offers {2} per year.
+{1} finds your resume in the office printer.
+Nobody has answered your applications yet.
+Your salary rises by {1}% to {2}.
+{1} refuses your raise.
+Your promotion request has not been approved yet.
+You retire as {1} after {2} years of work. Your pension is {3} per year.
+Resign
+You resign from {1}.
+Senior {1}
+You politely decline and stay here.
+{1} sighs, then raises your salary to {2}.
+"Go ahead," says {1}. The offer has expired in the meantime.
+Change companies
+Your first day at {1} as {2}, salary {3}.
+Promotion! You are now {1} with a salary of {2}.
+Dismissed
+You are dismissed from {1}. {2}
+#920
+{1} quietly blames you in an important meeting.
+{1} leaves the office. The desk now belongs to {2}.
+{1} salary
+Performance bonus
+Overtime pay
+Your body can no longer compete. You retire from sports.
+Your KPI was below target for too long.
+Warning letter: average KPI {1}, target {2}.
+The recession forces the company to cut staff.
+The company closed down.
+{1} secretly offers you a job. See Career, Work tab.
+{1} of the household
+Your father
+Your mother
+a {1}
+in a {1} family
+{P} comes home with a cake: a promotion at work.
+{P} gets a much better job offer.
+After years of being ignored, {p} finally gets promoted.
+{P} is laid off, but still leaves with a work bag every morning until you find out.
+#940
+The company where {p} works closes without notice.
+{P} quits after a fight with the boss.
+job seeker
+{P} takes the risk of starting a business, and the customers keep coming back.
+The side business of {p} grows bigger than the main job.
+{P} opens a business with all the family savings. Six months later the sign comes down.
+The business partner of {p} disappears with the cash.
+The business of {p} explodes with success. The home phone rings all day.
+{P} signs the biggest contract of a lifetime.
+The third branch of {p}'s business opens this week.
+The business of {p} goes bankrupt. Strangers make a list of the furniture in the living room.
+The warehouse of {p} burns down, and the insurance turns out to have expired.
+A big competitor arrives, and the business of {p} does not survive the year.
+{P} is seriously ill. The family savings move to the hospital, bill by bill.
+{P} needs surgery. Everyone takes turns sleeping on the corridor chairs.
+A distant relative you never met leaves land to {p}.
+The old land of {p} is in the path of a new road, and the compensation is large.
+{P} is cheated in an investment recommended by an old friend.
+{P} guaranteed a relative's debt. That relative can no longer be reached.
+{P} wins a big lottery prize. Nobody sleeps that night.
+#960
+{P} finally pays off the debt at the food stall. You all have dinner and laugh.
+{P} takes extra work on weekends, and the piggy bank at home is getting heavy.
+{1} goes back to work, this time as {2}.
+Your family's situation is {1}: from {2} to {3}. {4}
+Pocket money
+Money from your parents
+Light
+Large
+Elite
+You start freelancing in {1}.
+Freelance reputation rises: {1} in {2}.
+This client is now a regular.
+That regular client leaves.
+{1} for {2}: {3} out of 5 stars. {4} {5}{6}
+Payment {1}.
+The client refuses to pay.
+Your portfolio post is shared by many people. New orders come in.
+You send out new offers. Your order list changes.
+Your rate is now {1}. Next year's orders follow this rate.
+Your equipment is now {1}. The quality of your work rises too.
+#980
+You stop working alone. {1} is born with two employees and one long table.
+Father
+Mother
+Sibling
+Partner
+Fiancé(e)
+Spouse
+Ex
+Friend
+Enemy
+Relative
+Old acquaintance
+{n} gently turns down your date.
+{n} laughs, then realizes you are serious.
+{n} says you are like family.
+"I'm focusing on my houseplants," says {n}.
+{n} gives you a phone number. It belongs to a restaurant.
+{n} is offended by the way you ask and walks away.
+{n} bursts into tears. The last breakup was only yesterday.
+You and {n} are officially dating.
+#1000
+{n} says "yes" before you finish asking. You are officially dating.
+Your first date with {n} lasts until morning. You are officially dating.
+{n} blushes and nods. You are officially dating.
+{n} pretends to think for a full minute. You are officially dating.
+{n} accepts your proposal.
+{n} shouts "yes" until the birds fly away.
+{n} cries and nods at the same time.
+It turns out {n} was also preparing a proposal for you.
+{n} laughs because you are kneeling in a puddle, then says yes.
+{n} is not ready to get married and turns down your proposal.
+{n} is angry because you proposed in public.
+{n} cries. "Not now," says the trembling voice.
+{n} asks why you are in such a hurry, sounding suspicious.
+{n} slowly closes the ring box and gives it back.
+You try to introduce yourself, but the conversation dies in the second minute.
+You greet someone who turns out to be on the phone.
+You get a smile, and then an empty chair.
+You forget the name three seconds after hearing it. It shows.
+It turns out you two once had a fight on the internet.
+You start secretly dating {1} while still being with {2}.
+#1020
+{1} You are engaged!
+You are still married to {1}.
+{1} is offended by the prenuptial agreement and postpones the wedding.
+You marry {1}{2}. {3}{4}
+with a prenuptial agreement
+Then comes the {1} tradition. {2}
+You end your relationship with {1}.
+You divorce {1}. {2}
+The prenuptial agreement protects your wealth.
+Division of property: {1}.
+Pregnancy is not possible. You can consider adoption.
+Good news: you and {1} are expecting a baby!
+You and {1} try for a baby, but no luck this year.
+The orphanage rejects your adoption request after a background check.
+You adopt {1}, age {2}.
+You become friends with {1}, who is {2}.
+Your grandchild, {1}, is born to {2}.
+{1}, {2}, is born{3}.
+Your son
+Your daughter
+#1040
+(twins!)
+You and {1} have lost touch.
+Husband
+Wife
+Older sibling
+Younger sibling
+Your feud ends that day.
+It feels as if you were never apart. {1} is your friend again.
+{1} now sees you as an enemy.
+{1} ends the relationship that very night.
+Before leaving, {1} slips {2} into your hand.
+You learn something new from that conversation.
+{1} introduces you to {2}, and you get along right away.
+The mood at home gets warmer too.
+{1} happens to know your boss and praises you there.
+You sleep better than usual.
+The kindness of {1} spreads to the people around you.
+{1} takes {2}'s side, and the house feels cold.
+The next day, news of your fight appears in the media.
+The story spreads through the school before lunch.
+#1060
+{1}'s last sentence echoes in your head, and you can't sleep.
+You replace the broken item for {1}.
+That night {1} sends a message: "Sorry, I got carried away."
+{1} does not answer your calls for a month.
+A few days later {1} invites you to try again, properly this time.
+Small
+Nice
+The next week {1} returns the favor with {2}.
+You give {1} {2}.
+{1} You receive {2}.
+Lectures you
+{n} knocks on your door and apologizes first.
+{n} sends {makan} without a message. It is a way of making peace.
+{n} still remembers what happened last year, and mentions it at every opportunity.
+{n} deliberately does not greet you at the family event.
+{n} suddenly calls, just to hear your voice.
+{n} shows up with {jajan} on your worst day.
+{n} remembers a date that you forgot yourself.
+{n} misunderstands your short message and stays angry for two weeks.
+{n} hears you talking behind closed doors. Half of it is true.
+#1080
+{n} is going through a hard year and rarely leaves the house.
+{n} tells everyone "I'm fine". You don't believe it.
+{n} asks why you come home late so often these days.
+{n} feels that you care more about other people.
+Not in school
+University (Bachelor)
+Graduate school (Master)
+Vocational (Diploma)
+Equivalency program
+equivalency exam
+You did not pass the selection for {1}.
+Your scholarship application is rejected. Try another way to pay next year.
+Your parents can't afford this university.
+You are accepted at {1}, majoring in {2}{3}.
+with a full scholarship
+Lecturer
+Teacher
+Yesterday's impossible problem now makes sense.
+You study until the neighbors' lights go out one by one.
+Your experiment foams exactly like in the book.
+#1100
+Your essay is read aloud in front of the class.
+You know a whole page by heart, including the page number.
+Those difficult words are finally tamed.
+Your fingers are covered in paint and you don't mind.
+You finally hit that missed note.
+Your drawing is put up on the classroom wall.
+You run one more lap than required.
+Your sweat drips, your time improves.
+Your shot finally goes in.
+You skip school, and the school calls home.
+You skip school all day and nobody finds out.
+You sit next to {1} at lunch. You have been together ever since.
+You laugh until the bell rings twice.
+The chat on the school stairs is more exciting than the lesson.
+You now know every nickname in the class.
+{1} explains it again using snacks as an example. You understand immediately.
+You help carry {1}'s books, and end up talking about your dreams.
+{1} lends you an old book full of notes.
+{1} writes you a two-page recommendation letter. Getting into university is now easier.
+You join the {1} club.
+#1120
+You are now {1} of the {2} club.
+Your practice pays off. You are now {1}.
+Practice runs an hour late and nobody complains.
+You master the part you have been avoiding.
+Your coach nods. That is the highest praise there is.
+Interschool competition
+{1}: you go home without a trophy, but with a new song to sing on the bus.
+{1} place {2}
+{1} place {2}! Your name is called at the school assembly.
+Bookstore cashier
+Wash dishes at a restaurant
+Tutor younger students
+{1}: your legs ache, your wallet is happy.
+You move to {1}. All the faces are new, including the cafeteria staff.
+{1} Thesis +{2}%.
+Chapter three is finally done. Your supervisor writes "good", with a question mark.
+The seventh revision. The file is now named "final_really_final".
+Your data finally makes sense at two in the morning.
+Thesis +{1}%.
+You spend a season as an intern in {1}. The photocopier now obeys you.
+#1140
+Student organization president
+The meeting ends at eleven at night. They elect you as president.
+A three-hour meeting, and the decision is: another meeting.
+The event is crowded, and one receipt is missing.
+Student exchange
+One semester in a foreign country. You come home with a strange accent and a new best friend named {1}.
+You quit {1}.
+You enroll in {1}.
+You did not pass the {1} course exam.
+You pass the {1} course and receive the certificate.
+First day of {1}. Your bag is bigger than your back.
+First in class {1}
+You are first in class. Your report card is displayed on the fridge.
+Tuition
+Your scholarship is revoked because your grades dropped. The rest is paid with a student loan.
+Your grades are too low. Your graduation is delayed by a year.
+Your thesis is only {1}% done. Your graduation is delayed by a year.
+Graduated from {1}, now a {2} student.
+You graduate from {1} with an average grade of {2}.
+Graduation! You earn a degree: {1} {2}{3}.
+#1160
+with honors
+Raja
+Mega
+Prima
+Sumber
+Kawan
+Super
+You open a {1} called {2}.
+Quality and marketing
+National economy
+Market interest
+Price: {1}
+Wages: {1}
+Employee morale
+Competitor, {1}
+Knowledge and certificates
+You sell {1} for {2}.
+{1}You run {2} yourself again.
+{1} says goodbye.
+{1} starts managing {2}. Your profit drops by 15%, but so does your stress.
+#1180
+{1} already has every product that makes sense.
+{1} from {2} does not sell. Your warehouse is now full of memories.
+{1} from {2} is an instant hit with customers.
+Branch number {1} of {2} opens. The line reaches the sidewalk.
+{1} closes its store. Soon after, {2} puts up a banner.
+Customers of {1} start moving to {2}.
+{1} answers with an even crazier discount.
+The bank lends you {1} against {2}. The interest is 9% per year.
+You repay {2} of the debt of {1}.
+The debt of {1} is paid off.
+An investor puts {1} into {2}. Your share is now {3}%.
+The stock exchange bell rings. {1} goes public and you receive {2}.
+The employees of {1} take a trip to the beach. Someone comes home with a crab.
+The team dinner turns into four hours of karaoke.
+The quality of {1} improves.
+The ad campaign of {1} is running.
+{1} now has {2} employees.
+The price level of {1} is now {2}.
+The wages at {1} are now {2}.
+{1} embezzles {2}.
+#1200
+{1} You find it in the books of {2}.
+Profit from {1}
+The employees go on strike.
+The employees of {1} go on strike. The banner is misspelled, the demands are not.
+{1} goes out of business.{2}
+Its debt is now yours.
+Assets
+People
+Actions
+Tools
+Cancel
+Exit full screen
+Full screen
+Life on Stage
+One button, one year. Live a life from birth to death, then continue as your child.
+Dynasty
+Missions
+Import / Export
+Age {1}, {2}
+Died at age {1}
+#1220
+Generation {1}, {2}
+Delete slot {1}
+Delete this dynasty?
+{1} and all ancestors will be lost.
+Delete
+Slot {1}
+Start a new life
+Back
+Randomize all
+Be born
+Preview of the face at age {1}
+New life
+All slots are full. Go back to the menu and delete a slot first.
+View at age {1}
+First name
+Last name
+Gender
+Male
+Female
+Attracted to
+#1240
+Both
+Country
+Ethnicity
+Main trait
+Random
+Appearance
+Choose the face, hair, accessories, and clothes. This face grows and ages with you, and is passed on to your children.
+Done
+Change appearance
+Birth attributes
+Reroll
+Reroll, {1} left
+Health
+Smarts
+Karma
+Finish editing
+Edit attributes
+Free life
+God Mode from birth (marked as “assisted”)
+Time Machine active
+#1260
+All
+Finance
+Life history
+No entries in this category yet.
+Menu and tools
+Fugitive
+Sick
+Grieving
+God Mode
+Time Machine
+Turn sound on
+Mute
+net {1}
+Autosave failed. Tap to export.
+Main menu
+Back to life history
+, not enough money
+Continue
+Final wealth
+Cause
+#1280
+{1} years of work, {2} promotions
+Never had an office job
+{1} degrees
+High school graduate
+Did not finish high school
+{1} marriages, {2} children, {3} grandchildren
+{1} fans, {2} works
+{1} sentences, {2} escapes
+not finished
+Life summary
+{1}, {2}–{3}, {4} years
+life points{1}
+, assisted
+Big moments
+Continue as
+{1}, age {2}, inheritance {3}
+There is no heir. The {1} dynasty ends here.
+Close family tree
+View family tree
+Rewind to age {1}
+#1300
+Slot menu
+ArrowUp
+ArrowRight
+ArrowDown
+ArrowLeft
+Prison escape
+Reach the green door. For every step you take, the guard takes two and always moves left or right first. Use the walls to trap the guard.
+Prison map
+You escape in {1} steps!
+You are caught.
+Up
+Left
+Wait
+Right
+Down
+Step {1}. Shortest path: {2} steps. Giving up counts as being caught.
+input,select,textarea,.line,.tabs,.mz,.gulir
+button:not(:disabled),input,select,textarea
+{1}: from {2} to {3}
+Editing
+#1320
+This browser refuses full screen. Try adding the game to your home screen.
+scale(.5)
+Flag of {1}
+rotate(7 24 60)
+Already done this year
+Self
+Culture
+Abroad
+Prison
+Underworld
+Criminal record
+Chronic illness, gets worse without treatment
+Can heal on its own, slowly
+Treat, {1}
+Not enough money
+Do it
+You are still a baby. Your job is to sleep and cry.
+Family roots
+Your old save does not have your family's ethnicity yet. Choose once, and its stories will appear too.
+Choose ethnicity
+#1340
+Save
+Your family is now recorded as a {1} family.
+Family roots: {1}
+Family dish
+After release
+Take part
+You are an immigrant from {1}
+The country of your birth
+Greeting
+Food
+Snack
+Drink
+Special day
+This local wisdom shapes you little by little every year you live here.
+Traditions have to wait until you are free.
+You can take part in traditions from age 5.
+From age {1}
+Take part in the tradition
+Ease your homesickness
+Eat {1}
+#1360
+Happiness goes up, stress goes down
+Culture passport
+{1} of {2} countries. Move to another country to discover more.
+Take part in one tradition to get your first stamp.
+The Underworld is not interested in kids your age.
+You are a fugitive
+The police are after you
+The situation is safe
+The hotter it gets, the bigger the chance of a raid. It cools down every year.
+Wanted level
+Street respect
+Turn yourself in
+Street crime
+Do it, risk of {1} years
+Requires a job
+Secret warehouse
+Purchase prices change every year. Choose the goods, then the route.
+owns {1}
+Buy, {1}
+{1}: ×{2}, safe {3}
+#1380
+Route is hot
+{1}: warehouse empty
+Big heist
+Crew {1} · scouting {2}/4 · tools {3}/4
+Scout the location
+Add crew
+Buy tools
+{1}: maximum
+Start tonight
+Cancel the plan
+The plan is burned.
+Risk of {1} years
+Plan it
+Requires {1} respect
+Harbor Syndicate
+Promotion at {1} respect
+Everyone reports to you
+Requires 12 respect to be accepted
+Not known yet
+Take a job
+#1400
+No more jobs this year
+Leave
+Become a state witness
+Workshop duty
+Library
+Join a gang
+Start a riot
+Juvenile center
+Block C
+{1}, {2} of {3} years served
+Sentence
+Good behavior
+Inmates' respect
+Already a gang member
+The way out
+Apply for parole
+Parole from year {1}
+Try to escape
+Security is tightened
+{1} sentences
+#1420
+Never convicted. Some careers require this to stay empty.
+Prison escapes: {1}.
+Saves
+Settings
+Failed
+In progress
+Achieved
+This life runs freely without a mission.
+Mission cabinet, {1} of {2} completed
+Completed by {1} at age {2}{3}.
+, with assistance
+, without assistance
+Start a new life with this mission
+The Time Machine is turned off for this life. You can turn it on in Settings.
+Create checkpoint
+Maximum 5. Checkpoints are not lost when you rewind.
+For example: before getting married
+Checkpoint name
+Checkpoint at age {1}
+Checkpoint saved.
+#1440
+No points in time yet. Age up first.
+· checkpoint
+Return here
+Return to age {1}?
+Everything that happened after it will be lost, and fate will be reshuffled.
+Rewind
+A life changed here is marked as “assisted”, also when completing missions.
+Active
+Inactive
+Locked
+Safe to scroll. Press Edit to change your life.
+Edit
+Attributes
+Fame
+Respect
+Change your face, hair, accessories, and clothes.
+Money
+Erase debt
+Fall into poverty
+Personality
+#1460
+Choose up to 3 traits
+Special talents
+Scenarios
+Heal completely
+Make mortal again
+Make immortal
+Erase criminal record
+Arrest me
+Market
+Calm down
+Trigger boom
+Trigger recession
+Trigger event
+Choose an event that is possible now
+Trigger now
+There is nobody suitable for this event yet.
+Overwrite all slots?
+This package contains all slots. Slots in the package will replace your slots.
+Overwrite
+All slots are full. Delete a slot first.
+#1480
+The browser storage is full or blocked.
+Save loaded into slot {1}.
+JSON copied to the clipboard.
+Copy manually from the text box below.
+Browser storage is not available
+Your game is lost when the page is closed. Export the JSON to keep it.
+Export this dynasty
+Slot {1}, saved automatically after every change.
+Download JSON
+Copy JSON
+Export all slots
+Download package
+Copy package
+Import
+A single save goes into the first empty slot.
+Choose a JSON file
+Or paste JSON
+Import text
+Save and return to the slot menu
+Hide the browser bar and the status bar.
+#1500
+This browser does not allow it. Add the game to your home screen to play without the address bar.
+Enter
+Sound
+Muted
+On
+Display
+Follow device
+Light
+Dark
+Time Machine in this life
+Turn it off for a challenging run with no way back.
+Delete this slot
+This slot will be emptied permanently.
+Net worth
+Property
+Collection
+You can invest and buy assets from age 18.
+Cash
+Investment
+Net worth
+#1520
+Total debt
+Last year's report
+Balance
+Family finances
+unemployed
+Income per year
+Savings
+Economy of {1}
+From official wage statistics.
+Estimate from wage reports.
+Average monthly wage
+Beginner cashier per month
+Ordinary living costs per month
+Average wage in dollars
+Lifestyle
+Your living costs are {1} per year
+Your lifestyle is now: {1}.
+Bank
+Bank loan {1}, student loan {2}
+You have no debt.
+#1540
+Borrow {1}
+Not eligible for a loan yet
+Repay debt
+Normal market
+Rising market
+extreme risk
+high risk
+medium risk
+low risk
+· yield {1}%
+Value {1}, {2}
+on capital of {1}.
+Buy {1} with cash
+Sell half
+Sell all
+Cash {1}. Prices change every year.
+· owns {1}
+you live here
+rented out for {1}/yr
+Mortgage {1}
+#1560
+Condition
+Live here
+You move to {1}. Your living costs go down.
+Rent out
+{1} is rented out.
+End the lease
+Renovate, {1}
+Sell {1}?
+You receive about {1} after fees and the mortgage.
+For sale this year
+{1} · condition {2}{3}
+· potential rent {1}/yr
+Buy with cash
+Not enough cash
+Mortgage, down payment {1}
+Mortgage denied
+Yours
+{1} · bought for {2}{3}
+· genuine
+· fake
+#1580
+· not checked yet
+Check authenticity, {1}
+Auctions this year
+Collectibles can be fake. Check them before selling.
+You are in prison. The nearest border is this wall.
+Leave {1}
+Exit rules
+State of the country
+Citizenship
+Residence status
+Undocumented, can be deported
+Refugee
+Legal residence permit
+Destinations open to you
+{1} of {2}
+Complete military service
+After finishing school
+Do your military service?
+You leave your job. Afterwards, permission to go abroad is much easier to get.
+Go
+#1600
+Become a citizen of {1}
+Chance {1}. Citizens are free from the risk of deportation and use the new passport.
+Apply, {1}
+Most likely for you
+To {1}
+Your parents decide.
+Moving means giving up your job and school. One attempt per year.
+Destination
+Bring {1}
+Work, student, family, and investor visas are not valid while the border is closed. Only two ways are left.
+Already tried this year
+{1} to {2}?
+If you are caught, you go to prison for years.
+You could lose money, get injured, or be arrested.
+You will be separated from your friends.
+Chance {1}. If rejected, part of the fee is lost.
+Bring
+Try
+Try, {1}
+Persuade them
+#1620
+Closeness
+{1} out of 5 stars
+You can start your own business from age 18.
+Value of your share
+Last profit
+Employees
+Choose a business
+Open a new business
+Open your first business
+Five businesses are enough for one head.
+Highly volatile
+Fairly volatile
+· advantage with a degree in {1}
+Market interest:
+Open
+Not enough capital yet
+{1}: not enough money
+{1} · {2}{3} employees · year {4}
+{1} branches ·
+business value
+#1640
+Just opened
+Estimated profit next year
+Why profit or loss?
+Plus numbers raise the profit, minus numbers lower it.
+Strategy
+Price
+Employee wages
+Run the business
+Each step costs {1}, employee event {2}.
+Quality
+Marketing
+Improve quality
+Advertise
+Hire
+Employee event
+Products and expansion
+Signature products: {1}
+A product that sells raises the quality, marketing, and value of the business.
+Launch "{1}"
+, chance {1}
+#1660
+All signature products have been launched.
+Open a branch
+Maximum number of branches
+Branch: second year
+Branch: quality 55+
+Competitor: {1}
+They are taking your customers.
+The competition is still balanced.
+They are starting to struggle.
+Their strength
+Win over their customers
+Management
+Skill {1}. {2}
+The books are sometimes odd.
+Known to be very honest.
+No complaints so far.
+Skill
+Dismiss
+Run by a manager.
+You run it yourself. A manager takes 15% of the profit and reduces your stress.
+#1680
+Let the manager go
+Hire a manager
+Capital, ownership, and sale
+Loan limit reached
+Repay {1}
+Sell 20% to an investor
+Investor: business must be 2 years old
+You have few shares left
+Go public
+Stock exchange: value of {1}
+Stock exchange: requires 60% ownership
+Business name
+Sell the business
+After the investors' share and debts, you receive about {1} to {2}.
+{1}, age {2}
+Years of work
+{1} yrs
+Degrees
+Freelance projects
+Businesses opened
+#1700
+Trophies
+Your resume is still empty. Your school achievements, jobs, and works will be recorded here.
+Work experience
+{1}, since age {2}
+{1}, age {2}{3}
+to {1}
+With honors
+{1} course
+Awards
+for "{1}"
+Skills
+School
+Work
+Freelance
+Stage
+Resume
+You are in prison. This menu opens again after your release. Manage your sentence in Actions, Prison tab.
+You are retired with {1} per year.
+Finish or leave school first to work full-time. Part-time work is in the School tab from age 15.
+{1} · year {2}
+#1720
+per year
+Career ladder
+Next
+, about {1}. {2}
+Requires {1} more years in this position.
+Average KPI must reach {1}.
+Chance of a promotion {1}.
+You are at the top of this path.
+State of the company
+Thriving
+Shaky
+Close to shutting down
+Offer from {1}
+{1}, up {2}%. Valid until the end of the year.
+Move there
+Use it to ask for a raise
+KPI, target {1}
+{1} focus points left. Each focus adds stress.
+No focus points left. Age up one year to refill.
+Focus
+#1740
+Work pace
+This year's project
+Choose one. The harder it is, the bigger the bonus and the risk.
+{1} successful, {2} failed
+Opens in the second year
+· bonus {1}
+· safe
+People at the office
+You have socialized enough this year.
+A close team raises your KPI and lowers your stress. {1} interactions with coworkers left.
+Your boss · {1}. {2}
+Invite {1} to lunch
+Coworkers
+· hostile to you
+· your friend
+Make friends
+Chat
+Help
+Ask for help
+Compete
+#1760
+Boss and HR
+Ask for a raise, {1}
+Ask for a promotion
+Top position
+Take leave
+No leave left
+Take it easy
+Look for another company
+Answer the offer first
+Applications already sent
+Resign
+Resign from your job?
+You will lose your salary of {1} per year.
+Choose a perk, {1} points
+One point for each promotion and every four years of work. Lasts forever, on every path.
+Your perks
+No suitable jobs yet. Your age, diploma, or intelligence has to go up first.
+Return as {1}
+Ladder and your chances
+Top salary
+#1780
+Pressure
+High
+Apply, chance {1}
+{1} {2} paths not open yet
+View
+Requires: {1}
+Change path
+{1} open
+Job openings
+More orders, lower pay
+Balanced orders and pay
+Fewer orders, 30% higher pay
+Rare orders, 70% higher pay, pickier clients
+Freelancing opens at age 16.
+Relies on {1}{2}
+· experience {1}
+Start
+Change field
+Choose a field
+{1} · relies on {2}
+#1800
+Projects
+Reviews
+None yet
+Regular clients
+Client rating
+Next: {1}
+Order board
+{1} energy left this year. Quick uses 1, careful uses 2 with better results.
+You are out of energy. Age up one year to refill.
+No orders left.
+for {1} · {2}{3}
+· regular client
+Quick, ±{1}★
+Careful, ±{1}★
+Promote your services
+Already promoted this year
+How you work
+Rate
+Equipment: {1}
+Buy {1} equipment, {2}
+#1820
+{1} equipment: {2}
+There is nothing better than this.
+Your regular clients: {1}. They pay 15% more.
+Start an agency
+Your name is big enough to hire other people. Your agency appears in the Business tab.
+Start, {1}
+Icon
+Big star
+Famous
+Rising star
+Getting known
+The stage opens at age 8.
+· fits your talent
+Commit
+Change path or quit
+Quit the stage
+Quit the stage?
+Your fame will fade slowly. Your works and royalties stay yours.
+Choose a path to fame
+Works
+#1840
+Contracts
+Public image
+Fans
+Practice
+Enough practice
+Post something
+Enough for this year
+Fan meeting, {1}
+Creative room
+Two works per year is the maximum.
+{1} works left this year.
+Genre
+You have made {1} works in this genre.
+You have never tried it.
+Effort
+Title, can be left empty
+Random title
+Estimated quality
+Excellent
+Decent
+#1860
+Risky
+Requires {1} fame
+Casting chance {1}
+Costs {1}
+No cost
+Your rival
+{1} is ahead of you.
+You are ahead.
+You are neck and neck.
+{1} · fame {2}, you {3}
+Collaborate: closeness 50+
+Mock in the media
+Media and image
+TV interview
+Cause a sensation
+Charity event, {1}
+PR team, {1}
+An artist manager joins you. There will be more ad offers.
+You part ways with your manager.
+Hire a manager
+#1880
+Ad contracts
+{1} years{2}
+· problematic brand
+Sign
+Running, {1} years left
+Your works
+{1} · quality {2}
+Income {1}
+You start school at age 6. For now, enjoy your naps.
+Has not finished {1}
+Attend {1} for a year to open more jobs.
+Enroll in {1}, {2}
+From age 16
+You are out of time
+{1}graduates in {2} years
+Rank
+{1} out of 32
+Grades
+Popularity
+GPA
+#1900
+Internship
+Thesis, starts in the last 2 years
+Thesis
+Plan your time
+You have no time left this year. Age up one year to refill.
+{1} of {2} time left. All activities below share the same time.
+, core of your major
+Study
+Used up
+Enough
+Work on the thesis
+Thesis finished
+Student organization
+Student exchange, {1}
+Exchange: GPA 2.72+
+Exchange: not enough money
+Hang out with friends
+Enough hanging out
+Part-time job
+Enough work
+#1920
+Skip school
+One real question. Answer correctly to raise your grades, without using time.
+Take the quiz
+Your closest {1}
+Ask for guidance
+{1} needs a rest
+Ask for a recommendation letter
+Recommendation: closeness 68+
+The recommendation letter is ready. University selection score +6.
+{1} club
+Club
+Choose one. Clubs open competitions, and winning makes scholarships easier to get.
+Standing
+Practice
+{1}, chance {2}
+Competition: standing 20+
+Enter the competition
+Change club
+(your talent)
+Change schools
+#1940
+Free
+Paid by family
+Merit scholarship
+Move here
+Requires grade {1}
+Your family can't afford it yet
+Drop out
+Drop out of school?
+You can enroll again later, but your family will be disappointed.
+Quit
+Apply to university
+Selection uses your intelligence, latest grades, and the subjects that match the major.
+Level
+Vocational (Diploma), 3 years
+University (Bachelor), 4 years
+Graduate school (Master), 2 years
+Payment
+Student loan
+Pay yourself
+Ask your parents
+#1960
+Scholarship (requires a higher score)
+Your selection score
+{1}, minimum {2}
+{1} {2} also counts, your grade is {3}. Costs {4} per year.
+You will almost certainly pass.
+Your chances are good.
+Maybe, with luck.
+Still far away.
+Apply
+Applications closed this year
+Short courses
+{1} certificates
+Certificates improve your job applications, freelance quality, and related businesses. {1} courses left this year.
+Join, chance to pass {1}
+Enough for this year
+People
+Dating
+Family tree
+Will
+The dating menu opens at age 18.
+#1980
+There are no dates behind bars.
+Expecting a baby
+Your baby will be born next year.
+Still with you
+Grief fades with time. Remembering and counseling help ease it.
+Grief
+{1}, age {2}{3}
+, sick: {1}
+Look for new friends
+Met enough people this year
+{1} people, out of touch for a long time
+In loving memory
+{1} people who have passed away
+age {1}
+Remembering {1}
+{1}, {2}. Personality: {3}.
+Died at age
+What you felt
+The grief that remains
+Remember
+#2000
+You have already remembered them this year.
+Close
+Edit {1}
+Appearance
+{1}, age {2}{3}. Personality: {4}{5}.
+, from a {1} family
+Mood:
+Income about {1} per year.
+Sick:
+, year {1}
+Child's name
+Give a name
+From prison you can only keep in touch by letter.
+Pay for treatment, {1}
+Receiving treatment
+Treatment: requires {1}
+You have met often enough this year.
+Gifts
+Ask for money
+Relationship
+#2020
+No ring
+Silver ring
+Diamond ring
+Propose: {1}{2}
+You are still married to {1}.
+Prenuptial agreement (your wealth is safe in a divorce, but it can cause offense)
+Simple ceremony
+Reception
+Luxury party
+Married for {1} years{2}.
+, with a prenuptial agreement
+, without a prenuptial agreement
+Use a divorce lawyer, {1}
+Try for a baby
+Expecting a baby
+Try again next year
+Get divorced?
+Break up?
+Division of property about {1}.
+You will end your relationship with {1}.
+#2040
+Divorce
+Break up
+Edit with God Mode
+{1}, together for {2} years
+Manage relationship
+Dating app
+Look for a partner
+You are still with {1}. Dating in secret has consequences.
+Three new candidates every time you search.
+Search, {1}
+Take a break this year
+{1}, personality: {2}{3}
+Ask on a date, chance {1}
+The orphanage checks your karma, stress, and criminal record.
+From age 25
+· played
+The {1} family
+{1} members, you are generation {2}
+The ancestors
+{1}, died at age {2}
+#2060
+You can write a will from age 18.
+Inheritance plan
+Net inheritance {1} after tax {2}{3}
+, your spouse receives {1}
+Split equally
+Favor one child
+90% to charity
+Your will is updated.
+Main heir
+Possible successors
+No children or grandchildren yet. Without a successor, the dynasty ends with you.
+A body that can't go on
+Time turns back to age {1}.
+--tinggi

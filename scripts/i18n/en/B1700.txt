@@ -1,0 +1,110 @@
+#1700
+You and {n} look for animal shapes in the clouds.
+You play outside with {n} until evening.
+You whisper to {n} about the monster in the wardrobe.
+You tell {n} your biggest secret of the week.
+You tell {n}: "Your drawing is the best in the world."
+You clap the loudest for {n}.
+You tell {n}: "You run so fast!"
+You make a funny face in front of {n}.
+You put a bucket on your head and walk toward {n}.
+You make up a song about farts for {n}.
+You help {n} pick up toys.
+You help {n} look for a missing sock.
+You hide {n}'s sandals.
+You startle {n} from behind the curtain.
+You swap {n}'s {minum} with tap water.
+You remind {n} not to bite people.
+You scold {n} for not sharing.
+You tell {n}: "You smell."
+You snatch a toy from {n}'s hands.
+You tell {n}: "You can't play with us."
+#1720
+You apologize to {n} while staring at the floor.
+You offer {n} your last {jajan}.
+You buy {n} a {jajan}.
+Indonesia
+Malaysia
+Singapore
+Japan
+South Korea
+North Korea
+India
+United States
+England
+Netherlands
+The Hague
+Brazil
+Philippines
+Thailand
+Vietnam
+China
+Australia
+#1740
+Saudi Arabia
+Turkey
+Egypt
+Cairo
+Nigeria
+Kenya
+France
+Germany
+Italy
+Rome
+Mexico
+Argentina
+Spain
+Greece
+Athens
+Sweden
+Russia
+Moscow
+Canada
+Peru
+#1760
+Morocco
+South Africa
+New Zealand
+Iran
+Tehran
+KPI rises faster, and so does stress
+Stress drops every year, KPI is a little slower
+Charismatic
+Relationships and image improve more easily
+Living costs 20% lower
+Extravagant
+Living costs rise, happiness rises a little
+Reckless
+Risky actions succeed more often, your body pays for it
+Honest
+Karma slowly rises, bad at crime
+Cunning
+Crime and negotiation go more smoothly, karma drops
+Resilient
+Illness and aging are slower
+#1780
+Anxious
+Stress rises easily, but accidents are rare
+Romantic
+Love lasts longer
+Bookworm
+School grades and smarts rise faster
+None
+Learn from zero, like most people
+Music
+Music works have much higher quality
+Acting
+Movies and soap operas have higher quality
+Business
+Business profit +25%
+Your body lasts longer, strong in an athlete's career
+Learns fast, strong in research and medicine
+Speaking
+Strong in interviews, politics, and content
+Nimble hands
+Strong in theft and heists
+#1800
+Market instinct
+Can sense where the market goes next year
+stubborn
+hardworking

@@ -4,6 +4,7 @@ import { ingat, ageUp, die, prune, resolve, type Resolved } from '../core/engine
 import { settleCash } from '../core/effects';
 import { checkChallenge } from '../data/challenges';
 import { catatLihat, readProfile, readSlot, rewind, SLOTS, snapshot, writeProfile, writeSlot, type SaveFile, type Snap } from '../core/save';
+import { muatBahasa, type Bhs } from '../i18n';
 import { setMuted, sfx } from './sfx';
 
 export type PanelId = 'karier' | 'harta' | 'relasi' | 'aksi' | 'alat';
@@ -49,6 +50,8 @@ export function freeSlot() { for (let i = 0; i < SLOTS; i++) if (!readSlot(i)) r
 export function go(p: PanelId | null, tab?: string) { ui.edit = null; ui.toast = null; ui.panel = p; if (p && tab) ui.tabs[p] = tab; sfx('tap'); paint(); }
 export function confirm(title: string, text: string, ok: string, fn: () => void) { ui.ask = { title, text, ok, fn }; paint(); }
 export function applyPrefs() { setMuted(ui.profile.muted); const r = document.documentElement; if (ui.profile.theme !== 'auto') { r.dataset.theme = ui.profile.theme; r.dataset.own = '1'; } else if (r.dataset.own) { delete r.dataset.theme; delete r.dataset.own; } }
+/** Ganti bahasa seketika; bila kamus gagal diunduh, bahasa lama dipertahankan. */
+export async function gantiBahasa(b: Bhs) { if (await muatBahasa(b)) { setPref({ bahasa: b }); sfx('tap'); } else toast({ t: 'Bahasa itu belum bisa dimuat. Periksa sambungan internetmu, lalu coba lagi.', tone: 'bad' }); }
 export function setPref(p: Partial<typeof ui.profile>) { Object.assign(ui.profile, p); writeProfile(ui.profile); applyPrefs(); paint(); }
 ingat(ui.profile.lihat);
 addEventListener('pagehide', saveNow); document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });

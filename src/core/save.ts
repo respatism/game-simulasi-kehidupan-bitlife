@@ -10,7 +10,7 @@ import { lengkapiKarier } from '../systems/career';
 /** Snapshot otomatis berbagi log dengan garis waktu aktif (hanya menyimpan panjangnya) agar hemat ruang. */
 export interface Snap { age: number; year: number; label: string; manual: boolean; life: Life; logLen: number }
 export interface SaveFile { app: 'lakon'; v: 1; savedAt: number; life: Life; snaps: Snap[] }
-export interface Profile { muted: boolean; theme: 'auto' | 'light' | 'dark'; done: Record<string, { name: string; age: number; assisted: boolean }>; last: number; /** id event yang pernah dilihat, terbaru di akhir */ lihat: string[] }
+export interface Profile { muted: boolean; theme: 'auto' | 'light' | 'dark'; done: Record<string, { name: string; age: number; assisted: boolean }>; last: number; /** id event yang pernah dilihat, terbaru di akhir */ lihat: string[]; /** bahasa pilihan pemain; kosong berarti mengikuti perangkat */ bahasa?: string }
 export const SLOTS = 6;
 const mem = new Map<string, string>();
 export let persistent = true;

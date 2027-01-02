@@ -13,7 +13,7 @@ export interface Ciri { nama: string; grup: 'Wajah' | 'Mata' | 'Rambut' | 'Hiasa
 const warna = (w: string[], n: string[]) => ({ warna: w, pilih: n });
 export const CIRI: Record<KunciRupa, Ciri> = {
   kulit: { nama: 'Warna kulit', grup: 'Wajah', urut: URUT_KULIT, ...warna(KULIT, ['Gading', 'Kuning langsat', 'Sawo muda', 'Sawo matang', 'Cokelat', 'Cokelat tua', 'Porselen', 'Gelap pekat']) },
-  muka: { nama: 'Bentuk muka', grup: 'Wajah', pilih: ['Oval', 'Bulat', 'Kotak', 'Hati', 'Panjang'] },
+  muka: { nama: 'Bentuk muka', grup: 'Wajah', pilih: ['Oval', 'Bulat', 'Kotak', 'Bentuk hati', 'Panjang'] },
   hidung: { nama: 'Hidung', grup: 'Wajah', pilih: ['Mungil', 'Mancung', 'Lebar', 'Bulat', 'Bangir'] },
   bibir: { nama: 'Bibir', grup: 'Wajah', pilih: ['Tipis', 'Sedang', 'Penuh', 'Busur'] },
   ciri: { nama: 'Ciri khas', grup: 'Wajah', pilih: ['Tanpa', 'Bintik matahari', 'Tahi lalat', 'Lesung pipi', 'Bekas luka', 'Tanda lahir'] },

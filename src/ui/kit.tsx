@@ -2,6 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Delta, Life, Tone } from '../core/types';
 import { money } from '../core/util';
+import { rtl } from '../i18n';
 import { life, paint, selesaiEdit, ui } from './store';
 
 export function Btn({ children, on, off, why, kind = '', wide }: { children: ComponentChildren; on: () => void; off?: boolean; why?: string; kind?: '' | 'main' | 'danger' | 'ghost'; wide?: boolean }) {
@@ -13,7 +14,7 @@ export function Card({ title, sub, side, icon, children, tone }: { title?: Compo
 export const Acts = ({ children }: { children: ComponentChildren }) => <div class="acts">{children}</div>;
 export function Bar({ v, max = 100, label, text, mark, tone }: { v: number; max?: number; label: string; text?: string; mark?: number; tone?: string }) {
   const p = Math.max(0, Math.min(100, (v / max) * 100));
-  return <div class={`bar ${tone ?? ''}`}><span>{label}</span><b>{text ?? Math.round(v)}</b><i role="progressbar" aria-label={label} aria-valuenow={Math.round(p)}><em style={{ width: p + '%' }} />{mark !== undefined && <u style={{ left: mark + '%' }} />}</i></div>;
+  return <div class={`bar ${tone ?? ''}`}><span>{label}</span><b>{text ?? Math.round(v)}</b><i role="progressbar" aria-label={label} aria-valuenow={Math.round(p)}><em style={{ width: p + '%' }} />{mark !== undefined && <u style={{ insetInlineStart: mark + '%' }} />}</i></div>;
 }
 /** Elemen yang sudah memakai gerakan mendatar sendiri; geseran yang dimulai di sini tidak memindahkan tab. */
 const DIAM = 'input,select,textarea,.line,.tabs,.mz,.gulir';
@@ -26,7 +27,7 @@ export function useGeser(area: () => HTMLElement | null | undefined, keys: strin
     const mulai = (e: TouchEvent) => { const a = e.target as Element; aktif = e.touches.length === 1 && !a.closest(DIAM) && !bisaGeser(a, el); x = e.touches[0].clientX; y = e.touches[0].clientY; t = e.timeStamp; if (x < 20 || x > innerWidth - 20) aktif = false; };
     const gerak = (e: TouchEvent) => { if (!aktif) return; if (e.touches.length > 1) { aktif = false; return; } const dx = Math.abs(e.touches[0].clientX - x), dy = Math.abs(e.touches[0].clientY - y); if (dy > 14 && dy > dx) aktif = false; };
     const selesai = (e: TouchEvent) => {
-      if (!aktif) return; aktif = false; const dx = e.changedTouches[0].clientX - x, dy = Math.abs(e.changedTouches[0].clientY - y); const cepat = e.timeStamp - t < 280;
+      if (!aktif) return; aktif = false; const dx = (e.changedTouches[0].clientX - x) * (rtl() ? -1 : 1), dy = Math.abs(e.changedTouches[0].clientY - y); const cepat = e.timeStamp - t < 280;
       if (Math.abs(dx) < (cepat ? 40 : 70) || Math.abs(dx) < dy * 1.6) return;
       const { keys, cur, set } = now.current; const to = keys[keys.indexOf(cur) + (dx < 0 ? 1 : -1)]; if (!to) return; set(to);
     };
@@ -41,9 +42,9 @@ export function Tabs({ list, cur, set }: { list: [string, string][]; cur: string
   useLayoutEffect(() => {
     const b = r.current!, a = b.querySelector<HTMLElement>('[aria-selected=true]'); if (a) b.scrollTo({ left: a.offsetLeft - (b.clientWidth - a.offsetWidth) / 2, behavior: dulu.current === cur || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
     if (dulu.current === cur) return; const p = b.parentElement!; const i = list.findIndex(x => x[0] === dulu.current), j = list.findIndex(x => x[0] === cur); dulu.current = cur;
-    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) for (const c of p.children) if (c !== b) c.animate?.([{ transform: `translateX(${j > i ? 28 : -28}px)`, opacity: 0.2 }, { transform: 'none', opacity: 1 }], { duration: 170, easing: 'ease-out' });
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) for (const c of p.children) if (c !== b) c.animate?.([{ transform: `translateX(${j > i !== rtl() ? 28 : -28}px)`, opacity: 0.2 }, { transform: 'none', opacity: 1 }], { duration: 170, easing: 'ease-out' });
   }, [cur]);
-  const key = (e: KeyboardEvent) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; const to = d && list[list.findIndex(x => x[0] === cur) + d]; if (!to) return; e.preventDefault(); set(to[0]); requestAnimationFrame(() => r.current?.querySelector<HTMLElement>('[aria-selected=true]')?.focus()); };
+  const key = (e: KeyboardEvent) => { const d = (e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0) * (rtl() ? -1 : 1); const to = d && list[list.findIndex(x => x[0] === cur) + d]; if (!to) return; e.preventDefault(); set(to[0]); requestAnimationFrame(() => r.current?.querySelector<HTMLElement>('[aria-selected=true]')?.focus()); };
   return <div class="tabs" role="tablist" ref={r} onKeyDown={key}>{list.map(([k, l]) => <button type="button" role="tab" key={k} aria-selected={k === cur} tabIndex={k === cur ? 0 : -1} onClick={() => set(k)}>{l}</button>)}</div>;
 }
 export function Deltas({ d, s }: { d?: Delta[]; s: Life }) {

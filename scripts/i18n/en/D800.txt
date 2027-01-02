@@ -1,0 +1,923 @@
+#800
+"We will contact you." They never do.
+Be confident
+Your smile closes the session. You are hired.
+Your confidence comes across as arrogance.
+Exaggerate your experience
+They are impressed. You are sweating.
+They call your fake reference.
+Courtroom
+You are charged with: {crime}. You could get around {severity} years.
+Use a public defender
+The defense is short, but it is enough.
+Your lawyer gets your name wrong twice.
+A skilled lawyer
+The main evidence is declared inadmissible. You are free!
+Your lawyer manages to reduce your sentence.
+An elite legal team
+The prosecutor drops the charges.
+Even they can't save you completely.
+Plead guilty
+The judge is lenient because of your honesty.
+#820
+A knock at five in the morning
+"Police! Open the door!"
+Surrender
+Your hands are cuffed.
+Serial crime
+Jump out of the window
+You escape across the neighbor's roof.
+They are already waiting below.
+Resisting arrest
+Bribe the commander
+"Wrong address," says the commander, folding the envelope.
+The commander is an honest person.
+Bribery and serial crime
+Heist night
+The crew is in position. The target: {target}. A guard appears off schedule.
+Wait for the guard to pass
+The three longest minutes of your life. The guard passes.
+The delay makes the crew nervous.
+Create a distraction
+The sound of a breaking bottle works.
+#840
+The guard calls for backup.
+Call it off tonight
+You retreat. The plan is still intact.
+Inside the vault
+The vault is open. You have two minutes left.
+Take enough, then leave
+Discipline is the key.
+Empty everything
+The bags are very heavy.
+First word
+Everyone crowds around you. Your mouth opens, and out comes...
+"Mama"
+Your mother cries with happiness and calls all the relatives.
+"Papa"
+Your father records it twelve times.
+"No"
+It is your favorite word for the next two years.
+The holes in the wall
+There are two little holes in the wall, just right for your fingers.
+Put a finger in
+#860
+You get a shock and cry loudly.
+Luckily the power is out.
+Crawl away
+The best decision of your life so far.
+A new member
+Your mother comes home with a small crying bundle. You have a new sibling!
+Kiss the baby's forehead
+The baby holds your finger.
+Ask to swap it for a kitten
+Your mother laughs. Request denied.
+A giant canvas
+The living room wall is clean and white. The crayons are in your hand.
+Paint a masterpiece
+Your mother is angry, but your father takes a photo of it.
+Your parents put a frame around that part of the wall.
+Just use paper
+Your drawing goes up on the fridge.
+A kitten in the rain
+A wet kitten is meowing in front of your gate.
+Bring it home
+#880
+Your parents give in. The cat sleeps at your feet every night.
+Your father is allergic. A neighbor adopts the cat.
+Feed it, then leave
+It follows you to the end of the alley.
+Its voice follows you into your dreams.
+A sound under the bed
+There is a scratching sound under your bed.
+Check with a flashlight
+Only socks and a missing toy car. You feel brave.
+Run to your parents' room
+You sleep in the middle, the safest place in the world.
+Hide under the blanket
+You don't sleep until dawn.
+Lost
+Your mother's hand slips away in a shopping mall in {kota}. Everyone looks like a giant.
+Find a security guard
+Your name is announced over the loudspeaker. Your mother comes running.
+Play in the toy store
+You are found two hours later, happy, inside a shelf of dolls.
+Cry
+#900
+An old lady buys you ice cream until your mother arrives.
+High fever
+Your temperature is 39.5 degrees. Your mother holds out a bitter medicine.
+Swallow it
+The bitterness is short, the recovery is quick.
+Hide it in a flowerpot
+Your fever lasts two weeks. The flower wilts too.
+The class bully
+A big kid takes your lunch every day and calls you "cracker".
+Fight back
+You win. Your lunch is never touched again.
+You lose, but nobody thinks you are weak anymore.
+Tell the teacher
+The teacher steps in. Some friends call you a snitch.
+Have a calm talk
+It turns out the big kid never gets any lunch from home. You become friends.
+The big kid laughs and takes your shoes too.
+Say nothing
+You learn to eat your lunch in the bathroom.
+The answer sheet
+#920
+Math exam. Your classmate's answer sheet is wide open.
+Cheat
+Your score is perfect. It tastes a little bitter.
+The teacher tears up your exam in front of the class.
+Do it yourself
+Your brain works hard and succeeds.
+The questions are hard. At least you are honest.
+Science fair
+Your school is looking for someone to enter the city science fair.
+Build a trash-sorting robot
+Your robot wins first place!
+Your robot sorts the judge's shoe.
+Build a volcano
+A classic. The judges yawn, but the eruption is good.
+Skip it
+You watch from the back row.
+A letter in the drawer
+You have a crush on a classmate. The letter is written, it only needs to be given.
+Give the letter
+A shy smile. You become good friends.
+#940
+The letter is read out loud during recess.
+Just keep it
+You find it again twenty years later.
+Behind the cafeteria
+Some older students hold out a cigarette. "Try it, you're not scared, are you?"
+Try one puff
+You cough until you cry. They laugh.
+Your mother smells smoke on your uniform.
+You leave. The next day one of them quits too.
+{osis} election
+Your friends push you to run for {osis}.
+Promise to fix the bathrooms
+You win by a landslide and really do fix them.
+You lose narrowly by seven votes.
+Promise every Friday off
+You win, then everyone hates you for breaking your promise.
+Even your own voters know it is impossible.
+You choose to take a nap.
+Voices from the kitchen
+Your parents are arguing about money. Their voices come through the wall.
+#960
+Go down and ask them to stop
+They fall silent, then hug you.
+You are told to go back to your room.
+Play loud music
+You learn a whole album by heart that night.
+Save your pocket money
+Your mother finds your envelope and cries.
+Free candy?
+The owner of the {warung} goes to the back. An open candy jar stands in front of you.
+Take a handful
+Sweet. Your heart is pounding.
+The owner of the {warung} turns out to be your mother's friend.
+Wait and pay
+The owner of the {warung} gives you two extra candies.
+End-of-year show
+The art teacher picks you to perform in the school show.
+Sing a solo
+The hall is silent, then bursts into applause.
+The microphone dies in the middle of the song, but you keep singing.
+Play the tree
+#980
+The most convincing tree in the history of the school.
+A producer in the audience gives you a business card.
+Pretend to be sick
+You watch from the nurse's office.
+A head for business
+Your friends are always hungry in third period. You see an opportunity.
+Sell {jajan} made by your mother
+Sold out in ten minutes every day.
+The school cafeteria reports you as a competitor.
+Sell cheat sheets
+Business is good until next semester.
+You are suspended for a week.
+Treat them
+Your pocket money is gone, your friends have multiplied.
+A long slope
+The brakes squeak, the slope is steep, your friends are watching.
+Go down without brakes
+Wind, screams, and victory.
+Your arm is broken. The cast is covered in signatures.
+Walk the bike down
+#1000
+Your knees are intact, your pride is a little scratched.
+Invitation to a brawl
+An older student hands out belts. "After school, under the bridge."
+The older students want to "settle things" with the school next door. "After school, under the bridge."
+You come home with bruises and shame.
+The police come. Your parents pick you up from the police station.
+Take another way home
+The next day three of your friends' seats are empty.
+Tell a teacher
+The brawl is called off. Nobody knows it was because of you.
+Family recipe
+{n} invites you to learn to cook a recipe passed down through generations.
+Learn it seriously
+You finally know the secret: a little sugar at the end.
+Say you're busy
+{n} cooks alone that night.
+Rumors
+Embarrassing gossip about {n} is going around. Everyone waits for your comment.
+Defend {n}
+{n} will never forget this.
+#1020
+Add some spice
+You are the center of attention, {n} eats alone.
+{n} hears your silence too.
+Olympiad
+You are chosen for the national academic olympiad.
+Lock yourself in and study
+A gold medal! Universities start to notice you.
+You come home without a medal but with new friends.
+Politely decline
+Your teacher is disappointed all semester.
+Braces
+The dentist recommends braces for two years.
+Get them
+It hurts, then your smile is straight.
+You like your smile the way it is.
+One more round
+Two in the morning. There is a test tomorrow. Your team needs one more round.
+You win. You fall asleep on the test paper.
+Sleep
+You wake up fresh and your team drops in rank.
+#1040
+Red spots
+Your body is covered in itchy spots.
+Resist scratching
+A full week of torture, no scars.
+Scratch all you want
+Relief for a moment, scars for years.
+The new student
+A transfer student stands awkwardly in front of the class. The seat next to you is empty.
+Offer the seat
+You get along right away.
+Put your bag on the seat
+The new student sits in the back, alone.
+Tutoring offer
+Your teacher suggests extra lessons before the final exam.
+Take the lessons
+Formulas that used to look like spells now make sense.
+Study with friends
+Half studying, half laughing.
+Trust fate
+Fate says: retake.
+#1060
+Somehow, you get lucky.
+Night sirens
+Sirens wail in {kota}. The neighbors run to the basement with blankets and cats.
+Someone tells a story until the siren stops. You fall asleep before the end.
+That hand doesn't let go of you until morning.
+You tell a story until the siren stops. Nobody remembers the ending.
+You make it in time, out of breath.
+Stay in bed
+Your windows shake until morning.
+The line for water and bread
+The aid truck only has enough for half the line.
+Give your place to a mother
+She saves half her bread for you.
+Take your share
+Today your family eats.
+Help hand things out
+You now know the names of everyone on this street.
+Not delivered
+Your message to {n} hasn't been delivered for two days.
+Search from shelter to shelter
+#1080
+You find your friend, who was out looking for you.
+Wait by the phone
+"I'm okay." The best words of the year.
+The bank limits withdrawals
+The currency falls again this morning. The line at the bank reaches the {warung}.
+Exchange it for gold now
+The price is crazy, but tomorrow it will be crazier.
+The gold turns out to be brass.
+Barter with the neighbors
+Eggs are traded for math lessons. A new economy is born.
+Stay calm and wait
+Its value slowly shrinks.
+Singing from the balcony
+Day 40 at home. Someone across the street starts to play {musik}.
+Sing along
+The whole street becomes one choir.
+The next day the window across the street answers with a drawing of a cat.
+Someone waves from behind the glass, with both hands.
+Two weeks later you have a high fever.
+The empty city is beautiful and frightening.
+#1100
+A check at the station
+Two officers are checking ID cards. You don't have residence papers.
+Turn around slowly
+You walk home for two hours, your heart still pounding.
+"Excuse me, one moment." They write down your name.
+Visit a legal aid office
+A young lawyer explains your rights and charges nothing.
+Ask fellow migrants for help
+A room, a job, a dining table.
+One suitcase
+A librarian in {kota} is collecting the stories of refugees and asks what was in your suitcase.
+The house key, photos, and a handful of soil. The room is silent.
+Just show the key
+Now it is displayed behind glass, next to your name.
+Help a family that has just arrived
+You repeat the first word that once helped you: "{sapaan}"
+First porridge
+An airplane-shaped spoon is approaching your mouth.
+Open your mouth
+The plane lands safely.
+#1120
+Spit it out
+Your father is now orange.
+Grab the spoon
+You feed the floor, and the floor is full.
+A great discovery
+You just realized that you have a pair of feet.
+Bite your big toe
+It tastes like you.
+Kick the blanket
+The blanket is crushed.
+A spinning thing
+The fan on the ceiling spins without ever getting dizzy.
+Keep staring
+You fall asleep with your mouth open.
+Talk to it
+It answers "wuuung". A quality conversation.
+The baby across from you
+There is another baby behind the glass. It copies everything you do.
+Kiss the baby
+The glass is cold, but the baby looks happy.
+#1140
+Hit the baby
+The baby hits back at the same moment.
+Look behind the glass
+Nobody is there. Your first mystery.
+First steps
+It is only four steps from the sofa to the table, and everyone holds their breath.
+Let go
+Three steps, then you sit down. The whole house cheers.
+You made it! Your mother cries on the table.
+Just crawl
+The old way is still the fastest.
+First haircut
+Scissors click near your ear.
+Sit nicely
+Your hair is neat, and one strand is kept in an envelope.
+Cry as loud as a siren
+Only the left side gets finished.
+The present and the box
+You get an expensive toy in a big cardboard box.
+Play with the box
+#1160
+It becomes a house, a ship, then a hat.
+Play with the toy
+The batteries run out within an hour.
+Sit on both
+You are a little ruler on a cardboard throne.
+Water is falling from the sky, and nobody seems worried.
+Reach out your hand
+A drop lands on your palm. You keep it until it dries.
+Hide in your mother's neck
+From there the thunder sounds like snoring.
+A tiny parade
+A line of ants passes by, carrying crumbs of your cookie.
+Follow them
+The trail ends at a crack in the floor. You wait for half an hour.
+Give them more crumbs
+Word spreads. Tomorrow the whole village comes.
+Blow on them
+The line breaks up, then lines up again.
+The favorite doll
+Your doll smells bad, and someone puts it in the washing machine.
+#1180
+Wait in front of the machine
+You wave every time it spins by.
+Cry until it's dry
+It comes back smelling nice and slightly bald.
+Find a replacement
+A wooden spoon is your best friend for the afternoon.
+The missing key
+The whole family is looking for the motorcycle key. You know exactly where it is.
+Point at your diaper
+Everyone falls silent, then laughs.
+Keep quiet and watch
+They find it two days later.
+Grandfather's glasses
+Your grandfather holds you, and his glasses sparkle.
+Pull
+The frame is now crooked. Your grandfather wears it like that for years.
+Grab his nose
+He pretends that his nose has come off.
+The nap war
+The curtains are closed and a soft song is playing. You recognize this trap.
+#1200
+You wake up with pillow lines on your cheek.
+Stand up in the crib
+You last forty minutes and collapse standing up.
+Sing back
+It is your babysitter who falls asleep.
+The endless roll
+The toilet paper roll is exactly as high as your hand.
+Pull it all out
+The living room becomes a cloud.
+Eat a little
+It tastes like nothing at all.
+Hug the roll
+It is very soft. You take a nap together.
+The sound button
+You discover that a scream in the bathroom can be heard twice.
+Scream again
+You test the echo for twenty minutes.
+Whisper
+The echo whispers too. You get goosebumps.
+A yellow slice
+#1220
+Someone playfully gives you a slice of lemon.
+Lick it
+Your face is recorded and replayed at every family gathering.
+Lick it again
+Strangely, you like it.
+Throw it
+Right into a guest's glass.
+The crowing creature
+A chicken walks onto the porch and looks at you with one eye.
+Chase it
+You lose on speed, but win on enthusiasm.
+Share a cookie
+The chicken comes every morning from then on.
+Freeze
+The chicken leaves as the winner.
+Soap bubbles
+Bubbles float in the yard, in rainbow colors.
+Pop them all
+You are the most feared hunter in the yard.
+Catch just one
+#1240
+It disappears in your palm, and you look for it behind your hand.
+Your burp smells of soap.
+A new tooth
+Your gums itch, and the wooden chair looks delicious.
+Bite the chair
+Your tooth marks are still there today.
+Bite your father's finger
+Your father screams, then is proud.
+Hello?
+A phone is lying there unguarded.
+Press all the buttons
+You call your father's boss and breathe heavily.
+Put it in the aquarium
+The fish now have a signal.
+Everyone praises you far too much.
+Who is that?
+Everyone calls you by eleven different names.
+Look at the one with the food
+A strategy you still use as an adult.
+Look at everyone
+#1260
+Your neck is sore, your heart is full.
+A small ocean
+Your rubber duck is waiting in the bathtub.
+Make waves
+The bathroom floor takes a bath too.
+Rescue the duck
+You are a responsible captain.
+Refuse the bath
+Your smell enters every room before you do.
+The dark follower
+A dark figure sticks to your feet wherever you go.
+Run from it
+It is just as fast.
+Ask it to dance
+It is the perfect dance partner.
+Step on its head
+It isn't angry at all.
+The heavily powdered aunt
+A guest wants to kiss you, and the perfume arrives first.
+Give in
+#1280
+There is lipstick on your cheek until evening.
+Sneeze at the right time
+The best defense.
+Hold out your foot
+The guest happily kisses your sock.
+Squeaky shoes
+Your new shoes squeak with every step.
+Walk without stopping
+The whole street knows where you are.
+Take them off and bite them
+The sound is even funnier from inside your mouth.
+A lamp in the sky
+A round moon hangs over the neighbor's roof.
+Ask for it
+Your father climbs on a chair and pretends he can almost reach it.
+Point and talk
+Your new word: "moom".
+A mountain in the house
+Someone forgot to close the stair gate.
+Climb
+#1300
+You reach the top and don't know how to get down.
+You roll down three steps.
+Call someone
+You are carried up like royalty.
+First dance moves
+The neighbors are playing {musik}, and your knees move on their own.
+Dance
+The video becomes a family favorite.
+Clap
+Always a little late, always with all your heart.
+The light in the fridge
+The fridge door is open and the light is on.
+Put your head in
+A small cold world that smells of cheese.
+Take an egg
+It turns out that eggs don't bounce.
+Close it and peek
+You try to catch the moment the light goes out.
+The sock thief
+You keep losing one sock, and you are the thief.
+#1320
+Hide them in a flowerpot
+Someone plants eleven socks without knowing.
+Hand them all over
+The day is remembered as harvest day.
+Why?
+You discover the most powerful word in the world.
+Ask seventeen times
+Your father's final answer: "because that's how it is".
+Ask once, listen well
+Now you know why ice melts.
+Answer it yourself
+In your opinion, because the clouds are hungry.
+Your own hair salon
+Scissors, a mirror, and bangs that you think are too long.
+Cut your bangs
+There is a new window on your forehead.
+Cut the doll's hair
+The doll now has a very bold look.
+Give back the scissors
+The adults sigh with relief.
+#1340
+Someone in the wardrobe
+The wardrobe door is open a little, always a little.
+Give it a name
+Its name is Bobo. It is shy.
+Block it with a chair
+The chair has moved in the morning. Maybe the cat.
+Go in and sit down
+It turns out to be calm, dark, and smells of mothballs.
+Mud kitchen
+The rain has just stopped and the soil in the yard is ready to use.
+Make mud cakes
+You open a shop with one customer: a frog.
+Jump in the puddle
+Even your back is wet.
+Watch from the window
+The frog looks disappointed.
+The broccoli trial
+One piece of broccoli is left on your plate. Nobody may leave the table.
+Swallow it like medicine
+You are free, and a little proud.
+#1360
+Smuggle it into your pocket
+Discovered on laundry day.
+Negotiate
+Half a broccoli in exchange for two bedtime stories.
+Who is that chair for?
+Your imaginary friend asks for a chair at the dinner table.
+Ask for a plate too
+Your mother really puts down a plate.
+Tell your friend to sit on the floor
+Your friend sulks for two days.
+Introduce your friend to everyone
+Your grandfather respectfully shakes hands with the air.
+Towel cape
+A towel around your neck, and a chair as high as a mountain.
+Fly
+You fly for almost one second.
+Rescue the cat
+The cat didn't ask for that.
+Patrol the yard
+Zero crimes, twelve ants.
+#1380
+Toilet mission
+The big day without diapers begins.
+Hold it until you get there
+The whole house applauds outside the door.
+Just water the plants
+The mango tree is now yours.
+Too late to run
+It's okay, even experts fail sometimes.
+Legs in the market
+At the market, your world is made of knees and baskets.
+Hold your mother's dress
+It turns out to be someone else's mother. Yours laughs until she cries.
+Help choose tomatoes
+You choose the ones that look most like faces.
+Greet the fish seller
+You get a shrimp as a gift.
+A lost balloon
+The string slips from your fingers and the balloon slowly rises.
+Wave goodbye
+You decide that it is going home.
+#1400
+Cry on the sidewalk
+The seller gives you another one, this time tied to your wrist.
+Chase it to the end of the street
+You learn that the sky has no end.
+The pretend doctor
+You get a toy stethoscope and the whole family is suddenly sick.
+Give everyone a shot
+Your father's diagnosis: too much rice.
+Treat the doll
+The button replacement surgery is a success.
+Listen to your own heart
+You hear "thump thump" and are amazed for an hour.
+The first lie
+The vase is broken. Your ball is in the middle of the pieces.
+Blame the wind
+The window is closed. Everyone looks at the window.
+You are hugged before anyone can scold you.
+Blame the ball
+The ball is punished for a week on top of the wardrobe.
+A winged guest
+#1420
+A butterfly lands on your knee and the whole world stops.
+Hold your breath
+It stays until the count of twenty.
+Catch it
+Your fingers are covered in wing dust, and you are sorry.
+Tell it your secret
+It flies away with it.
+Family photo
+"Look here, smile!" says the photographer.
+Stick out your tongue
+That is the photo they end up hanging on the wall.
+The stiffest smile
+You look like a tiny politician.
+Close your eyes
+In all eighteen photos.
+The makeup box
+Your mother's makeup box is open. The lipstick is bright red.
+Do your own makeup
+You are as beautiful as a confident clown.
+Do the cat's makeup
+#1440
+The cat never forgives you.
+Do the table leg's makeup
+The table leg now has lips.
+A giant trunk
+At the zoo, an elephant reaches out its trunk to you.
+Give it a banana
+The trunk is wet, warm, and very polite.
+Hide
+From behind your father's legs, it is still big.
+The elephant answers!
+Up to ten
+You are asked to count in front of the whole family.
+Count fast
+One, two, three, seven, ten! Loud applause.
+Count correctly
+Your aunts start to predict that you will be an engineer.
+Count backwards
+Nobody was ready for that.
+Sandcastle
+Your castle is almost finished and another child approaches with a shovel.
+#1460
+Build it together
+The castle now has two rulers.
+Guard the border
+You stand guard until you forget to play.
+Destroy it yourself
+It turns out to be the best part.
+Power cut
+The house is suddenly dark. Someone looks for a candle.
+Make a rabbit shadow
+The whole wall becomes a zoo.
+Count the sounds in the dark
+A gecko, a clock, your stomach.
+It turns out to be a guest. You get a hug back.
+A fish named Roti
+Your goldfish is floating and won't wake up.
+Hold a ceremony
+You sing the birthday song because it is the only one you know.
+Change the water
+It keeps sleeping. Your mother gently explains.
+Ask where it went
+#1480
+Nobody has the same answer.
+A watermelon in your stomach
+You swallow a watermelon seed. They say it will grow.
+Drink water to help it grow
+You check your ears every morning for leaves.
+Panic
+The doctor gives you an official letter: "No watermelon".
+Swallow another one
+So that the first one isn't lonely.
+Three wheels
+Your tricycle has a basket and a bell.
+Ride around the yard
+Forty laps. Grass no longer grows there.
+Become a courier
+You deliver stones to all the neighbors.
+Take the bell apart
+The inside is more interesting than the sound.
+One more story
+The book is closed. You have had water, been to the toilet, and aren't sleepy.
+Ask for one more
+#1500
+Your father falls asleep on page three.
+Tell one yourself
+A dragon, a sandal, and a confusing ending.
+A miracle, says the whole house.
+A pot on your head
+The pot fits your head perfectly, then won't come off.
+Shout from inside
+Your voice echoes bravely. Cooking oil solves it.
+Carry on with the day
+You eat lunch with a pot on your head.
+Knock for help
+The firefighters take a photo with you.
+Ice from the sky
+Hailstones bounce in the yard like marbles.
+Collect them in a bowl
+Your collection is gone before dinner.
+Taste one
+It tastes like cloud.
+Count them under the roof
+You reach the biggest number you know: many.
+#1520
+Coloring contest
+All the children color a gray elephant.
+Color it purple
+The judges give you the "Bravest" trophy.
+Color it gray
+So neat that nobody believes your age.
+Color the table
+The elephant leaves the paper.
+Too big to be carried?
+Your legs are tired and home is still far.
+Raise both arms
+You are carried, and the world becomes tall.
+Walk by yourself
+You arrive and fall asleep right on the doormat.
+Sit on the sidewalk
+The negotiations last eleven minutes.
+Gum in your hair
+The chewing gum was in your mouth. Now it is in your hair.
+Scissors
+There is a small heart-shaped hole.
+#1540
+Butter
+You smell of bread for three days.
+Hide it under a hat
+The hat is now part of you too.
+A friend's birthday
+There is a clown, a cake, and a present you have to give away.
+Hand over the present
+Your friend hugs you tighter than the present.
+Open the present yourself
+All the adults say "hey" at the same time.
+Stare at the clown
+The clown blinks first.
+The tail left behind
+A gecko falls, runs, and leaves its tail behind, still moving.
+Keep it in a box
+Your mother opens the box. The whole street hears it.
+Look for the owner
+You want to return it properly.
+Run
+You and the gecko both win.
+#1560
+Your version of the lyrics
+You sing loudly with lyrics that are completely wrong.
+Add some moves
+Your family now only remembers your version.
+Repeat it 30 times
+The neighbors know it by heart too, against their will.
+Father's mask
+Your father puts on a monster mask. You don't know yet that it's your father.
+Attack the monster
+Your father takes off the mask while holding his knee.
+Offer a cookie
+The monster is touched and eats three.
+Scream
+The mask retires that same day.
+Your turn on the slide
+A bigger kid cuts in front of you.
+Say "it's my turn"
+Your voice is small, but it works.
+The bigger kid pretends not to hear.
+Climb up from the bottom
+#1580
+A very funny collision happens.
+When your turn comes, the slide is warm.
+Hatching an egg
+You sit on a kitchen egg, sure that something will hatch.
+Hold out for an hour
+Your pants need washing.
+Cover it with a blanket
+The egg is secretly replaced with a toy chick. You scream with joy.
+A foggy window
+The window is foggy, and your finger is a pen.
+Draw a sun
+Rain outside, sunshine inside.
+Press your nose against it
+Your nose print stays for a month.
+Wipe it clean
+There is another child across the street, doing the same thing.
+Cardboard robot
+You become a robot, and robots can't eat dinner.
+Ask to have your batteries charged
+Your mother feeds you "chicken-flavored batteries".
+#1600
+Break down dramatically
+You lie on the floor going "beep" all through the news.
+Turn back into a human
+Because there is pudding.
+Wobbly tooth
+Your front tooth is hanging on by hope alone.
+Tie it to the doorknob
+The door slams. Now you whistle by accident.
+Wobble it for a week
+It falls into your {jajan} and gets swallowed.
+Ask for the dentist
+You go home with a "Brave Patient" sticker.
+Kite
+The wind is good. Your string is new.
+Fly it as high as you can
+It is only a dot, and you are holding the sky.
+Battle the neighbor's kid
+Their string breaks! You are the champion of the alley.
+Your kite drifts away to another village.
+Make your own tail
+#1620
+The tail is made from your father's tie.
+Secret headquarters
+There are old planks, nails, and a patient tree.
+Build it
+Crooked, creaky, and perfect.
+The planks collapse before the opening.
+Draw the plans first
+The plans include a swimming pool.
+Build it under the table
+The password is used for years.
+Time capsule
+You want to bury something to open in twenty years.
+Bury a letter to yourself
+It says: "Do you have a dog yet?"
+Bury your favorite toy
+You dig it up again the next morning.
+Bury your report card
+Unfortunately, the school has a copy.
+Marble champion
+Your opponent is betting the dragon marble.
+#1640
+Aim from far away
+Click! The dragon is yours.
+You go home with empty pockets.
+Play for fun
+You trade one marble each as a sign of peace.
+Teach them your trick
+Tomorrow you lose to that very trick.
+The empty house dare
+They say there are noises in the empty house at the end of the street.
+Go in first
+It turns out to be an owl and a lonely caretaker.
+Wait at the fence
+Your job is to scream if something happens. You scream.
+Spread a new story
+Your version is scarier, and now everyone believes it.
+Camping in the yard
+A tent, a flashlight, and five meters to the kitchen.
+Last the whole night
+You wake up covered in dew and very brave.
+Go inside at ten
+#1660
+The mosquitoes win. Your bed has never been this soft.
+Tell a scary story
+You are the one who is most afraid.
+Secret cooking
+You are alone in the kitchen with eggs, sugar, and confidence.
+Mix everything
+You call it "Surprise". Nobody asks for more.
+Follow the recipe
+A little burnt, but edible!
+You confuse "tsp" with "a whole cup".
+Call for help
+You are both covered in flour.
+Swapped sandals
+The sandals at the door look like yours, but two sizes bigger.
+Just wear them
+Your steps go flap flap all the way home.
+The owner is looking for yours, just as confused.
+Go home barefoot
+You now know the temperature of every stone on the road.

@@ -1,0 +1,798 @@
+#0
+Your boss
+student council president
+head of the student board
+Stress
+Wanted
+Debt
+Traffic accident
+Injuries beyond saving
+{1} {2} died at the age of {3}. Cause: {4}.
+You learn to walk while holding on to a chair.
+You refuse every green vegetable.
+You laugh every time you see a fan spinning.
+You have an imaginary friend named Mr. Bubu.
+You collect bottle caps in a jar.
+Your baby tooth falls out and gets thrown onto the roof.
+This week you want to be an astronaut.
+Your voice starts to change, and so does your taste in music.
+You are growing taller, and your taste in music is changing too.
+You spend your afternoons at the field near home.
+You write poems you will never show anyone.
+#20
+You finally understand how the washing machine works.
+This year went by as fast as a weekend.
+You buy a new mattress. Life feels better.
+You subscribe to three apps and forget to cancel them.
+You learn to reverse park on the first try.
+Your houseplant survives a whole year.
+You know every shortcut in this city.
+You try waking up early. It lasts nine days.
+You start to enjoy waking up early.
+Your first reading glasses arrive.
+You complain about today's music.
+Your back can now predict the rain.
+You keep plastic bags inside a plastic bag.
+The songs of your youth are now on nostalgia radio.
+You fix the tap yourself and tell everyone about it.
+You feed the birds every morning.
+You tell the same story three times, and everyone still listens.
+Afternoon tea on the porch is the main event of the day.
+You type messages with one finger, all in capital letters.
+You fall asleep in front of the television and deny it.
+#40
+Everyone at the market now greets you with respect.
+You are officially an adult. The bills are starting to know your name.
+You can now apply for retirement from the Career menu.
+Year {1} of {2} in prison.
+The market is moving normally.
+{1} {2} is born in {3}, {4}, to a {5} family.
+Your family is {1}{2}. They live by "{3}": {4}
+, and your mother's family is {1}: you grow up with two traditions
+You have {1} older siblings.
+Child
+Grandchild
+The President
+King of the Underworld
+The Slippery One
+Icon of All Time
+The Tycoon
+The Millionaire
+More Than a Century
+Head of the Clan
+A Regular in Court
+#60
+A Good Person, Well Remembered
+The Wanderer of Love
+The Scholar
+The Loyal Worker
+Forever in Debt
+Gone Too Soon
+A Life That Was Enough
+You continue the story of the {1} family as {2}, generation {3}.
+You received the inheritance from {1}.
+This file is not a valid game save.
+Jakarta
+The family data in this file is damaged.
+This file is not a save from this game.
+This file is not valid JSON.
+Age {1}
+OBNG
+Government Bond
+Bonds
+IDXK
+Our Index 50
+#80
+Mutual fund
+BKMR
+Prosper Bank
+Stock
+NSTR
+Nusantara Energy
+AWDG
+Digital Cloud
+MEDK
+Medika Prima
+EMAS
+Gold bars
+Commodity
+KOIN
+NusaCoin
+Crypto
+Studio apartment
+Green Tower Studio
+Old Station Studio
+House
+#100
+Jasmine Street House
+Bukit Asri House
+Rabbit Alley House
+Shophouse
+New Market Shophouse
+Five Corners Shophouse
+Luxury apartment
+Skyline Penthouse
+Bayside Apartment
+Villa
+Cliff Villa
+Rice Terrace Villa
+Empty land
+Land beside the highway
+Mountainside garden
+Private island
+Silent Reef Island
+Two Coconuts Island
+Motorcycle
+Economical scooter
+#120
+Sport motorcycle
+Classic scooter
+Car
+Used hatchback
+Family SUV
+Electric sedan
+Collector car
+Italian coupe 1967
+Limited edition roadster
+Watch
+Pilot chronograph
+Diving watch 1972
+Gold tourbillon
+Artwork
+Painting "Market at Dawn"
+Bronze dancer statue
+Master's sketch
+Jewelry
+South Sea pearl necklace
+Sapphire ring
+#140
+Diamond brooch
+Antiques
+Old keris dagger
+Dynasty vase
+17th-century sailor's map
+Trading card
+Holographic dragon card
+Football star rookie card
+From Zero to the Top
+Wealth
+Be born into a family with no savings, then build a seven-figure net worth before age 60.
+Net worth {1}
+Own 2 properties
+You have passed the age of 60.
+Model Citizen
+Reach age 70 without a single crime and with high karma.
+Age 70
+Karma 75
+You broke the law.
+Eternal Fugitive
+#160
+Escape from prison twice and survive as a fugitive for a total of 10 years.
+Escape from prison 2 times
+10 years as a fugitive
+King of the Harbor
+Rise from errand runner to big boss of the syndicate and complete 3 heists.
+Rank: Big boss
+3 successful heists
+The Glass Ladder
+Career
+Start as a staff member, finish as CEO.
+Become CEO
+6 promotions
+Road to the Palace
+Win the highest office in the country with karma above 50.
+Become President
+Karma 50
+Village Star
+Fame
+From a modest family to 90 fame and a million fans.
+Fame 90
+#180
+{1} fans
+1 award trophy
+Long Roots
+Family
+Continue your family to the 4th generation.
+4th generation
+Until Our Hair Turns White
+Stay married to one person for 40 years and raise 3 children who are close to you.
+40 years of marriage
+3 children with a relationship of 60+
+You got divorced.
+Wolf of the Market
+Make a large profit from the market alone, without ever going bankrupt.
+Trading profit {1}
+You went bankrupt.
+Thirst for Knowledge
+Life
+Earn 4 degrees and 95 smarts.
+4 degrees
+Smarts 95
+#200
+Citizen of the World
+Live in different countries and take part in the traditions of five nations.
+Traditions of 5 countries
+Move country 4 times
+One Century
+Celebrate your 100th birthday with a happy heart.
+Age 100
+Happiness 60
+Mission "{1}" failed. {2}
+Mission "{1}" completed at age {2}!
+Shoplifting
+Small item, small risk
+Pickpocketing
+In the crowd at the station
+Online scam
+The victims never see your face
+Burglary
+Make sure the owners are really gone
+Car theft
+The buyer is already waiting
+#220
+Embezzlement
+Requires a salaried job
+Untaxed cigarettes
+Fake watches
+Untaxed gadgets
+Stolen artifacts
+By land
+Slow, but few inspections
+Fishing boat
+Waves and coast guard patrols
+Air cargo
+Big profit, sharp-eyed customs
+Jewelry store
+City museum
+Central bank
+Floating casino
+Outsider
+Errand runner
+Member
+District chief
+#240
+Right hand
+Big boss
+Poor
+living from day to day
+Today's income is gone on today's food.
+farm laborer
+housemaid
+street vendor
+porter
+laundry worker
+Vulnerable
+modest family, often borrowing to pay old debts
+There is enough to eat, but one disaster could bring everything down.
+construction worker
+temporary teacher
+Lower middle class
+working family that gets by with careful spending
+Needs are met, savings are thin.
+factory worker
+hairdresser
+#260
+comfortable middle-class
+There are savings, holidays, and a few installments.
+civil servant
+shop owner
+Rich
+Money is rarely a reason to say no.
+medical specialist
+bank manager
+restaurant owner
+local official
+landlord
+Super rich
+super-rich family with its name on buildings
+Your family's name is written on buildings.
+factory owner
+hotel chain owner
+media group owner
+mining company owner
+miner
+market trader
+#280
+border trader
+party official
+senior party official
+Citizens are free to leave, but many countries ask for a visa and proof of savings.
+The passport is widely accepted, so leaving is rarely difficult.
+The passport is very strong. Men must finish national service first.
+Millions of citizens work abroad, through a long placement process.
+Free to leave. Men can be called up by the military lottery.
+Free to leave, but this passport needs a visa almost everywhere.
+Ordinary citizens cannot leave without state permission, and it is almost never given. Anyone caught crossing is severely punished.
+The passport is one of the strongest in the world.
+The passport is very strong. Men need permission until their military service is done.
+The diaspora is large, but so is the visa queue.
+Leaving is possible, but some professions and people under watch struggle to get a passport.
+Free to leave, with visas for many destinations.
+Free to leave. Men's military obligations are checked too.
+Leaving is possible, but sanctions, military service, and visas make it complicated.
+The passport is strong, but it no longer gives the right to settle in the European Union.
+Citizens can settle anywhere in the European Union.
+Free to settle anywhere in the European Union. Men have military obligations.
+#300
+Leaving is possible, but people called up by the military may be barred, and many routes are closed.
+The passport is strong. Getting in, however, is among the hardest in the world.
+The passport is strong, and the door is open to skilled workers.
+Free to leave, except to the north, where the queues are long.
+Citizens can easily settle in neighboring South American countries.
+Easy to settle in neighboring countries, and friendly to newcomers.
+Easy to settle in neighboring South American countries.
+Leaving is possible, but men need permission until their military duties are settled.
+Free to leave, but European visas are hard to get.
+Free to leave, but visa applications are often rejected.
+The passport is strong, and citizens can settle freely in New Zealand.
+The passport is strong, and citizens can settle freely in Australia.
+Free to travel
+Complicated
+Strict
+Closed
+Skin color
+Face
+Ivory
+Light gold
+#320
+Light brown
+Warm brown
+Brown
+Dark brown
+Porcelain
+Very dark
+Face shape
+Oval
+Round
+Square
+Heart
+Long
+Nose
+Small
+Pointed
+Wide
+Upturned
+Lips
+Thin
+Medium
+#340
+Full
+Bow
+Distinctive features
+None
+Freckles
+Mole
+Dimples
+Scar
+Birthmark
+Eye shape
+Eyes
+Almond
+Narrow
+Droopy
+Curled lashes
+Eye color
+Honey
+Green
+Blue
+Gray
+#360
+Eyebrows
+Natural
+Thick
+Straight
+Arched
+Glasses
+According to age
+Sunglasses
+Hairstyle
+Hair
+Crew cut
+Side part
+Quiff
+Short curls
+Messy
+Korean bangs
+Long hair
+Bald
+Thinning
+Long and straight
+#380
+Bob with bangs
+Ponytail
+Bun
+Pigtails
+Braids
+Long curls
+Afro
+Pixie cut
+Dreadlocks
+Hair color
+Black
+Brownish black
+Bluish black
+Light brown
+Blond
+Copper red
+Pink
+Purple
+Gray hair
+Always dyed
+#400
+Arrived early
+Facial hair
+Clean-shaven
+Mustache
+Goatee
+Full beard
+Head covering
+Accessories
+Hijab
+Peci cap
+Turban
+Hat
+Beanie
+Headband
+Flower
+Straw hat
+Head covering color
+Turquoise
+Orange
+Ruby red
+#420
+Turmeric yellow
+Earrings
+Gold studs
+Hoops
+Dangling
+Clothes
+According to age and job
+T-shirt
+Shirt
+Suit
+Hoodie
+Batik
+Kebaya
+Sweater
+Leather jacket
+High collar
+Clothes color
+You can't do all of it yet, but everyone applauds.
+You sit in the front row and ask "what's that?" seventeen times.
+Someone gently guides your hands. You copy the rest while laughing.
+#440
+Now you are given the best chair, and everyone waits for your stories.
+You teach it to the young, corrections included.
+Your body is slow now. Your memory of this day is not.
+Carnival. You sit on a family member's shoulders, covered in confetti, and the bloco passes so close.
+A plate of {1} and a glass of {2}. The day ends well.
+You bring home {1} for the whole house.
+Your family's favorite {1} is as good as ever.
+# Store
+# Restaurant
+# Hospital
+# Law Firm
+# School
+# Institute
+# Daily
+# Studio
+# Bank
+# Agency
+# Party
+# Engineering
+You are arrested on charges of {1}.
+#460
+{1} succeeded. The take: {2}.
+{1} failed. You got away, but there was a witness.
+{1} failed. The police were already waiting.
+The judge cleared you of the charge of {1}.
+{1} years in prison
+You lost your job at {1}.
+Imprisoned
+Sentence: {1} years {2} for {3}.
+in a juvenile detention center
+{1} You breathe free air after {2} years.
+You exercise in the dusty yard.
+You read every book in the prison library.
+You work in the prison wood shop.
+The block C gang accepts you. Nobody dares to take your food anymore.
+The gang's entrance exam is surviving a beating. You fail.
+The riot forces the warden to negotiate. Your sentence is cut by 2 years.
+Your riot holds the cafeteria for six hours. Your name becomes a legend.
+The riot is put down. 2 years are added to your sentence.
+Parole granted.
+The board grants you parole!
+#480
+The board denies your parole.
+You escaped from prison! Now you are a fugitive.
+A guard catches you in the corridor. 2 years are added to your sentence.
+You buy {1} {2} to smuggle.
+The shipment by {1} arrives. The buyer pays {2}.
+Your goods are seized at the border. Your courier says nothing.
+Smuggling
+Officers raid your shipment.
+You start planning the {1} heist.
+You write down the guards' schedule.
+The crew grows to {1} people. Your share shrinks.
+New equipment is ready in the warehouse.
+The {1} heist is a success! Your share is {2}.
+The {1} heist falls apart. You get away wounded and empty-handed.
+{1} heist
+You swear loyalty to the Harbor Syndicate as an errand runner.
+You leave the syndicate. The "farewell" takes place in a back alley.
+You leave the syndicate on good terms. That is rare.
+You become a state witness. The police drop your case, but the syndicate does not forget.
+collecting debts
+#500
+escorting a night truck
+guarding the warehouse
+delivering a suitcase without asking what's inside
+The job of {1} is done. Your share is {2}.
+The job of {1} goes wrong. The boss is not happy.
+Organized crime
+The job of {1} turns out to be a police trap.
+You turn yourself in at the police station.
+Your sentence is over.
+The syndicate promotes you: {1}.
+Syndicate dues
+Your case goes cold. You are no longer wanted.
+{1} was diagnosed with {2}.
+{1}, your {2},
+a congenital heart defect
+{1} survived {2}, with scars and a new story.
+death from {1}
+You pay for {1}'s treatment this year. {2}
+There is a protest, and then a hug.
+The chance of recovery is better now.
+#520
+You get a promise that it will be repaid. You both know there is no need.
+You inherit {1}.
+You inherit {1}.
+Your {1}, {2}, died at the age of {3} from {4}.{5}
+{n}, your {1},
+Left behind for you: {1}.
+In your hands: {1}.
+In your hands is an old photo with a folded corner.
+{1} You sit beside {2}'s grave until dark.
+cause not recorded
+Actor
+Casting, soap operas, movies
+Musician
+Singles, albums, tours
+Content creator
+Videos, streams, community
+Comedian
+Small stage, big laughs
+Writer
+Novels, adaptations, book signings
+#540
+Local commercial
+Soap opera
+Feature film
+International production
+Café gig
+Release a single
+Record an album
+National tour
+Short video
+Documentary series
+24-hour live stream
+Studio special
+Open mic
+Opening comedian
+Solo show
+Comedy tour
+Short story
+Novel
+Book series
+Movie adaptation
+#560
+Dusk
+Far from Home
+Rain
+Secret
+City
+Promise
+Shadow
+Going Home
+Waves
+A Thousand
+The Last
+on the Second Floor
+Without a Name
+in July
+That Was Lost
+and Coffee
+Night
+The Second
+for Mother
+Red
+#580
+You take the path of {1}.
+You practice until the movement feels natural.
+You failed the casting for {1}.
+{1} "{2}" {3}. Income {4}.
+was praised as a masterpiece
+was warmly received
+passed without leaving a mark
+became a laughingstock
+God's Leaf Tea
+Sparkle Soap
+Lestari Batik
+Zigi Phone
+Comet Fried Noodles
+Cendrawasih Airlines
+Lucky88 Gambling
+Instant Slimming
+Guaranteed Profit Investment
+Tea
+Soap
+Phone
+#600
+Instant noodles
+Airline
+A {1}-year contract with {2}: {3} per year.
+A child gives you a drawing of your face. The nose is enormous. You frame it.
+The line stretches for three blocks, and you shake every hand.
+An old woman says your work kept her company in the hospital.
+You send flowers to {1}'s show. The reply is a thumbs-up sticker, then a long message.
+Your collaboration with {1} makes both fan groups get along, for at least a week.
+One sentence of yours about {1} becomes a national meme.
+{1} answers your jab calmly, and everyone takes the other side.
+You step off the stage. The lights fade slowly, and your ears are finally at peace.
+Your interview is honest and entertaining.
+The media cut one of your sentences out of context and it goes viral.
+You hold a charity event for an orphanage.
+Your staged drama dominates the news for three days.
+The PR team cleans up your image.
+{1} contract
+{1} is caught in a legal case and your name is dragged along.
+The media starts comparing you with {1}.
+"{1}" wins you the {2} trophy!
+#620
+"{1}" is nominated for {2}. The trophy goes to {3}.
+someone else
+Royalties
+Analysts disagree, investors wait.
+Interest rates hold, the market is calm.
+The market is excited, and suddenly everyone is an analyst.
+Foreign money pours in, the index breaks a record.
+Recession: layoffs everywhere, everyone wants gold.
+Investor confidence collapses, stocks tumble.
+Your instinct: about to soar
+Your instinct: leaning up
+Your instinct: flat
+Your instinct: stay away for now
+Not enough cash.
+You buy {1} worth {2}.
+You don't own this asset.
+You sell {1}: {2} {3}.
+You sell {1} worth {2}, {3} {4}.
+You buy {1} for {2}{3}.
+with a mortgage
+#640
+You sell {1} for {2}{3}.
+, {1} went to pay off the mortgage
+The contractor runs off in the middle of the {1} renovation.
+The {1} renovation is finished, and its value rises.
+You buy {1} ({2}) for {3}.
+{1}: genuine.
+{1}: fake!
+Frugal
+Ordinary
+Comfortable
+Luxurious
+You borrow {1} from the bank at 9% interest per year.
+You repay {1} of debt.
+Retirement
+Old-age allowance
+Odd jobs
+Dividends and interest
+Rent from {1}
+The tenant of {1} runs off without paying.
+Maintenance of {1}
+#660
+The mortgage on {1} is paid off!
+Installment for {1}
+Tax
+Living costs
+Money from children
+Student loan payment
+Bank loan payment
+You spend more than you earn. The shortfall becomes debt and your lifestyle drops.
+The court declares you bankrupt. Your debts are erased, and almost everything you own is seized.
+The hand of fate.
+Mischievous fate
+The market suddenly goes calm.
+The market suddenly gets excited.
+A recession arrives without warning.
+Severe flu
+Typhoid
+Acute gastritis
+Depression
+High blood pressure
+Diabetes
+#680
+Heart disease
+Cancer
+Dementia
+The doctor diagnoses you with {1}.
+The treatment for {1} works.
+The treatment for {1} holds back the symptoms, but it is not cured yet.
+Health and looks go up
+You go for a morning run around the field.
+You swim until your fingers wrinkle.
+You cycle to the edge of the city.
+Read a book
+Smarts go up
+You finish a thick novel in a week.
+You read about the history of seafaring until dawn.
+A popular science book makes you see the rain differently.
+Meditation
+Stress drops a lot
+Your breathing slows down, and so do your thoughts.
+Ten minutes of silence feel like a holiday.
+Self-care
+#700
+Looks go up
+Your new haircut turns heads.
+Your skin feels new.
+Holiday
+Happiness goes up, relationships get closer
+You spend a holiday on a small island with no signal.
+You take the night train and wake up in a strange city.
+You climb a mountain and see a sea of clouds.
+Go to a concert
+Happiness goes up
+You lose your voice from singing along.
+It rains during the last song. Perfect.
+Volunteer
+Karma goes up
+You teach reading in a riverside village.
+You help clean the beach.
+You hand out food after a flood.
+Donate 5% of savings
+Karma goes up with the amount
+You donate part of your savings.
+#720
+Counseling
+Stress drops, helps with depression
+After months of counseling, your depression eases.
+Your psychologist asks one question that you can't stop thinking about.
+Health checkup
+Health goes up a little
+Your lab results are clear.
+The doctor recommends rest and less salt.
+Plastic surgery
+Risky, could make things worse
+The result of the surgery is smooth and natural.
+The surgery fails. The mirror feels like a stranger.
+Casino
+Bet 10% of your savings
+The roulette ball stops on your number.
+The dealer smiles. You don't.
+Failing health
+Old age
+Died in their sleep
+Heart attack
+#740
+Stroke
+Sudden heart attack
+Aneurysm
+Return home
+You are a citizen, so the door is always open.
+Freedom to settle
+Your passport is valid in this region without a residence visa.
+Work visa
+Requires a degree or 2 years of work experience.
+Student visa
+Age 18–35, high school graduate. After arriving, enroll in Career → School.
+Family visa
+Your spouse or fiancé(e) comes from there.
+Investor visa
+For people with a lot of capital.
+Sent by the state
+Only for a handful of very trusted people.
+Seek asylum
+For people fleeing conflict or oppression.
+Take your parents with you

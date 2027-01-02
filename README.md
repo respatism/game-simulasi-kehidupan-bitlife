@@ -2,6 +2,8 @@
 
 Jalani hidup dari lahir sampai wafat, satu tahun per ketukan, lalu lanjutkan sebagai anakmu. Semua modul terbuka sejak awal, tanpa iklan dan tanpa pembelian. Game orisinal yang terinspirasi genre *life sim* seperti BitLife; tidak memakai aset atau teksnya.
 
+Tersedia dalam 12 bahasa. Ganti di menu awal atau di Alat > Setelan; judul permainan ikut menyesuaikan.
+
 ## Jalankan lokal
 Butuh Node.js 20.19+ atau 22.12+.
 
